@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:lang="${#locale.toLanguageTag}" th:fragment="layout (title,head,body)">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title th:text="${title}"></title>
+    <link rel="icon" th:href="${#strings.isEmpty(site.favicon) ? '/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6' : site.favicon}" />
+    <include src="color-scheme.html"></include>
+    <th:block th:replace="~{gateway_fragments/common::basicStaticResources}"></th:block>
+    <th:block th:if="${head != null}">
+      <th:block th:replace="${head}" />
+    </th:block>
+    <script type="module" src="../assets/auth.ts"></script>
+  </head>
+  <body class="gateway-page ls-auth-page">
+    <th:block th:replace="${body}" />
+  </body>
+</html>

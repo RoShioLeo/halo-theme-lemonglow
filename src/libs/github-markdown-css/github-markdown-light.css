@@ -783,7 +783,8 @@
   text-align: right;
 }
 
-.markdown-body code:not(.hljs),
+/* Exclude highlighted code without raising specificity above block-code rules. */
+.markdown-body code:where(:not(.hljs)),
 .markdown-body tt {
   padding: 0.2em 0.4em;
   margin: 0;

@@ -17,6 +17,12 @@ module.exports = {
   ],
 
   safelist: [
+    "i-tabler-brand-bilibili",
+    "i-tabler-brand-tiktok",
+    "i-tabler-brand-zhihu",
+    "i-tabler-brand-douban",
+    "i-mdi-wechat",
+    "i-mdi-link-variant",
     "i-mdi-rss",
     "i-mdi-twitter",
     "i-mdi-facebook",

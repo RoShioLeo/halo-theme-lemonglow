@@ -1,0 +1,19 @@
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#ffffff" data-color-scheme-meta />
+<script>
+  // Resolve the saved preference before styles render to avoid a light first frame.
+  (() => {
+    let mode = "system";
+    try {
+      const saved = window.localStorage.getItem("lemonslice-color-mode");
+      if (["light", "dark", "system"].includes(saved)) mode = saved;
+    } catch (_) { /* Storage may be disabled; system mode still works. */ }
+    const scheme = mode === "system"
+      ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      : mode;
+    document.documentElement.dataset.colorMode = mode;
+    document.documentElement.dataset.colorScheme = scheme;
+    document.documentElement.style.colorScheme = scheme;
+    document.querySelector("[data-color-scheme-meta]").content = scheme === "dark" ? "#15171b" : "#ffffff";
+  })();
+</script>

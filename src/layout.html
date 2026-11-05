@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="https://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
+      th:lang="${#locale.toLanguageTag}" th:fragment="html (head, content)">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <include src="color-scheme.html"></include>
+    <title th:if="${head == null}" th:text="${site.title}"></title>
+    <th:block th:if="${head != null}">
+      <th:block th:replace="${head}" />
+    </th:block>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="renderer" content="webkit" />
+    <link rel="icon" th:href="${#strings.isEmpty(site.favicon) ? '/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6' : site.favicon}" />
+    <link rel="alternate" type="application/rss+xml" title="atom 1.0" href="/rss.xml" />
+    <include src="styles.html"></include>
+    <script type="module" src="./assets/main.ts"></script>
+  </head>
+  <body class="lemonslice inner-page has-no-hero">
+    <a class="ls-skip-link" href="#main-content">跳到正文</a>
+    <include src="header.html"></include>
+    <include src="sidebar.html"></include>
+    <div class="main">
+      <div class="content" id="main-content">
+        <th:block th:replace="${content}" />
+      </div>
+    </div>
+    <include src="footer.html"></include>
+    <include src="back-to-top.html"></include>
+  </body>
+</html>

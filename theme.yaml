@@ -1,19 +1,16 @@
 apiVersion: theme.halo.run/v1alpha1
 kind: Theme
 metadata:
-  name: theme-anatole
-  annotations:
-    # Add supports for Halo App Store
-    # https://www.halo.run/store/apps/app-KcHZz
-    "store.halo.run/app-id": "app-KcHZz"
+  name: theme-anatole-lemonslice
 spec:
-  displayName: Anatole
+  displayName: 柠光 · LemonGlow
   author:
-    name: Caicai
-    website: https://www.caicai.me
-  website: https://github.com/halo-dev/halo-theme-anatole
-  repo: https://github.com/halo-dev/halo-theme-anatole
-  settingName: theme-anatole-setting
-  configMapName: theme-anatole-configMap
-  version: 2.1.0
-  requires: ">=2.2.0"
+    name: RoShioLeo
+    website: https://blog.lemonslice.cloud
+  website: https://github.com/RoShioLeo/halo-theme-lemonglow
+  repo: https://github.com/RoShioLeo/halo-theme-lemonglow
+  description: 基于 Anatole 的 Halo 主题，提供沉浸式头图、终端打字标题、深浅外观、文章侧栏与柠檬品牌 UI。
+  settingName: theme-anatole-lemonslice-setting
+  configMapName: theme-anatole-lemonslice-configMap
+  version: 0.1.5
+  requires: ">=2.25.0"

@@ -1,0 +1,287 @@
+.ls-auth-page,
+.ls-auth-page * {
+  box-sizing: border-box;
+}
+
+.ls-auth-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  margin: 0;
+  padding: 64px 16px;
+  background: var(--ls-paper);
+  color: var(--ls-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ls-auth-page .gateway-wrapper {
+  --color-primary: var(--ls-accent);
+  --color-secondary: var(--ls-ink);
+  --color-link: var(--ls-ink);
+  --color-text: var(--ls-ink);
+  --color-border: var(--ls-input-border);
+  --rounded-sm: 4px;
+  --rounded-base: 8px;
+  --rounded-lg: 8px;
+  --spacing-2xl: 32px;
+  --spacing-xl: 32px;
+  --spacing-lg: 16px;
+  --spacing-md: 16px;
+  --spacing-sm: 8px;
+  --spacing-xs: 8px;
+  width: 100%;
+  max-width: 384px;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.ls-auth-page .ls-auth-brand {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.ls-auth-page .ls-auth-brand a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ls-auth-page .ls-auth-brand img {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.ls-auth-page .halo-logo img {
+  content: url("/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6");
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.ls-auth-page .ls-auth-brand span {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.ls-auth-page .ls-auth-brand p {
+  margin: 8px 0 0;
+  color: var(--ls-muted);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.ls-auth-page .halo-form-wrapper {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.ls-auth-page .ls-auth-title {
+  margin: 0 0 32px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.ls-auth-page .halo-form .form-input {
+  height: 48px;
+  padding: 0 16px;
+  background: var(--ls-paper);
+}
+
+.ls-auth-page .halo-form .form-input:focus-within {
+  outline: 2px solid var(--ls-accent);
+  outline-offset: 2px;
+}
+
+.ls-auth-page .halo-form .form-item input,
+.ls-auth-page .halo-form .form-item select {
+  min-width: 0;
+  color: var(--ls-ink);
+  font: inherit;
+}
+
+.ls-auth-page .halo-form input::placeholder {
+  color: var(--ls-muted);
+  opacity: 1;
+}
+
+.ls-auth-page .halo-form .form-item label,
+.ls-auth-page .halo-form .form-item .form-label-group {
+  margin-bottom: 8px;
+}
+
+.ls-auth-page .halo-form .form-label-group label {
+  margin-bottom: 0;
+}
+
+.ls-auth-page .halo-form .form-item-extra-link {
+  color: var(--ls-muted);
+}
+
+.ls-auth-page .halo-form .form-item-extra-link:hover {
+  color: var(--ls-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ls-auth-page .halo-form .form-item-compact {
+  color: var(--ls-muted);
+}
+
+.ls-auth-page .halo-form .form-item-compact label {
+  color: inherit;
+}
+
+.ls-auth-page .halo-form input[type="checkbox"] {
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ls-ink);
+  background: none;
+  box-shadow: none;
+}
+
+.ls-auth-page .halo-form button[type="submit"] {
+  min-height: 48px;
+  height: auto;
+  padding: 8px 16px;
+  background: var(--ls-ink);
+  color: var(--ls-paper);
+  font: inherit;
+  font-weight: 500;
+}
+
+.ls-auth-page .halo-form button[type="submit"]:hover {
+  opacity: 0.88;
+}
+
+.ls-auth-page .halo-form .form-input-group {
+  height: 48px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.ls-auth-page .halo-form .form-input-group .form-input,
+.ls-auth-page .halo-form .form-input-group button {
+  grid-column: auto;
+}
+
+.ls-auth-page .halo-form .form-input-group button {
+  padding: 0 16px;
+  background: var(--ls-surface);
+  color: var(--ls-ink);
+  white-space: nowrap;
+}
+
+.ls-auth-page .halo-form .form-input-group button:hover,
+.ls-auth-page .halo-form .form-input-group button:active {
+  background: var(--ls-option-hover);
+  color: var(--ls-ink);
+}
+
+.ls-auth-page .halo-form .form-input-stack-select,
+.ls-auth-page .halo-form .form-item select {
+  appearance: auto;
+  background: none;
+}
+
+.ls-auth-page .pill-items li {
+  border-color: var(--ls-input-border);
+}
+
+.ls-auth-page .pill-items li a,
+.ls-auth-page .pill-items li button {
+  padding: 8px 16px;
+  color: var(--ls-ink);
+}
+
+.ls-auth-page .pill-items li:hover {
+  border-color: var(--ls-input-border);
+  background: var(--ls-surface);
+  color: var(--ls-ink);
+}
+
+.ls-auth-page .divider-wrapper {
+  margin: 32px 0;
+  color: var(--ls-muted);
+}
+
+.ls-auth-page .divider-wrapper hr {
+  border-color: var(--ls-faint);
+}
+
+.ls-auth-page .alert {
+  margin-bottom: 32px;
+  padding: 16px;
+  background: var(--ls-surface);
+  color: var(--ls-ink);
+}
+
+.ls-auth-page .returntosite-content,
+.ls-auth-page .signup-notice-content,
+.ls-auth-page .login-notice-content,
+.ls-auth-page .language-switcher {
+  margin: 32px 0 0;
+  color: var(--ls-muted);
+}
+
+.ls-auth-page .returntosite-content a,
+.ls-auth-page .language-switcher label {
+  color: var(--ls-muted);
+}
+
+.ls-auth-page .returntosite-content a:hover {
+  color: var(--ls-ink);
+}
+
+.ls-auth-page .language-switcher select {
+  appearance: auto;
+  height: auto;
+  padding: 4px 8px;
+  background: var(--ls-paper);
+  color: var(--ls-muted);
+}
+
+.ls-auth-page a:focus-visible,
+.ls-auth-page button:focus-visible,
+.ls-auth-page input[type="checkbox"]:focus-visible,
+.ls-auth-page select:focus-visible {
+  outline: 2px solid var(--ls-accent);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+
+.ls-auth-page .ls-auth-password-reset .ls-auth-title,
+.ls-auth-page .ls-auth-password-reset .alert {
+  overflow-wrap: anywhere;
+}
+
+.ls-auth-page .ls-auth-password-reset .form-item > .alert {
+  margin: 0;
+}
+
+.ls-auth-page .ls-auth-password-reset .form-item > .form-input + .alert {
+  margin-top: 16px;
+}
+
+@media (max-width: 520px) {
+  .ls-auth-page {
+    padding: 32px 16px;
+  }
+}

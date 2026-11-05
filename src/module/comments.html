@@ -1,0 +1,9 @@
+<div
+  th:fragment="html (group,kind,name)"
+  th:if="${pluginFinder.available('PluginCommentWidget')}"
+  th:id="${'comment-' + #strings.replace(group,'.','-') + '-' + kind + '-' + name}"
+  data-ls-comments
+  th:attr="data-group=${group},data-kind=${kind},data-name=${name}"
+>
+  <p class="ls-comment-loading" role="status">评论加载中…</p>
+</div>

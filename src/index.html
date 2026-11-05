@@ -1,20 +1,65 @@
 <include src="layout.html">
   <template name="head">
     <title th:text="${site.title}"></title>
-    <script type="module" src="./assets/interactive.ts"></script>
+    <script>
+      // Hide the full heading before first paint; recover if the main script fails to load.
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("ls-typewriter-pending");
+        window.setTimeout(() => document.documentElement.classList.remove("ls-typewriter-pending"), 5000);
+      }
+    </script>
   </template>
 
-    <div th:with="postItems=${posts.items}" x-data="upvote('post','content.halo.run','posts')">
-      <th:block th:replace="~{module/post-entry}" />
+  <section class="ls-hero" aria-label="首页头图" th:if="${posts.page == 1 and theme.config.home?.hero_enabled != false}">
+    <img class="ls-hero-image" alt="" fetchpriority="high" decoding="async" width="2000" height="1250"
+         src="/themes/theme-anatole-lemonslice/assets/images/hero-old-site.jpg"
+         th:src="${#strings.isEmpty(#strings.trim(theme.config.home?.hero_image)) ? '/themes/theme-anatole-lemonslice/assets/images/hero-old-site.jpg' : #strings.trim(theme.config.home.hero_image)}" />
+    <div class="ls-hero-shade" aria-hidden="true"></div>
+    <div class="ls-hero-content">
+      <p class="ls-eyebrow">LEMONSLICE CLOUD</p>
+      <h1 class="ls-hero-title" th:text="${#strings.isEmpty(#strings.trim(theme.config.home?.hero_title)) ? site.title : #strings.trim(theme.config.home.hero_title)}">洛骁的柠檬汽水池</h1>
+      <p class="ls-hero-subtitle" th:text="${#strings.isEmpty(#strings.trim(theme.config.home?.hero_subtitle)) ? '请问，要加点冰吗？' : #strings.trim(theme.config.home.hero_subtitle)}">请问，要加点冰吗？</p>
     </div>
+    <a class="ls-scroll" href="#articles" aria-label="向下阅读文章">
+      <span>向下阅读</span>
+      <svg class="ls-scroll-arrows" viewBox="0 0 24 36" width="24" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="m5 4 7 7 7-7"></path>
+        <path d="m5 13 7 7 7-7"></path>
+        <path d="m5 22 7 7 7-7"></path>
+      </svg>
+    </a>
+  </section>
 
-    <div th:if="${posts.hasPrevious() || posts.hasNext()}" class="pagination flex items-center justify-between">
-      <a th:if="${posts.hasPrevious()}" class="btn w-20" role="navigation" th:href="@{${posts.prevUrl}}" title="上一页">
-        上一页
-      </a>
-      <span class="text-sm" th:text="|${posts.page} / ${posts.totalPages}|"></span>
-      <a th:if="${posts.hasNext()}" class="btn w-20" role="navigation" th:href="@{${posts.nextUrl}}" title="下一页">
-        下一页
-      </a>
+  <div class="ls-article-surface">
+  <main class="ls-home-main" id="articles">
+    <div class="ls-section-heading">
+      <h2 th:text="${#strings.isEmpty(#strings.trim(theme.config.home?.list_title)) ? '最新文章' : #strings.trim(theme.config.home.list_title)}">最新文章</h2>
+      <a class="ls-section-note" href="/archives">全部 <span aria-hidden="true">↗</span></a>
     </div>
+    <div class="ls-post-list">
+      <article class="ls-post" th:each="post : ${posts.items}"
+               th:classappend="${theme.config.home?.show_covers != false and not #strings.isEmpty(post.spec.cover)} ? 'has-cover'">
+        <div class="ls-post-body">
+          <div class="ls-post-meta">
+            <time th:datetime="${post.spec.publishTime}" th:text="${#dates.format(post.spec.publishTime,'yyyy.MM.dd')}"></time>
+            <a th:if="${not #lists.isEmpty(post.categories)}" th:href="${post.categories[0].status.permalink}" th:text="${post.categories[0].spec.displayName}"></a>
+          </div>
+          <h2 class="ls-post-title"><a th:href="${post.status.permalink}" th:text="${post.spec.title}"></a></h2>
+          <p class="ls-post-excerpt" th:if="${not #strings.isEmpty(post.status.excerpt)}" th:text="${post.status.excerpt}"></p>
+          <a class="ls-post-more" th:href="${post.status.permalink}" th:attr="aria-label=|阅读全文：${post.spec.title}|">阅读全文</a>
+        </div>
+        <a class="ls-post-cover" th:if="${theme.config.home?.show_covers != false and not #strings.isEmpty(post.spec.cover)}"
+           th:href="${post.status.permalink}" tabindex="-1" aria-hidden="true">
+          <img th:src="${post.spec.cover}" alt="" loading="lazy" decoding="async" width="520" height="340" />
+        </a>
+      </article>
+      <p class="ls-empty" th:if="${#lists.isEmpty(posts.items)}">文章正在准备中。</p>
+    </div>
+    <nav class="ls-pagination" aria-label="文章分页" th:if="${posts.hasPrevious() || posts.hasNext()}">
+      <a th:if="${posts.hasPrevious()}" th:href="${posts.prevUrl}">← 上一页</a>
+      <span th:text="|${posts.page} / ${posts.totalPages}|"></span>
+      <a th:if="${posts.hasNext()}" th:href="${posts.nextUrl}">下一页 →</a>
+    </nav>
+  </main>
+  </div>
 </include>

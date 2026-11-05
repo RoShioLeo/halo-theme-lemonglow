@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh" xmlns:th="https://www.thymeleaf.org">
+<html lang="zh" xmlns:th="https://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <include src="color-scheme.html"></include>
     <slot name="head">
       <title th:text="${site.title}"></title>
     </slot>
@@ -10,17 +11,23 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="renderer" content="webkit" />
+    <link rel="icon" th:href="${#strings.isEmpty(site.favicon) ? '/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6' : site.favicon}" />
     <link rel="alternate" type="application/rss+xml" title="atom 1.0" href="/rss.xml" />
     <include src="styles.html"></include>
     <script type="module" src="./assets/main.ts"></script>
   </head>
-  <body>
-    <include src="sidebar.html"></include>
-    <div class="main">
-      <include src="page-top.html"></include>
-      <div class="content">
+  <body class="lemonslice" th:classappend="${_templateId == 'index' ? (posts.page == 1 and theme.config.home?.hero_enabled != false ? 'home-page has-hero' : 'home-page has-no-hero') : 'inner-page has-no-hero'}">
+    <a class="ls-skip-link" href="#main-content">跳到正文</a>
+    <include src="header.html"></include>
+    <th:block th:if="${_templateId != 'index'}">
+      <include src="sidebar.html"></include>
+    </th:block>
+    <div th:class="${_templateId == 'index'} ? 'ls-home-layout' : 'main'">
+      <div th:class="${_templateId == 'index'} ? 'ls-home-content' : 'content'" id="main-content">
         <slot />
       </div>
     </div>
+    <include src="footer.html"></include>
+    <include src="back-to-top.html"></include>
   </body>
 </html>

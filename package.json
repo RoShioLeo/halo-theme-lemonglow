@@ -1,35 +1,33 @@
 {
-  "name": "@halo-dev/halo-theme-anatole",
-  "version": "2.0.0",
-  "description": "Anatole theme of Halo",
+  "name": "@roshioleo/halo-theme-lemonglow",
+  "version": "0.1.5",
+  "description": "LemonGlow Halo theme, based on Anatole.",
   "type": "module",
   "scripts": {
     "dev": "vite build --watch",
     "build": "pnpm run build-only && pnpm package",
-    "build-only": "tsc && vite build",
+    "build-only": "node scripts/generate-markdown-palette.mjs && node scripts/build-branding-ui.mjs && tsc && vite build",
     "lint": "eslint ./src --ext .js,.cjs,.mjs,.ts,.cts,.mts --ignore-path .gitignore",
     "package": "theme-package",
     "prettier": "prettier --write './src/**/*.{js,ts,css,scss,json,yml,yaml,html}' './*.{cjs,js,json,yml,yaml}'"
   },
-  "homepage": "https://github.com/halo-dev/halo-theme-anatole#readme",
+  "homepage": "https://github.com/RoShioLeo/halo-theme-lemonglow",
   "bugs": {
-    "url": "https://github.com/halo-dev/halo-theme-anatole/issues"
+    "url": "https://github.com/RoShioLeo/halo-theme-lemonglow/issues"
   },
   "author": {
-    "name": "Halo OSS Organization",
-    "url": "https://github.com/halo-dev",
-    "email": "hi@halo.run"
+    "url": "https://blog.lemonslice.cloud",
+    "name": "RoShioLeo"
   },
   "maintainers": [
     {
-      "name": "Ryan Wang",
-      "url": "https://github.com/ruibaby",
-      "email": "i@ryanc.cc"
+      "url": "https://github.com/RoShioLeo",
+      "name": "RoShioLeo"
     }
   ],
   "license": "GPL-3.0",
   "repository": {
-    "url": "https://github.com/halo-dev/halo-theme-anatole",
+    "url": "https://github.com/RoShioLeo/halo-theme-lemonglow.git",
     "type": "git"
   },
   "devDependencies": {

@@ -1,0 +1,24 @@
+/* The original gallery keeps its dark image canvas and themed side panel. */
+.ls-photo-page {
+  background: var(--ls-paper);
+  color: var(--ls-muted);
+}
+
+.ls-photo-page #main {
+  background: var(--ls-paper);
+  color: var(--ls-muted);
+  scrollbar-color: var(--ls-scrollbar) var(--ls-paper);
+}
+
+.ls-photo-page #main :is(h1, h2, h3, h4, h5, h6),
+.ls-photo-page #main a:hover {
+  color: var(--ls-ink);
+}
+
+.ls-photo-page #footer .copyright {
+  color: var(--ls-muted);
+}
+
+.ls-photo-page.fullscreen [data-back-to-top] {
+  display: none;
+}

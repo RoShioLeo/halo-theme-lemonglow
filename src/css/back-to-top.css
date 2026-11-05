@@ -1,0 +1,62 @@
+[data-back-to-top] {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--ls-ink, #292b2a);
+  border-radius: 50%;
+  background: var(--ls-ink, #292b2a);
+  color: var(--ls-paper, #fff);
+  cursor: pointer;
+  transition: opacity 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-back-to-top][hidden] {
+  display: none !important;
+}
+
+/* The standalone photo panel has its own fixed layer at z-index 10000. */
+[data-back-to-top-scroll] ~ [data-back-to-top] {
+  z-index: 10001;
+}
+
+.ls-back-to-top[data-back-to-top]:hover {
+  border-color: var(--ls-ink, #292b2a);
+  background: var(--ls-ink, #292b2a);
+  color: var(--ls-paper, #fff);
+  opacity: 0.88;
+}
+
+[data-back-to-top]:focus-visible {
+  outline: 2px solid var(--ls-ink, #292b2a);
+  outline-offset: 4px;
+}
+
+[data-back-to-top] svg {
+  display: block;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  [data-back-to-top] {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-back-to-top] {
+    transition: none;
+  }
+}

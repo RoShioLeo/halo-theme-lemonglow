@@ -1,0 +1,1485 @@
+/* LemonSlice: an immersive homepage with Anatole's quiet reading rhythm. */
+html {
+  scrollbar-gutter: stable;
+}
+
+body.lemonslice {
+  --halo-search-widget-kbd-border-color: var(--ls-input-border);
+  --halo-search-widget-kbd-shadow: none;
+  --ls-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  /* Spacing is restricted to powers of two; typography and sizing stay separate. */
+  --ls-space-4: 4px;
+  --ls-space-8: 8px;
+  --ls-space-16: 16px;
+  --ls-space-32: 32px;
+  --ls-space-64: 64px;
+  --ls-space-128: 128px;
+  --ls-space-256: 256px;
+  --ls-page-gutter: var(--ls-space-32);
+  --ls-header-gutter: var(--ls-space-64);
+  --ls-sidebar-width: 256px;
+  --ls-content-width: 980px;
+  --ls-header-height: 78px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  width: 100%;
+  background: var(--ls-paper);
+  color: var(--ls-ink);
+  font-family: var(--ls-font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.lemonslice *,
+.lemonslice *::before,
+.lemonslice *::after {
+  box-sizing: border-box;
+}
+
+.lemonslice img {
+  max-width: 100%;
+}
+
+.lemonslice ::selection {
+  background: var(--ls-selection);
+  color: var(--ls-ink);
+}
+
+.lemonslice * {
+  scrollbar-color: var(--ls-scrollbar) var(--ls-paper);
+}
+
+.lemonslice *::-webkit-scrollbar-track-piece {
+  background-color: var(--ls-paper);
+}
+
+.lemonslice *::-webkit-scrollbar-thumb {
+  background-color: var(--ls-scrollbar);
+}
+
+.lemonslice *::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ls-scrollbar-hover);
+}
+
+.lemonslice a {
+  color: inherit;
+}
+
+.lemonslice a:focus-visible,
+.lemonslice button:focus-visible {
+  outline: 2px solid var(--ls-accent);
+  outline-offset: var(--ls-space-8);
+}
+
+body.lemonslice > .main,
+body.lemonslice > .ls-home-layout {
+  flex: 1 0 auto;
+}
+
+.lemonslice [hidden] {
+  display: none !important;
+}
+
+.lemonslice .ls-skip-link {
+  position: fixed;
+  top: var(--ls-space-8);
+  left: var(--ls-space-16);
+  z-index: 50;
+  padding: var(--ls-space-8) var(--ls-space-16);
+  background: var(--ls-paper);
+  color: var(--ls-ink);
+  transform: translateY(-160%);
+}
+
+.lemonslice .ls-skip-link:focus {
+  transform: none;
+}
+
+.lemonslice .ls-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ls-space-32);
+  width: 100%;
+  min-height: var(--ls-header-height);
+  padding: 0 var(--ls-header-gutter);
+  color: #fff;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+/* Share the homepage article column's edges across desktop breakpoints. */
+.lemonslice.home-page .ls-header {
+  padding-right: max(var(--ls-page-gutter), calc((100% - var(--ls-content-width)) / 2));
+  padding-left: max(var(--ls-page-gutter), calc((100% - var(--ls-content-width)) / 2));
+}
+
+.lemonslice .ls-header.is-scrolled,
+.lemonslice.home-page.has-no-hero .ls-header,
+.lemonslice.inner-page .ls-header {
+  color: var(--ls-ink);
+  background: var(--ls-paper);
+  border-bottom-color: var(--ls-faint);
+}
+
+.lemonslice .ls-brand {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-right: auto;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lemonslice .ls-brand img {
+  display: block;
+  width: auto;
+  max-width: 150px;
+  max-height: 34px;
+}
+
+.lemonslice .ls-nav,
+.lemonslice .ls-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--ls-space-32);
+}
+
+.lemonslice .ls-nav a,
+.lemonslice .ls-actions a,
+.lemonslice .ls-actions button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--ls-space-4) 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lemonslice .ls-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: var(--ls-space-8);
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  content: "";
+  transition: opacity 150ms ease;
+}
+
+.lemonslice .ls-nav a:hover::after,
+.lemonslice .ls-nav a[aria-current]::after,
+.lemonslice .ls-nav .current a::after {
+  opacity: 0.7;
+}
+
+.lemonslice .ls-actions {
+  gap: var(--ls-space-16);
+}
+
+.lemonslice .ls-color-mode {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  min-height: 44px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.lemonslice .ls-color-mode-toggle {
+  width: 100%;
+  min-height: 44px;
+}
+
+.lemonslice .ls-color-mode-toggle:focus-visible {
+  outline: 2px solid var(--ls-accent);
+  outline-offset: var(--ls-space-4);
+  border-radius: var(--ls-space-4);
+}
+
+.lemonslice .ls-color-mode [data-color-mode-icon] {
+  display: none;
+}
+
+html[data-color-mode="system"] .ls-color-mode [data-color-mode-icon="system"],
+html[data-color-mode="light"] .ls-color-mode [data-color-mode-icon="light"],
+html[data-color-mode="dark"] .ls-color-mode [data-color-mode-icon="dark"] {
+  display: block;
+}
+
+.lemonslice .ls-header-inner .ls-actions {
+  margin-left: auto;
+}
+
+.lemonslice .ls-user-name {
+  display: block;
+  min-width: 0;
+  max-width: 128px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lemonslice .ls-actions svg,
+.lemonslice .ls-menu-toggle svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.lemonslice .ls-actions .ls-menu-toggle {
+  display: none;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  margin-right: calc(0px - var(--ls-space-8));
+  padding: var(--ls-space-8);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lemonslice .ls-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 36rem;
+  min-height: max(36rem, var(--ls-hero-height, 100svh));
+  isolation: isolate;
+  background: #3e4949;
+  color: #fff;
+}
+
+.lemonslice .ls-hero-image,
+.lemonslice .ls-hero-shade {
+  /* A fixed image gives the paper layer something stationary to scroll over. */
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+}
+
+.lemonslice .ls-hero-image {
+  object-fit: cover;
+  object-position: var(--ls-hero-focus, center);
+}
+
+/* Full-width paper prevents the fixed landscape showing beside the narrow list. */
+.lemonslice .ls-article-surface {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: var(--ls-paper);
+}
+
+.lemonslice .ls-hero-shade {
+  background: linear-gradient(180deg, rgb(12 22 21 / 0.23) 0%, rgb(13 21 23 / 0.09) 38%, rgb(10 20 19 / 0.29) 100%), rgb(10 18 18 / var(--ls-hero-overlay, 0.2));
+}
+
+/* Let the landscape dissolve into the article paper, without a hard seam. */
+.lemonslice .ls-hero::after {
+  position: absolute;
+  inset: auto 0 -1px;
+  z-index: 0;
+  height: clamp(130px, 23svh, 240px);
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--ls-paper-rgb) / 0) 0%,
+    rgb(var(--ls-paper-rgb) / 0.08) 18%,
+    rgb(var(--ls-paper-rgb) / 0.32) 42%,
+    rgb(var(--ls-paper-rgb) / 0.72) 72%,
+    var(--ls-paper) 100%
+  );
+  pointer-events: none;
+  content: "";
+}
+
+.lemonslice .ls-hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(960px, 100%);
+  padding: var(--ls-space-128) var(--ls-page-gutter) var(--ls-space-128);
+  text-align: center;
+}
+
+.lemonslice .ls-eyebrow {
+  margin: 0 0 var(--ls-space-32);
+  color: rgb(255 255 255 / 0.8);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.36em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.lemonslice .ls-hero-title {
+  margin: 0;
+  min-height: 1.5em;
+  color: inherit;
+  font-family: inherit;
+  font-size: clamp(34px, 4.3vw, 66px);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+html.ls-typewriter-pending .lemonslice .ls-hero-title {
+  visibility: hidden;
+}
+
+.lemonslice .ls-hero-type-ending {
+  white-space: nowrap;
+}
+
+.lemonslice .ls-hero-type-character {
+  letter-spacing: 0;
+}
+
+.lemonslice .ls-hero-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: var(--ls-space-4);
+  background: currentColor;
+  vertical-align: -0.08em;
+  animation: ls-hero-caret-blink 1s step-end infinite;
+}
+
+@keyframes ls-hero-caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.lemonslice .ls-hero-subtitle {
+  margin: var(--ls-space-32) 0 0;
+  color: rgb(255 255 255 / 0.87);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 2;
+  overflow-wrap: anywhere;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 640ms ease, transform 640ms ease;
+  transition-delay: 1s;
+}
+
+html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
+.lemonslice .ls-hero-title[data-typing-state="waiting"] + .ls-hero-subtitle,
+.lemonslice .ls-hero-title[data-typing-state="typing"] + .ls-hero-subtitle {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(var(--ls-space-8));
+}
+
+.lemonslice .ls-scroll {
+  position: absolute;
+  z-index: 1;
+  bottom: var(--ls-space-32);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ls-space-8);
+  min-width: 100px;
+  min-height: 54px;
+  padding: var(--ls-space-4) var(--ls-space-8);
+  color: #fff;
+  text-shadow: 0 1px 7px rgb(0 0 0 / 0.5);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  line-height: 1.5;
+  transform: translateX(-50%);
+}
+
+.lemonslice .ls-scroll-arrows {
+  display: block;
+  width: 24px;
+  height: 36px;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.45));
+}
+
+.lemonslice .ls-scroll-arrows path {
+  opacity: 0.35;
+  animation: ls-chevron-flow 1.8s ease-in-out infinite;
+}
+
+.lemonslice .ls-scroll-arrows path:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.lemonslice .ls-scroll-arrows path:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+@keyframes ls-chevron-flow {
+  0%, 70%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+}
+
+.lemonslice.home-page > .sidebar {
+  display: none;
+}
+
+.lemonslice.home-page > .main,
+.lemonslice.home-page .content {
+  position: static;
+  float: none;
+  width: 100% !important;
+  margin: 0;
+  padding: 0;
+}
+
+.lemonslice .ls-home-main {
+  width: min(var(--ls-content-width), calc(100% - var(--ls-page-gutter) - var(--ls-page-gutter)));
+  margin: 0 auto;
+  padding: var(--ls-space-64) 0 var(--ls-space-64);
+  scroll-margin-top: calc(var(--ls-header-height) + var(--ls-space-16));
+}
+
+.lemonslice.home-page.has-no-hero .ls-home-main {
+  padding-top: calc(var(--ls-header-height) + var(--ls-space-64));
+}
+
+.lemonslice .ls-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ls-space-16);
+  margin: 0 0 var(--ls-space-4);
+  padding: 0 0 var(--ls-space-16);
+  border-bottom: 1px solid var(--ls-faint);
+  color: var(--ls-ink);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.8;
+}
+
+.lemonslice .ls-section-heading h2,
+.lemonslice .ls-section-heading h3 {
+  margin: 0;
+  font: inherit;
+}
+
+.lemonslice .ls-section-note {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.8;
+}
+
+.lemonslice .ls-post-list {
+  width: 100%;
+}
+
+.lemonslice .ls-post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ls-space-32);
+  margin: 0;
+  padding: var(--ls-space-32) 0;
+  border: 0;
+  border-bottom: 1px solid var(--ls-faint);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.lemonslice .ls-post.has-cover {
+  grid-template-columns: minmax(0, 1fr) 220px;
+}
+
+.lemonslice .ls-post-body {
+  min-width: 0;
+}
+
+.lemonslice .ls-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ls-space-8) var(--ls-space-16);
+  margin: 0 0 var(--ls-space-8);
+  color: var(--ls-muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.065em;
+  line-height: 1.8;
+}
+
+.lemonslice .ls-post-meta a {
+  text-decoration: none;
+}
+
+.lemonslice .ls-post-meta a:hover {
+  color: var(--ls-accent);
+}
+
+.lemonslice .ls-post-title {
+  margin: 0 0 var(--ls-space-16);
+  color: var(--ls-ink);
+  font-size: clamp(20px, 2.15vw, 26px);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.lemonslice .ls-post-title a {
+  color: inherit;
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+
+.lemonslice .ls-post-title a:hover {
+  text-decoration: underline;
+}
+
+.lemonslice .ls-post-excerpt {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ls-excerpt);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 2;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.lemonslice .ls-post-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ls-space-8);
+  min-height: 40px;
+  margin: var(--ls-space-16) 0 calc(0px - var(--ls-space-8));
+  color: var(--ls-muted);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+}
+
+.lemonslice .ls-post-more::after {
+  content: "\2192";
+  transition: transform 150ms ease;
+}
+
+.lemonslice .ls-post-more:hover {
+  color: var(--ls-accent);
+}
+
+.lemonslice .ls-post-more:hover::after {
+  transform: translateX(3px);
+}
+
+.lemonslice .ls-post-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ls-cover);
+  text-decoration: none;
+}
+
+.lemonslice .ls-post-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.lemonslice .ls-post-cover:hover img {
+  transform: scale(1.025);
+}
+
+.lemonslice .ls-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ls-space-16);
+  margin: 0;
+  padding: var(--ls-space-32) 0 0;
+  color: var(--ls-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.lemonslice .ls-pagination a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--ls-space-4) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lemonslice .ls-pagination a:hover {
+  color: var(--ls-ink);
+}
+
+.lemonslice .ls-footer {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  background: var(--ls-paper);
+  margin: 0;
+  padding: 0 var(--ls-page-gutter);
+  border-top: 1px solid var(--ls-faint);
+  color: var(--ls-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.lemonslice .ls-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ls-space-16) var(--ls-space-32);
+  width: min(var(--ls-content-width), 100%);
+  margin: 0 auto;
+  padding: var(--ls-space-32) 0;
+}
+
+.lemonslice .ls-footer p {
+  margin: 0;
+}
+
+.lemonslice .ls-copyright {
+  white-space: nowrap;
+}
+
+.lemonslice .ls-footer-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ls-space-8);
+  min-width: 0;
+}
+
+.lemonslice .ls-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ls-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lemonslice .ls-social-links li {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+.lemonslice .ls-social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ls-space-32);
+  height: var(--ls-space-32);
+  color: inherit;
+  line-height: 1;
+}
+
+.lemonslice .ls-social-links a:focus-visible {
+  border-radius: var(--ls-space-4);
+  outline-offset: 2px;
+}
+
+.lemonslice .ls-social-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.lemonslice .ls-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ls-space-8) var(--ls-space-16);
+}
+
+.lemonslice .ls-footer a {
+  text-decoration: none;
+}
+
+.lemonslice .ls-footer a:hover {
+  color: var(--ls-ink);
+}
+
+.lemonslice .ls-footer .ls-icp {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* A compact identity and a useful reading guide, away from the homepage hero. */
+.lemonslice.inner-page .sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 21;
+  width: var(--ls-sidebar-width) !important;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ls-space-32);
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--ls-space-64) var(--ls-space-32) var(--ls-space-32);
+  overflow-y: auto;
+  border-right: 1px solid var(--ls-faint);
+  background-color: var(--ls-paper);
+}
+
+.lemonslice .ls-sidebar-profile {
+  flex-shrink: 0;
+  text-align: left;
+}
+
+.lemonslice .ls-sidebar-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ls-muted);
+  font-size: 28px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.lemonslice .ls-sidebar-avatar.is-round {
+  border-radius: 50%;
+}
+
+.lemonslice .ls-sidebar-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lemonslice .ls-sidebar-name {
+  margin: var(--ls-space-16) 0 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lemonslice .ls-sidebar-name a {
+  text-decoration: none;
+}
+
+.lemonslice .ls-sidebar-description {
+  margin: var(--ls-space-8) 0 0;
+  color: var(--ls-muted);
+  font-size: 12px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.lemonslice .ls-sidebar-label {
+  flex-shrink: 0;
+  margin: 0 0 var(--ls-space-16);
+  color: var(--ls-muted);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.lemonslice .ls-toc {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 64px;
+}
+
+.lemonslice .ls-toc-list {
+  min-height: 0;
+  margin: 0;
+  padding: 0 var(--ls-space-8) 0 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  border-left: 1px solid var(--ls-faint);
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.lemonslice .ls-toc-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.lemonslice .ls-toc-list a,
+.lemonslice .ls-sidebar-explore a {
+  display: block;
+  padding: var(--ls-space-8) 0;
+  color: var(--ls-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.lemonslice .ls-toc-list a {
+  margin-left: -1px;
+  padding-left: var(--ls-space-16);
+  border-left: 1px solid transparent;
+}
+
+.lemonslice .ls-toc-list .is-nested a {
+  padding-left: var(--ls-space-32);
+}
+
+.lemonslice .ls-toc-list a:hover,
+.lemonslice .ls-toc-list a[aria-current],
+.lemonslice .ls-sidebar-explore a:hover,
+.lemonslice .ls-sidebar-explore a[aria-current] {
+  color: var(--ls-ink);
+}
+
+.lemonslice .ls-toc-list a[aria-current] {
+  border-left-color: var(--ls-ink);
+  font-weight: 500;
+}
+
+.lemonslice .ls-sidebar-explore {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.lemonslice .ls-sidebar-footer-slot {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+.lemonslice.inner-page .sidebar .ls-footer {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.lemonslice .sidebar .ls-footer-inner,
+.lemonslice .sidebar .ls-footer-identity,
+.lemonslice .sidebar .ls-footer-links {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ls-space-8);
+}
+
+.lemonslice .sidebar .ls-footer-inner {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html.has-article-toc {
+  scroll-behavior: smooth;
+}
+
+.lemonslice #post-content :is(h2, h3) {
+  scroll-margin-top: calc(var(--ls-header-height) + var(--ls-space-16));
+}
+
+.lemonslice.inner-page .ls-header {
+  left: var(--ls-sidebar-width);
+  width: calc(100% - var(--ls-sidebar-width));
+  padding-right: var(--ls-page-gutter);
+  padding-left: var(--ls-page-gutter);
+}
+
+.lemonslice.inner-page > .main {
+  min-width: 0;
+  margin-left: var(--ls-sidebar-width);
+}
+
+.lemonslice.inner-page .content {
+  position: static;
+  float: none;
+  width: min(900px, 100%) !important;
+  margin: 0 auto;
+  padding: calc(var(--ls-header-height) + var(--ls-space-32)) var(--ls-page-gutter) var(--ls-space-64);
+}
+
+.lemonslice.inner-page .post,
+.lemonslice.inner-page .pagination,
+.lemonslice.inner-page .list-with-title {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+/* One reading column: the heading, article, pagination and comments share its edges. */
+.lemonslice.inner-page .ls-page-heading {
+  margin: 0 0 var(--ls-space-32);
+  border-color: var(--ls-faint);
+}
+
+.lemonslice.inner-page .ls-page-heading > div {
+  padding-bottom: var(--ls-space-16);
+}
+
+.lemonslice.inner-page .ls-page-title {
+  margin: 0;
+  color: var(--ls-ink);
+  font-family: var(--ls-font-sans);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lemonslice.inner-page .post {
+  margin: 0 0 var(--ls-space-32);
+  background: transparent;
+}
+
+.lemonslice.inner-page .post-page,
+.lemonslice.inner-page #post-content,
+.lemonslice.inner-page #comment_widget {
+  min-width: 0;
+  width: 100%;
+}
+
+.lemonslice.inner-page .pagination {
+  margin: var(--ls-space-32) 0;
+  padding: 0 0 var(--ls-space-32);
+  border-color: var(--ls-faint);
+}
+
+.lemonslice.inner-page .pagination a {
+  padding: var(--ls-space-8) var(--ls-space-16);
+  color: var(--ls-muted);
+  border-color: var(--ls-faint);
+}
+
+.lemonslice.inner-page .pagination a:hover {
+  color: var(--ls-ink);
+  border-color: var(--ls-ink);
+}
+
+.lemonslice.inner-page .list-with-title {
+  margin: var(--ls-space-32) 0;
+}
+
+.lemonslice.inner-page .listing-title {
+  color: var(--ls-ink);
+}
+
+.lemonslice.inner-page .listing-post a {
+  color: var(--ls-excerpt);
+}
+
+.lemonslice.inner-page .listing-post a:hover {
+  color: var(--ls-accent);
+}
+
+.lemonslice.inner-page .listing-post .post-time,
+.lemonslice.inner-page .post-info .meta,
+.lemonslice.inner-page .post-info .meta a {
+  color: var(--ls-muted);
+}
+
+.lemonslice .ls-text-strong {
+  color: var(--ls-ink);
+}
+
+.lemonslice .ls-text-muted {
+  color: var(--ls-muted);
+}
+
+.lemonslice .text-red-700,
+.lemonslice .hover\:text-red-700:hover {
+  color: var(--ls-like);
+}
+
+.lemonslice .ls-bg-paper {
+  background-color: var(--ls-paper);
+}
+
+.lemonslice .ls-bg-surface {
+  background-color: var(--ls-surface);
+}
+
+.lemonslice .ls-border,
+.lemonslice .ls-divide > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--ls-faint);
+}
+
+.lemonslice .ls-border:hover {
+  border-color: var(--ls-input-border);
+}
+
+.lemonslice.inner-page .list-with-title .listing-post {
+  padding-bottom: var(--ls-space-8);
+}
+
+.lemonslice.inner-page #comment_widget {
+  margin: var(--ls-space-32) 0;
+}
+
+.lemonslice [data-ls-comments] {
+  --halo-cw-base-font-family: var(--ls-font-sans);
+  min-height: 128px;
+}
+
+.lemonslice .ls-comment-loading {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 14px;
+}
+
+.lemonslice.inner-page .post-title h3 {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.lemonslice.inner-page .post-info .meta {
+  height: auto;
+  min-height: 25px;
+}
+
+.lemonslice.inner-page .post-info .meta .info {
+  float: none;
+  line-height: 2;
+}
+
+.lemonslice.inner-page .post-info .meta .info span {
+  margin-right: var(--ls-space-8);
+}
+
+.lemonslice.inner-page .post-info .meta .info a {
+  padding-right: var(--ls-space-8);
+}
+
+.lemonslice.inner-page .post-info .meta .info i {
+  margin-right: var(--ls-space-4);
+}
+
+.lemonslice.inner-page .markdown-body {
+  background-color: var(--ls-paper);
+  color: var(--ls-ink);
+  font-family: var(--ls-font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+
+.lemonslice.inner-page .markdown-body :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 600;
+  margin-top: var(--ls-space-32);
+  margin-bottom: var(--ls-space-16);
+}
+
+.lemonslice.inner-page .markdown-body h2 {
+  font-size: 24px;
+}
+
+.lemonslice.inner-page .markdown-body h3 {
+  font-size: 20px;
+}
+
+.lemonslice.inner-page .markdown-body :is(p, ul, ol, blockquote, pre, table) {
+  margin-top: 0;
+  margin-bottom: var(--ls-space-16);
+}
+
+.lemonslice.inner-page .markdown-body :is(ul, ol) {
+  padding-left: var(--ls-space-32);
+}
+
+.lemonslice.inner-page .markdown-body blockquote {
+  padding: 0 var(--ls-space-16);
+}
+
+.lemonslice.inner-page .markdown-body > :first-child {
+  margin-top: 0;
+}
+
+.lemonslice.inner-page .markdown-body pre {
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.lemonslice.inner-page .markdown-body pre code {
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  background-color: transparent;
+  border-color: var(--ls-faint);
+}
+
+.lemonslice.inner-page .markdown-body img {
+  height: auto;
+}
+
+.lemonslice.inner-page .ls-footer {
+  margin-left: var(--ls-sidebar-width);
+}
+
+@media (min-width: 1800px) {
+  .lemonslice .ls-hero-content {
+    padding-bottom: var(--ls-space-128);
+  }
+}
+
+@media (max-width: 1050px) {
+  body.lemonslice {
+    --ls-header-gutter: var(--ls-space-32);
+  }
+
+  .lemonslice .ls-header {
+    gap: var(--ls-space-32);
+    padding-right: var(--ls-header-gutter);
+    padding-left: var(--ls-header-gutter);
+  }
+
+  .lemonslice .ls-nav {
+    gap: var(--ls-space-32);
+  }
+
+  .lemonslice.inner-page {
+    --ls-sidebar-width: 192px;
+  }
+
+  .lemonslice.inner-page .sidebar {
+    padding-right: var(--ls-space-16);
+    padding-left: var(--ls-space-16);
+  }
+
+  .lemonslice .ls-sidebar-name {
+    font-size: 18px;
+  }
+
+}
+
+@media (max-width: 760px) {
+  body.lemonslice {
+    --ls-header-height: 66px;
+    --ls-page-gutter: var(--ls-space-16);
+    --ls-header-gutter: var(--ls-space-16);
+  }
+
+  .lemonslice .ls-header,
+  .lemonslice.inner-page .ls-header {
+    left: 0;
+    gap: var(--ls-space-16);
+    width: 100%;
+    padding-right: var(--ls-header-gutter);
+    padding-left: var(--ls-header-gutter);
+  }
+
+  .lemonslice .ls-brand {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+  }
+
+  .lemonslice .ls-actions {
+    gap: var(--ls-space-16);
+  }
+
+  .lemonslice .ls-user-name {
+    max-width: 64px;
+  }
+
+  .lemonslice .ls-actions .ls-menu-toggle {
+    display: inline-flex;
+  }
+
+  .lemonslice .ls-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: var(--ls-space-16) 0;
+    border-bottom: 1px solid var(--ls-faint);
+    background: var(--ls-paper);
+    color: var(--ls-ink);
+  }
+
+  .lemonslice .ls-header.is-menu-open,
+  .lemonslice .ls-header[data-menu-open="true"] {
+    color: var(--ls-ink);
+    background: var(--ls-paper);
+  }
+
+  .lemonslice .ls-header.is-menu-open .ls-nav,
+  .lemonslice .ls-header[data-menu-open="true"] .ls-nav,
+  .lemonslice .ls-nav.is-open {
+    display: flex;
+  }
+
+  .lemonslice .ls-nav a {
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 100%;
+    min-height: 48px;
+    padding: var(--ls-space-8) var(--ls-page-gutter);
+    font-size: 15px;
+    white-space: normal;
+  }
+
+  .lemonslice .ls-nav a:hover,
+  .lemonslice .ls-nav a[aria-current],
+  .lemonslice .ls-nav .current a {
+    background: var(--ls-option-hover);
+  }
+
+  .lemonslice .ls-nav a::after {
+    display: none;
+  }
+
+  .lemonslice .ls-nav a:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .lemonslice .ls-hero {
+    min-height: 32rem;
+    min-height: max(32rem, min(var(--ls-hero-height, 100svh), 88svh));
+  }
+
+  .lemonslice .ls-hero-content {
+    padding: var(--ls-space-128) var(--ls-page-gutter) var(--ls-space-128);
+  }
+
+  .lemonslice .ls-hero-title {
+    font-size: clamp(30px, 6vw, 44px);
+    letter-spacing: 0.14em;
+  }
+
+  .lemonslice .ls-eyebrow {
+    margin-bottom: var(--ls-space-16);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+  }
+
+  .lemonslice .ls-hero-subtitle {
+    margin-top: var(--ls-space-16);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+
+  .lemonslice .ls-home-main {
+    width: calc(100% - var(--ls-page-gutter) - var(--ls-page-gutter));
+    padding-top: var(--ls-space-64);
+    padding-bottom: var(--ls-space-32);
+  }
+
+  .lemonslice.home-page.has-no-hero .ls-home-main {
+    padding-top: calc(var(--ls-header-height) + var(--ls-space-32));
+  }
+
+  .lemonslice .ls-post {
+    gap: var(--ls-space-32);
+    padding: var(--ls-space-32) 0;
+  }
+
+  .lemonslice .ls-post.has-cover {
+    grid-template-columns: minmax(0, 1fr) 170px;
+  }
+
+  .lemonslice .ls-post-title {
+    font-size: 21px;
+  }
+
+  .lemonslice .ls-post-excerpt {
+    font-size: 12px;
+  }
+
+  .lemonslice .ls-footer {
+    padding-right: var(--ls-page-gutter);
+    padding-left: var(--ls-page-gutter);
+  }
+
+  .lemonslice.inner-page .sidebar {
+    display: none;
+  }
+
+  .lemonslice.inner-page > .main,
+  .lemonslice.inner-page .ls-footer {
+    margin-left: 0;
+  }
+
+
+  .lemonslice.inner-page .content {
+    width: 100% !important;
+    padding: calc(var(--ls-header-height) + var(--ls-space-32)) var(--ls-page-gutter) var(--ls-space-32);
+  }
+
+  .lemonslice.inner-page .list-with-title .listing .listing-post {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--ls-space-4) var(--ls-space-16);
+    padding-bottom: var(--ls-space-16);
+  }
+
+  .lemonslice.inner-page .list-with-title .listing .listing-post .post-time {
+    float: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .lemonslice .ls-post.has-cover {
+    grid-template-columns: minmax(0, 1fr) 106px;
+    gap: var(--ls-space-16);
+  }
+
+  .lemonslice .ls-post-cover {
+    align-self: start;
+    margin-top: var(--ls-space-32);
+    aspect-ratio: 1.05;
+    border-radius: 3px;
+  }
+
+  .lemonslice .ls-post-title {
+    margin-bottom: var(--ls-space-8);
+    font-size: 19px;
+    line-height: 1.65;
+  }
+
+  .lemonslice .ls-post-meta {
+    gap: var(--ls-space-4) var(--ls-space-8);
+    margin-bottom: var(--ls-space-8);
+    font-size: 10px;
+  }
+
+  .lemonslice .ls-post-excerpt {
+    -webkit-line-clamp: 2;
+  }
+
+  .lemonslice .ls-post-more {
+    margin-top: var(--ls-space-8);
+  }
+
+  .lemonslice .ls-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ls-space-8);
+    padding: var(--ls-space-32) 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .lemonslice .ls-header {
+    gap: var(--ls-space-16);
+    padding-right: var(--ls-header-gutter);
+    padding-left: var(--ls-header-gutter);
+  }
+
+  .lemonslice .ls-actions {
+    gap: var(--ls-space-8);
+  }
+
+  .lemonslice .ls-brand {
+    font-size: 13px;
+  }
+
+  .lemonslice .ls-home-main {
+    width: calc(100% - var(--ls-page-gutter) - var(--ls-page-gutter));
+  }
+
+  .lemonslice .ls-post.has-cover {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    gap: var(--ls-space-16);
+  }
+
+  .lemonslice .ls-post-title {
+    font-size: 18px;
+  }
+
+  .lemonslice .ls-section-heading {
+    align-items: flex-start;
+    gap: var(--ls-space-16);
+  }
+
+  .lemonslice .ls-section-note {
+    max-width: 124px;
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-article-toc,
+  .lemonslice *,
+  .lemonslice *::before,
+  .lemonslice *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .lemonslice .ls-post-cover:hover img {
+    transform: none;
+  }
+}

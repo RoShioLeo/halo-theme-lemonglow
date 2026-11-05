@@ -4,13 +4,15 @@
     <title th:text="|${title} - ${site.title}|"></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <include src="color-scheme.html"></include>
     <link rel="stylesheet" th:href="@{/assets/photo/css/main.css}" />
     <noscript>
       <link rel="stylesheet" th:href="@{/assets/photo/css/noscript.css}" />
     </noscript>
+    <script type="module" src="./assets/photos.ts"></script>
   </head>
-  <body class="is-loading-0 is-loading-1 is-loading-2">
-    <div id="main">
+  <body class="ls-photo-page is-loading-0 is-loading-1 is-loading-2">
+    <div id="main" data-back-to-top-scroll>
       <header id="header">
         <h1 th:text="${title}"></h1>
       </header>
@@ -27,11 +29,13 @@
       </section>
       <footer id="footer">
         <ul class="copyright">
-          <li>&copy; <th:block th:text="${site.title}"></th:block>.</li>
+          <li><th:block th:replace="~{module/copyright :: html}" /></li>
           <li>Design: <a href="https://html5up.net">HTML5 UP</a>.</li>
+          <li><th:block th:replace="~{module/icp :: html}" /></li>
         </ul>
       </footer>
     </div>
+    <include src="back-to-top.html"></include>
     <script th:src="@{/assets/photo/js/jquery.min.js}"></script>
     <script th:src="@{/assets/photo/js/skel.min.js}"></script>
     <script th:src="@{/assets/photo/js/main.js}"></script>

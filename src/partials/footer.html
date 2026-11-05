@@ -1,0 +1,13 @@
+<footer class="ls-footer" data-site-footer>
+  <div class="ls-footer-inner">
+    <div class="ls-footer-identity">
+      <th:block th:replace="~{module/copyright :: html}" />
+      <include src="social-list.html"></include>
+    </div>
+    <div class="ls-footer-links">
+      <a href="https://www.halo.run" target="_blank" rel="noopener noreferrer">Powered by Halo</a>
+      <th:block th:replace="~{module/icp :: html}" />
+      <halo:footer />
+    </div>
+  </div>
+</footer>

@@ -1,5 +1,14 @@
 import "../css/tailwind.css";
 import "../css/style.scss";
+import "../css/color-scheme.scss";
+import "../css/lemonslice.css";
+import "../css/social-icons.css";
+import "../css/back-to-top.css";
+import "./lemonslice.js";
+import "./comments.js";
+import "./sidebar.js";
+import "./search-style.js";
+import "./back-to-top.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const href = location.href; // http://localhost:8090/

@@ -1,7 +1,14 @@
-<ul th:with="social_medias = ${theme.config.social_media.items}" class="social-links mt-1">
-  <li th:each="social_media : ${social_medias}">
-    <a th:href="${social_media.url}" target="_blank" th:title="${social_media.name}">
-      <i class="inline-block h-4 w-4" th:classappend="${social_media.icon}"></i>
-    </a>
-  </li>
-</ul>
+<th:block th:with="social_medias=${(theme.config.social_media?.items ?: {}).?[not #strings.isEmpty(#strings.trim(#this?.url))]},
+             social_names=${ {'i-mdi-rss':'RSS', 'i-mdi-twitter':'Twitter', 'i-mdi-facebook':'Facebook', 'i-mdi-instagram':'Instagram', 'i-mdi-dribbble':'Dribbble', 'i-mdi-sina-weibo':'微博', 'i-mdi-qqchat':'QQ', 'i-mdi-telegram':'Telegram', 'i-mdi-email':'电子邮件', 'i-mdi-github':'GitHub', 'i-mdi-wechat':'微信', 'i-mdi-douban':'豆瓣', 'i-tabler-brand-bilibili':'哔哩哔哩', 'i-simple-icons-xiaohongshu':'小红书', 'i-tabler-brand-zhihu':'知乎', 'i-tabler-brand-tiktok':'抖音', 'i-tabler-brand-douban':'豆瓣'} }">
+  <ul class="ls-social-links" aria-label="社交资料" th:if="${not #lists.isEmpty(social_medias)}">
+    <li th:each="social_media : ${social_medias}"
+        th:with="social_url=${#strings.trim(social_media.url)},
+                 social_icon=${#strings.isEmpty(#strings.trim(social_media.icon)) ? 'i-mdi-link-variant' : #strings.trim(social_media.icon)},
+                 social_name=${#strings.isEmpty(#strings.trim(social_media.name)) ? (social_names.get(social_icon) ?: ('社交主页：' + social_url)) : #strings.trim(social_media.name)}">
+      <a th:href="${social_url}" target="_blank" rel="noopener noreferrer"
+         th:title="${social_name}" th:attr="aria-label=${social_name}">
+        <i class="ls-social-icon" th:classappend="${social_icon}" aria-hidden="true"></i>
+      </a>
+    </li>
+  </ul>
+</th:block>

@@ -13,7 +13,7 @@
     const targetTag = document.getElementById('tag-' + tag)
     if (targetTag) {
         const classList = targetTag.classList
-        highlight ? classList.add('bg-gray-50', 'p-1', 'rounded-lg') : classList.remove('bg-gray-50', 'p-1', 'rounded-lg')
+        highlight ? classList.add('ls-bg-surface', 'p-1', 'rounded-lg') : classList.remove('ls-bg-surface', 'p-1', 'rounded-lg')
     }
 }}"
     >
@@ -22,7 +22,7 @@
           <a
             th:each="tag : ${tags}"
             th:text="|#${tag.spec.displayName}|"
-            class="text-sm text-black/80 hover:font-medium hover:text-black hover:underline"
+            class="text-sm ls-text-strong hover:font-medium hover:underline"
             th:attr="x-data=|{slug:'${tag.spec.slug}'}|"
             x-on:mouseenter="handleHighlightTag(slug,true)"
             x-on:mouseleave="handleHighlightTag(slug,false)"
@@ -33,11 +33,11 @@
           <th:block th:each="tag : ${tags}" th:with="posts=${postFinder.listByTag(1,10,tag.metadata.name)}">
             <div th:id="|tag-${tag.spec.slug}|" th:if="${posts.total gt 0}" class="transition-all duration-300">
               <a th:href="@{${tag.status.permalink}}" class="underline-offset-1 hover:underline">
-                <div class="inline-flex items-center text-base font-medium text-gray-800">
+                <div class="inline-flex items-center text-base font-medium ls-text-strong">
                   <i class="i-mdi-tag h-5 w-5"></i>
                   <span class="ml-2">
                     <th:block th:text="${tag.spec.displayName}"></th:block>
-                    <sup class="ml-1 text-gray-400" th:text="${tag.postCount}"></sup>
+                    <sup class="ml-1 ls-text-muted" th:text="${tag.postCount}"></sup>
                   </span>
                 </div>
               </a>
@@ -47,18 +47,18 @@
                     <div th:each="post : ${posts.items}" class="flex justify-between">
                       <a
                         th:href="@{${post.status.permalink}}"
-                        class="text-sm text-black/80 hover:font-medium hover:text-black hover:underline"
+                        class="text-sm ls-text-strong hover:font-medium hover:underline"
                         th:text="${post.spec.title}"
                       ></a>
                       <span
-                        class="text-sm text-gray-300"
+                        class="text-sm ls-text-muted"
                         th:text="${#dates.format(post.spec.publishTime,'yyyy-MM-dd HH:mm')}"
                       ></span>
                     </div>
                     <div th:if="${posts.total gt 10}" class="mt-2 flex justify-end">
                       <a
                         th:href="@{${tag.status.permalink}}"
-                        class="inline-flex items-center text-sm text-black/60 hover:font-medium hover:text-black hover:underline"
+                        class="inline-flex items-center text-sm ls-text-muted hover:font-medium hover:underline"
                       >
                         <i class="i-mdi-unfold-more-vertical mr-2"></i>
                         更多

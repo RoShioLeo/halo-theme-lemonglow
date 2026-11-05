@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{gateway_fragments/layout :: layout(title = |#{title} - ${site.title}|, head = null, body = ~{::body})}">
+  <th:block th:fragment="body">
+    <main class="gateway-wrapper ls-auth-wrapper ls-auth-password-reset">
+      <div th:replace="~{password-reset/brand::brand}"></div>
+
+      <div class="halo-form-wrapper">
+        <h1 class="ls-auth-title" th:text="${sent} ? #{sent.title} : #{title}">重置密码</h1>
+        <form th:replace="~{gateway_fragments/password_reset_email_send::form}"></form>
+        <div th:replace="~{gateway_fragments/common::passwordResetMethods}"></div>
+      </div>
+
+      <div th:replace="~{gateway_fragments/common::languageSwitcher}"></div>
+    </main>
+  </th:block>
+</html>

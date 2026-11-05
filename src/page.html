@@ -25,13 +25,8 @@
       <div class="post animated fadeInDown">
         <div id="post-content" class="post-content markdown-body" th:utext="${singlePage.content.content}"></div>
       </div>
-      <div id="comment_widget" style="margin: 30px">
-        <halo:comment
-          group="content.halo.run"
-          kind="SinglePage"
-          th:attr="name=${singlePage.metadata.name}"
-          colorScheme="'light'"
-        />
+      <div id="comment_widget" class="ls-comments">
+        <th:block th:replace="~{module/comments :: html(group='content.halo.run',kind='SinglePage',name=${singlePage.metadata.name})}" />
       </div>
     </div>
 </include>

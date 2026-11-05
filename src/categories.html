@@ -15,11 +15,11 @@
           >
             <div th:if="${posts.total gt 0}">
               <a th:href="@{${category.status.permalink}}" class="underline-offset-1 hover:underline">
-                <div class="inline-flex items-center text-base font-medium text-gray-800">
+                <div class="inline-flex items-center text-base font-medium ls-text-strong">
                   <i class="i-mdi-folder-outline h-5 w-5"></i>
                   <span class="ml-2">
                     <th:block th:text="${category.spec.displayName}"></th:block>
-                    <sup class="ml-1 text-gray-400" th:text="${category.postCount}"></sup>
+                    <sup class="ml-1 ls-text-muted" th:text="${category.postCount}"></sup>
                   </span>
                 </div>
               </a>
@@ -29,12 +29,12 @@
                     <div th:each="post : ${posts.items}" class="flex justify-between">
                       <a
                         th:href="@{${post.status.permalink}}"
-                        class="text-sm text-black/80 hover:font-medium hover:text-black hover:underline"
+                        class="text-sm ls-text-strong hover:font-medium hover:underline"
                         th:text="${post.spec.title}"
                       >
                       </a>
                       <span
-                        class="text-sm text-gray-300"
+                        class="text-sm ls-text-muted"
                         th:text="${#dates.format(post.spec.publishTime,'yyyy-MM-dd HH:mm')}"
                       ></span>
                     </div>
@@ -43,7 +43,7 @@
                   <div th:if="${posts.total gt 10}" class="mt-2 flex justify-end">
                     <a
                       th:href="@{${category.status.permalink}}"
-                      class="inline-flex items-center text-sm text-black/60 hover:font-medium hover:text-black hover:underline"
+                      class="inline-flex items-center text-sm ls-text-muted hover:font-medium hover:underline"
                     >
                       <i class="i-mdi-unfold-more-vertical mr-2"></i>
                       更多

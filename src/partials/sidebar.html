@@ -1,31 +1,21 @@
-<div class="sidebar animated fadeInDown">
-  <div class="logo-title">
-    <div class="title">
-      <img
-        alt="Logo"
-        class="inline-block"
-        th:src="${site.logo}"
-        style="width: 127px"
-        th:styleappend="${theme.config.basic.avatar_circle ? ';border-radius:50%' : ''}"
-      />
-      <h3 class="!mt-3 !mb-0">
-        <a href="/" th:title="${site.title}" th:text="${site.title}"></a>
-      </h3>
-      <div class="description mt-2">
-        <p class="description-text" th:text="${site.subtitle}"></p>
-      </div>
-    </div>
-  </div>
-  <include src="social-list.html"></include>
-  <div class="footer">
-    <a target="_blank" href="#">
-      <a href="https://www.caicai.me">Designed by CaiCai</a>
-      <div class="by_halo">
-        <a href="https://halo.run" target="_blank">Proudly published with Halo</a>
-      </div>
-      <div class="footer_text">
-        <halo:footer />
-      </div>
+<aside class="sidebar ls-sidebar" aria-label="站点信息与阅读导航">
+  <div class="ls-sidebar-profile">
+    <a href="/" class="ls-sidebar-avatar" tabindex="-1" aria-hidden="true"
+       th:classappend="${theme.config.basic?.avatar_circle != false ? 'is-round' : ''}">
+      <img th:src="${#strings.isEmpty(site.logo) ? '/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6' : site.logo}" alt="" width="64" height="64" />
     </a>
+    <p class="ls-sidebar-name"><a href="/" th:text="${site.title}"></a></p>
+    <p class="ls-sidebar-description" th:if="${not #strings.isEmpty(site.subtitle)}" th:text="${site.subtitle}"></p>
   </div>
-</div>
+  <nav class="ls-toc" data-article-toc aria-label="文章目录" hidden>
+    <p class="ls-sidebar-label">本文目录</p>
+    <ol class="ls-toc-list" data-toc-list></ol>
+  </nav>
+  <nav class="ls-sidebar-explore" data-sidebar-explore aria-label="文章导航">
+    <p class="ls-sidebar-label">浏览</p>
+    <a th:href="@{${site.routes.archivesUri}}">所有文章</a>
+    <a th:href="@{${site.routes.categoriesUri}}">分类目录</a>
+    <a th:href="@{${site.routes.tagsUri}}">文章标签</a>
+  </nav>
+  <div class="ls-sidebar-footer-slot" data-sidebar-footer></div>
+</aside>

@@ -1,31 +1,67 @@
 apiVersion: v1alpha1
 kind: Setting
 metadata:
-  name: theme-anatole-setting
+  name: theme-anatole-lemonslice-setting
 spec:
   forms:
+    - group: home
+      label: 首页与头图
+      formSchema:
+        - $formkit: switch
+          name: hero_enabled
+          label: 启用沉浸式头图
+          value: true
+        - $formkit: attachment
+          name: hero_image
+          label: 头图
+          help: 留空使用随主题附带的旧站头图，也可以选择上传到 OSS 的图片。
+        - $formkit: text
+          name: hero_title
+          label: 头图标题
+          help: 留空使用站点标题。
+        - $formkit: text
+          name: hero_subtitle
+          label: 头图副标题
+          help: 留空显示“请问，要加点冰吗？”，在头图标题输入完成后停顿一秒再浮现。
+        - $formkit: number
+          name: hero_height
+          label: 首屏高度（占屏幕百分比）
+          value: 96
+          min: 65
+          max: 100
+          validation: required|min:65|max:100
+        - $formkit: number
+          name: hero_overlay
+          label: 头图遮罩强度（百分比）
+          value: 28
+          min: 0
+          max: 75
+          validation: required|min:0|max:75
+        - $formkit: select
+          name: hero_focus
+          label: 头图裁切位置
+          value: center center
+          options:
+            - label: 居中
+              value: center center
+            - label: 偏上
+              value: center 30%
+            - label: 偏下
+              value: center 70%
+        - $formkit: switch
+          name: show_covers
+          label: 显示文章封面
+          value: true
+        - $formkit: text
+          name: list_title
+          label: 文章列表标题
+          value: 最新文章
     - group: basic
       label: 基本设置
       formSchema:
-        - $formkit: select
-          name: sidebar_width
-          label: 侧边栏宽度
-          value: 40%
-          options:
-            - value: 20%
-              label: 20%
-            - value: 30%
-              label: 30%
-            - value: 40%
-              label: 40%
-            - value: 50%
-              label: 50%
         - $formkit: attachment
           name: sidebar_background
           label: 侧边栏背景图
-        - $formkit: attachment
-          name: icon
-          label: 右上角图标
         - $formkit: radio
           name: avatar_circle
           label: 圆形头像
@@ -47,6 +83,18 @@ spec:
               name: icon
               label: 图标
               options:
+                - label: 哔哩哔哩
+                  value: i-tabler-brand-bilibili
+                - label: 小红书
+                  value: i-simple-icons-xiaohongshu
+                - label: 微信
+                  value: i-mdi-wechat
+                - label: 抖音
+                  value: i-tabler-brand-tiktok
+                - label: 知乎
+                  value: i-tabler-brand-zhihu
+                - label: 豆瓣
+                  value: i-tabler-brand-douban
                 - label: RSS
                   value: i-mdi-rss
                 - label: Twitter
@@ -73,4 +121,5 @@ spec:
             - $formkit: text
               name: url
               label: 链接
+              help: 填写完整链接（如 https://github.com/用户名），邮箱使用 mailto:地址。
               validation: "required"

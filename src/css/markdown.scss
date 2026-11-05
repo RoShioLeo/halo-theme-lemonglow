@@ -1,0 +1,15 @@
+@use "sass:meta";
+
+// Typography, spacing and borders have a single source in both color schemes.
+@include meta.load-css("../libs/github-markdown-css/github-markdown-light.css");
+
+:where(html[data-color-scheme="dark"]) {
+  @include meta.load-css("markdown-dark-colors.css");
+}
+
+// A saved or manually selected scheme takes priority over the system fallback.
+@media (prefers-color-scheme: dark) {
+  :where(html:not([data-color-scheme])) {
+    @include meta.load-css("markdown-dark-colors.css");
+  }
+}

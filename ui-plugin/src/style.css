@@ -1,0 +1,263 @@
+/* Preserve the native sidebar SVG's 5rem by 2rem box and Vue-owned nodes. */
+svg.sidebar__logo {
+  background-image: url("/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+svg.sidebar__logo > * {
+  visibility: hidden;
+}
+
+/* Only the exact core editor provider PNG; plugin and user avatars are untouched. */
+.avatar-wrapper.avatar-xs > img[src="__NATIVE_HALO_LOGO_URI__"] {
+  content: url("/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6");
+  object-fit: contain;
+}
+
+/* Console and UC sidebars. Native width, positioning, scrolling, mobile visibility,
+   menus and the main workspace remain under Halo's control. */
+.sidebar.ls-app-sidebar {
+  --ls-app-ink: #29292e;
+  --ls-app-muted: #6b6b75;
+  --ls-app-line: #e8e8eb;
+  --ls-app-hover: #f5f5f6;
+  --ls-app-active: #ededf0;
+  background-color: #fff;
+  color: var(--ls-app-ink);
+  border-inline-end: 1px solid var(--ls-app-line);
+  box-shadow: none;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sidebar.ls-app-sidebar .sidebar__logo-container {
+  justify-content: flex-start;
+  padding: 16px;
+}
+
+.sidebar.ls-app-sidebar .sidebar__logo-container > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  color: #946d12;
+  text-decoration: none;
+}
+
+.sidebar.ls-app-sidebar .sidebar__logo-container > a::after {
+  content: "LEMONSLICE";
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 16px;
+}
+
+.sidebar.ls-app-sidebar svg.sidebar__logo {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  filter: none;
+}
+
+.sidebar.ls-app-sidebar .sidebar__search-wrapper {
+  padding: 0 16px;
+}
+
+.sidebar.ls-app-sidebar .sidebar__search {
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--ls-app-line);
+  border-radius: 8px;
+  background-color: #fff;
+  color: var(--ls-app-muted);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.sidebar.ls-app-sidebar .sidebar__search:hover {
+  border-color: #d1d1d7;
+  background-color: var(--ls-app-hover);
+  color: var(--ls-app-ink);
+}
+
+.sidebar.ls-app-sidebar .sidebar__search-icon {
+  margin-right: 0;
+  color: var(--ls-app-muted);
+  font-size: 16px;
+}
+
+.sidebar.ls-app-sidebar .sidebar__search-text {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.sidebar.ls-app-sidebar .sidebar__search-shortcut {
+  padding: 0 4px;
+  border: 1px solid var(--ls-app-line);
+  border-radius: 4px;
+  color: var(--ls-app-muted);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.sidebar.ls-app-sidebar .menu-container {
+  padding: 8px 16px;
+}
+
+.sidebar.ls-app-sidebar .menu-label {
+  margin: 16px 0 8px;
+  padding: 0 16px;
+  color: var(--ls-app-muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+}
+
+.sidebar.ls-app-sidebar .menu-item + .menu-item {
+  margin-top: 4px;
+}
+
+.sidebar.ls-app-sidebar .menu-item-title {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #53535d;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.sidebar.ls-app-sidebar .menu-item-title:hover {
+  background-color: var(--ls-app-hover);
+  color: var(--ls-app-ink);
+}
+
+.sidebar.ls-app-sidebar .menu-item-title.active {
+  background-color: var(--ls-app-active);
+  color: var(--ls-app-ink);
+  font-weight: 500;
+}
+
+.sidebar.ls-app-sidebar .menu-item-title.active::after {
+  top: 50%;
+  left: 0;
+  width: 4px;
+  height: 16px;
+  border-radius: 4px;
+  background-color: #e7b63e;
+  transform: translateY(-50%);
+}
+
+.sidebar.ls-app-sidebar .menu-icon {
+  width: 16px;
+  flex: none;
+  margin-right: 8px;
+  color: var(--ls-app-muted);
+  font-size: 16px;
+}
+
+.sidebar.ls-app-sidebar .menu-item-title.active > .menu-icon {
+  color: var(--ls-app-ink);
+}
+
+.sidebar.ls-app-sidebar .menu-icon-collapse {
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--ls-app-muted);
+}
+
+.sidebar.ls-app-sidebar .sub-menu-items {
+  margin: 4px 0;
+  padding-left: 16px;
+}
+
+.sidebar.ls-app-sidebar .sub-menu-items .menu-item-title {
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.sidebar.ls-app-sidebar .sidebar__profile {
+  border-top: 1px solid var(--ls-app-line);
+}
+
+.sidebar.ls-app-sidebar .user-profile {
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: #fff;
+}
+
+.sidebar.ls-app-sidebar .user-profile__name {
+  display: block;
+  overflow: hidden;
+  color: var(--ls-app-ink);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar.ls-app-sidebar .user-profile__action-button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.sidebar.ls-app-sidebar .user-profile__action-button:hover {
+  background-color: var(--ls-app-hover);
+}
+
+.sidebar.ls-app-sidebar .user-profile__action-icon,
+.sidebar.ls-app-sidebar .user-profile__action-button:hover .user-profile__action-icon {
+  color: var(--ls-app-muted);
+}
+
+.sidebar.ls-app-sidebar :is(a, button):focus-visible {
+  outline: 2px solid #85858f;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar.ls-app-sidebar :is(.menu-item-title, .sidebar__search, .user-profile__action-button) {
+    transition: none;
+  }
+}
+
+/* Only native page-header action buttons in Console / UC. Keep form buttons,
+   editor content toolbars, dropdown popovers and semantic button colors native. */
+.page-header__actions.ls-app-header-actions .btn {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.page-header__actions.ls-app-header-actions .btn .btn-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  flex: none;
+}
+
+.page-header__actions.ls-app-header-actions .btn.btn-circle {
+  width: 32px;
+  min-width: 32px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.page-header__actions.ls-app-header-actions .btn.btn-circle .btn-icon {
+  margin-right: 0;
+}
+
+@media (max-width: 767px) {
+  .page-header__actions.ls-app-header-actions .btn:not(.btn-circle) {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+}

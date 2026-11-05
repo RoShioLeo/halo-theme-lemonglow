@@ -1,0 +1,9 @@
+/* Simple Icons 16.34.0, CC0; source and license accompany the local SVG. */
+.i-simple-icons-xiaohongshu {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask: url("/themes/theme-anatole-lemonslice/assets/icons/xiaohongshu.svg") center / contain no-repeat;
+  mask: url("/themes/theme-anatole-lemonslice/assets/icons/xiaohongshu.svg") center / contain no-repeat;
+}

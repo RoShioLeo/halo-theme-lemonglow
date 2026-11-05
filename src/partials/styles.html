@@ -1,22 +1,15 @@
 <style th:inline="css">
-  .sidebar {
-    width: /*[(${theme.config.basic?.sidebar_width})]*/ ;
+  body.lemonslice {
+    --ls-hero-height: /*[(${(theme.config.home?.hero_height ?: 96) + 'svh'})]*/ 96svh;
+    --ls-hero-overlay: /*[(${#conversions.convert(theme.config.home?.hero_overlay ?: 28, 'java.lang.Double') / 100.0})]*/ 0.28;
+    --ls-hero-focus: /*[(${theme.config.home?.hero_focus ?: 'center center'})]*/ center center;
   }
-
-  .page-top {
-    width: calc(100% - [(${theme.config.basic?.sidebar_width})]);
-  }
-
-  .content {
-    width: calc(100% - [(${theme.config.basic?.sidebar_width})]);
-  }
-
 </style>
 
-<th:block th:if="not ${#strings.isEmpty(theme.config.basic.sidebar_background)}">
-  <style th:inline="css">
+<th:block th:with="sidebar_background=${theme.config.basic?.sidebar_background}">
+  <style th:inline="css" th:if="${not #strings.isEmpty(sidebar_background)}">
     .sidebar {
-      background: url(/*[[${theme.config.basic.sidebar_background}]]*/ "") no-repeat center center fixed;
+      background: url(/*[[${sidebar_background}]]*/ "") no-repeat center center fixed;
     }
   </style>
 </th:block>

@@ -1,0 +1,8 @@
+# A flat node_modules layout avoids directory symlinks in restricted Windows workspaces.
+nodeLinker: hoisted
+packageImportMethod: copy
+# Keep the cache under node_modules so the upstream ZIP packager skips it entirely.
+storeDir: node_modules/.cache/pnpm-store
+allowBuilds:
+  # Platform prebuilt binaries are already present; do not run the C++ fallback installer.
+  '@parcel/watcher': false

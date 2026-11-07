@@ -1,6 +1,6 @@
 {
   "name": "@roshioleo/halo-theme-lemonglow",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "LemonGlow Halo theme, based on Anatole.",
   "type": "module",
   "scripts": {

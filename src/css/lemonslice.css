@@ -6,7 +6,6 @@ html {
 body.lemonslice {
   --halo-search-widget-kbd-border-color: var(--ls-input-border);
   --halo-search-widget-kbd-shadow: none;
-  --ls-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   /* Spacing is restricted to powers of two; typography and sizing stay separate. */
   --ls-space-4: 4px;
   --ls-space-8: 8px;
@@ -800,8 +799,8 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
 .lemonslice .ls-sidebar-avatar {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: var(--ls-brand-logo-size);
+  height: var(--ls-brand-logo-size);
   overflow: hidden;
   border-radius: 16px;
   background: transparent;
@@ -821,23 +820,11 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
   object-fit: cover;
 }
 
-.lemonslice .ls-sidebar-name {
-  margin: var(--ls-space-16) 0 0;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.lemonslice .ls-sidebar-name a {
-  text-decoration: none;
-}
-
 .lemonslice .ls-sidebar-description {
   margin: var(--ls-space-8) 0 0;
   color: var(--ls-muted);
   font-size: 12px;
-  line-height: 1.9;
+  line-height: 20px;
   overflow-wrap: anywhere;
 }
 
@@ -845,9 +832,10 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
   flex-shrink: 0;
   margin: 0 0 var(--ls-space-16);
   color: var(--ls-muted);
-  font-size: 12px;
+  font-size: var(--ls-label-font-size);
   font-weight: 400;
   letter-spacing: 0.08em;
+  line-height: var(--ls-label-line-height);
 }
 
 .lemonslice .ls-toc {
@@ -878,8 +866,9 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
   display: block;
   padding: var(--ls-space-8) 0;
   color: var(--ls-muted);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: var(--ls-menu-font-size);
+  font-weight: 400;
+  line-height: var(--ls-menu-line-height);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
@@ -1211,10 +1200,6 @@ html.has-article-toc {
   .lemonslice.inner-page .sidebar {
     padding-right: var(--ls-space-16);
     padding-left: var(--ls-space-16);
-  }
-
-  .lemonslice .ls-sidebar-name {
-    font-size: 18px;
   }
 
 }

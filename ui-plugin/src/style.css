@@ -1,4 +1,4 @@
-/* Preserve the native sidebar SVG's 5rem by 2rem box and Vue-owned nodes. */
+/* Preserve Vue-owned SVG nodes while sharing the public site's brand mark. */
 svg.sidebar__logo {
   background-image: url("/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6");
   background-position: center;
@@ -18,17 +18,23 @@ svg.sidebar__logo > * {
 
 /* Console and UC sidebars. Native width, positioning, scrolling, mobile visibility,
    menus and the main workspace remain under Halo's control. */
+.ls-app-typography body {
+  font-family: var(--ls-font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
 .sidebar.ls-app-sidebar {
-  --ls-app-ink: #29292e;
-  --ls-app-muted: #6b6b75;
-  --ls-app-line: #e8e8eb;
+  --ls-app-ink: var(--ls-interface-ink);
+  --ls-app-muted: var(--ls-interface-muted);
+  --ls-app-line: var(--ls-interface-line);
   --ls-app-hover: #f5f5f6;
   --ls-app-active: #ededf0;
   background-color: #fff;
   color: var(--ls-app-ink);
   border-inline-end: 1px solid var(--ls-app-line);
   box-shadow: none;
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-family: var(--ls-font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -38,25 +44,14 @@ svg.sidebar__logo > * {
 }
 
 .sidebar.ls-app-sidebar .sidebar__logo-container > a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  width: 100%;
   border-radius: 8px;
-  color: #946d12;
   text-decoration: none;
 }
 
-.sidebar.ls-app-sidebar .sidebar__logo-container > a::after {
-  content: "LEMONSLICE";
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: 16px;
-}
-
 .sidebar.ls-app-sidebar svg.sidebar__logo {
-  width: 32px;
-  height: 32px;
+  width: var(--ls-brand-logo-size);
+  height: var(--ls-brand-logo-size);
   flex: none;
   filter: none;
 }
@@ -88,8 +83,8 @@ svg.sidebar__logo > * {
 }
 
 .sidebar.ls-app-sidebar .sidebar__search-text {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--ls-menu-font-size);
+  line-height: var(--ls-menu-line-height);
 }
 
 .sidebar.ls-app-sidebar .sidebar__search-shortcut {
@@ -109,9 +104,9 @@ svg.sidebar__logo > * {
   margin: 16px 0 8px;
   padding: 0 16px;
   color: var(--ls-app-muted);
-  font-size: 11px;
+  font-size: var(--ls-label-font-size);
   font-weight: 400;
-  line-height: 16px;
+  line-height: var(--ls-label-line-height);
   letter-spacing: 0.08em;
 }
 
@@ -123,10 +118,10 @@ svg.sidebar__logo > * {
   padding: 8px 16px;
   border-radius: 8px;
   background-color: transparent;
-  color: #53535d;
-  font-size: 14px;
+  color: var(--ls-app-muted);
+  font-size: var(--ls-menu-font-size);
   font-weight: 400;
-  line-height: 20px;
+  line-height: var(--ls-menu-line-height);
   transition: background-color 160ms ease, color 160ms ease;
 }
 
@@ -176,7 +171,7 @@ svg.sidebar__logo > * {
 
 .sidebar.ls-app-sidebar .sub-menu-items .menu-item-title {
   padding: 8px;
-  font-size: 13px;
+  font-size: var(--ls-menu-font-size);
   font-weight: 400;
 }
 

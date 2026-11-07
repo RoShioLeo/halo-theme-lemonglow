@@ -1,10 +1,15 @@
 <aside class="sidebar ls-sidebar" aria-label="站点信息与阅读导航">
   <div class="ls-sidebar-profile">
-    <a href="/" class="ls-sidebar-avatar" tabindex="-1" aria-hidden="true"
-       th:classappend="${theme.config.basic?.avatar_circle != false ? 'is-round' : ''}">
-      <img th:src="${#strings.isEmpty(site.logo) ? '/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6' : site.logo}" alt="" width="64" height="64" />
+    <a href="/" class="ls-site-brand" th:attr="aria-label=${site.title}">
+      <span class="ls-sidebar-avatar ls-site-brand-logo" aria-hidden="true"
+            th:classappend="${theme.config.basic?.avatar_circle != false ? 'is-round' : ''}">
+        <img th:src="${#strings.isEmpty(site.logo) ? '/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6' : site.logo}" alt="" width="32" height="32" />
+      </span>
+      <span class="ls-site-brand-copy">
+        <span class="ls-site-brand-eyebrow">LEMONSLICE CLOUD</span>
+        <span class="ls-site-brand-name" th:text="${site.title}" th:title="${site.title}"></span>
+      </span>
     </a>
-    <p class="ls-sidebar-name"><a href="/" th:text="${site.title}"></a></p>
     <p class="ls-sidebar-description" th:if="${not #strings.isEmpty(site.subtitle)}" th:text="${site.subtitle}"></p>
   </div>
   <nav class="ls-toc" data-article-toc aria-label="文章目录" hidden>

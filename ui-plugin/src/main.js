@@ -1,9 +1,46 @@
+import { stores } from "@halo-dev/ui-shared";
+import { watch } from "vue";
+
 // Theme UI extension: replace only the core Halo brand surfaces we recognize.
 // The native PNG is embedded for exact matching, never used as our own image.
 const nativeHaloLogo = "__NATIVE_HALO_LOGO_URI__";
 const lemonLogo = "/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6";
 const observerKey = Symbol.for("lemonslice.branding-observer");
+const titleWatchKey = Symbol.for("lemonslice.branding-title-watch");
 globalThis[observerKey]?.disconnect();
+globalThis[titleWatchKey]?.();
+
+const globalInfoStore = stores.globalInfo();
+let siteTitle = globalInfoStore.globalInfo?.siteTitle?.trim() || "LemonSlice Cloud";
+document.documentElement.classList.toggle("ls-app-typography", /^\/(?:console|uc)(?:\/|$)/.test(globalThis.location?.pathname || ""));
+
+function updateSiteBrand(logo) {
+  const link = logo.closest(".sidebar__logo-container a");
+  if (!link) return;
+
+  link.classList.add("ls-site-brand");
+  link.setAttribute("aria-label", siteTitle);
+  logo.classList.add("ls-site-brand-logo");
+  logo.setAttribute("aria-hidden", "true");
+  logo.removeAttribute("aria-label");
+  logo.removeAttribute("role");
+
+  let copy = link.querySelector(".ls-site-brand-copy");
+  if (!copy) {
+    copy = document.createElement("span");
+    copy.className = "ls-site-brand-copy";
+    const eyebrow = document.createElement("span");
+    eyebrow.className = "ls-site-brand-eyebrow";
+    eyebrow.textContent = "LEMONSLICE CLOUD";
+    const name = document.createElement("span");
+    name.className = "ls-site-brand-name";
+    copy.append(eyebrow, name);
+    link.append(copy);
+  }
+  const name = copy.querySelector(".ls-site-brand-name");
+  if (name.textContent !== siteTitle) name.textContent = siteTitle;
+  name.title = siteTitle;
+}
 
 function updateBrand(element) {
   // Console and UC share native components. Mark only their sidebars and page
@@ -21,6 +58,7 @@ function updateBrand(element) {
     element.setAttribute("role", "img");
     element.setAttribute("aria-label", "LemonSlice.Cloud");
     element.removeAttribute("aria-hidden");
+    if (sidebar?.classList.contains("ls-app-sidebar")) updateSiteBrand(element);
   }
   if (
     element.matches("img") &&
@@ -53,5 +91,13 @@ observer.observe(document.documentElement, {
   attributeFilter: ["src"],
 });
 globalThis[observerKey] = observer;
+globalThis[titleWatchKey] = watch(
+  () => globalInfoStore.globalInfo?.siteTitle,
+  (title) => {
+    siteTitle = title?.trim() || "LemonSlice Cloud";
+    document.querySelectorAll(".sidebar.ls-app-sidebar svg.sidebar__logo").forEach(updateSiteBrand);
+  },
+  { immediate: true },
+);
 
 export default {};

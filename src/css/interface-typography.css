@@ -1,0 +1,56 @@
+/* Shared by the public theme and the Console / UC UI provider. */
+:root {
+  --ls-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --ls-interface-ink: #292b2a;
+  --ls-interface-muted: #777c78;
+  --ls-interface-line: #eceeeb;
+  --ls-brand-accent: #946d12;
+  --ls-brand-logo-size: 32px;
+  --ls-menu-font-size: 14px;
+  --ls-menu-line-height: 24px;
+  --ls-label-font-size: 12px;
+  --ls-label-line-height: 16px;
+}
+
+.ls-site-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-family: var(--ls-font-sans);
+  text-decoration: none;
+}
+
+.ls-site-brand-logo {
+  width: var(--ls-brand-logo-size);
+  height: var(--ls-brand-logo-size);
+  flex: none;
+}
+
+.ls-site-brand-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ls-site-brand-eyebrow {
+  color: var(--ls-brand-accent);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.ls-site-brand-name {
+  display: block;
+  overflow: hidden;
+  color: var(--ls-ink, var(--ls-interface-ink));
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

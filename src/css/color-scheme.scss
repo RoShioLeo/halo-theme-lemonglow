@@ -1,3 +1,5 @@
+@use "./interface-typography.css";
+
 /* One palette is shared by page surfaces, Markdown and shadow-DOM widgets. */
 html {
   color-scheme: light;
@@ -5,9 +7,9 @@ html {
   --ls-paper-rgb: 255 255 255;
   --ls-surface: #f8f9f7;
   --ls-cover: #f3f4f1;
-  --ls-ink: #292b2a;
-  --ls-muted: #777c78;
-  --ls-faint: #eceeeb;
+  --ls-ink: var(--ls-interface-ink);
+  --ls-muted: var(--ls-interface-muted);
+  --ls-faint: var(--ls-interface-line);
   --ls-accent: #697d60;
   --ls-excerpt: #727771;
   --ls-divider: #c5cbc2;
@@ -32,6 +34,7 @@ html {
   --ls-muted: #a5acb6;
   --ls-faint: #30353d;
   --ls-accent: #e4cf72;
+  --ls-brand-accent: #e4cf72;
   --ls-excerpt: #b2b8c1;
   --ls-divider: #4b535e;
   --ls-input-border: #414955;

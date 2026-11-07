@@ -20,7 +20,8 @@ const render = (name) => {
   return template.replace(token, nativeUri);
 };
 const javascript = render("main.js");
-const stylesheet = render("style.css");
+const typography = fs.readFileSync(new URL("../src/css/interface-typography.css", import.meta.url), "utf8");
+const stylesheet = typography + "\n" + render("style.css");
 const entry = `main.${sha256(javascript).slice(0, 12)}.js`;
 const style = `style.${sha256(stylesheet).slice(0, 12)}.css`;
 

@@ -1,0 +1,99 @@
+/* Only the plugin-owned invitation page. Forms, tokens and validation remain native. */
+.ls-invite-page {
+  background: var(--ls-paper);
+  background-image: none;
+}
+
+.ls-invite-page .invite-shell {
+  width: 100%;
+  max-width: 384px;
+}
+
+.ls-invite-page .invite-brand,
+.ls-invite-page .invite-mascot,
+.ls-invite-page .invite-peek,
+.ls-invite-page .invite-input-icon {
+  display: none;
+}
+
+.ls-invite-page .ls-auth-brand { width: 100%; }
+.ls-invite-page .invite-card {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+.ls-invite-page .invite-card::before,
+.ls-invite-page .invite-card::after { display: none; }
+.ls-invite-page .invite-form { gap: 16px; }
+.ls-invite-page .invite-field__top { gap: 8px; margin-bottom: 8px; padding-bottom: 0; }
+.ls-invite-page .invite-label { color: var(--ls-ink); font: inherit; }
+.ls-invite-page .invite-input-wrap {
+  padding: 0;
+  border: 1px solid var(--ls-input-border);
+  border-radius: 8px;
+  background: var(--ls-paper);
+  box-shadow: none;
+}
+.ls-invite-page .invite-input-wrap:focus-within {
+  outline: 2px solid var(--ls-focus-ring);
+  outline-offset: 2px;
+  border-color: var(--ls-input-border);
+  box-shadow: none;
+}
+.ls-invite-page .invite-input-wrap input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--ls-ink);
+  font: inherit;
+  outline: none;
+  box-shadow: none;
+}
+.ls-invite-page .invite-input-wrap input::placeholder { color: var(--ls-muted); }
+.ls-invite-page .invite-submit {
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ls-primary-bg);
+  color: var(--ls-primary-ink);
+  font: inherit;
+  letter-spacing: normal;
+  box-shadow: none;
+  transform: none;
+}
+.ls-invite-page .invite-submit:hover { background: var(--ls-primary-hover); transform: none; box-shadow: none; }
+.ls-invite-page .invite-submit:disabled { cursor: wait; opacity: 0.65; }
+.ls-invite-page .invite-help,
+.ls-invite-page .invite-footer {
+  margin-top: 16px;
+  color: var(--ls-muted);
+  font-size: 14px;
+  line-height: 24px;
+}
+.ls-invite-page a { color: var(--ls-ink); }
+.ls-invite-page .ls-invite-login-notice {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ls-invite-page .ls-invite-login-notice > span { color: var(--ls-muted); }
+.ls-invite-page .ls-invite-login-link { color: var(--ls-ink); text-decoration: none; font-weight: 500; }
+.ls-invite-page .ls-invite-login-link:hover { color: var(--ls-brand-accent); text-decoration: underline; text-underline-offset: 4px; }
+.ls-invite-page :is(a, button):focus-visible { outline: 2px solid var(--ls-focus-ring); outline-offset: 4px; }
+.ls-invite-page .ls-invite-title { margin: 0 0 32px; text-align: center; font-size: 28px; font-weight: 600; line-height: 40px; }

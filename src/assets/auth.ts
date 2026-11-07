@@ -2,10 +2,11 @@ import "../css/color-scheme.scss";
 import "../css/auth.css";
 import "./color-scheme.js";
 
-// All native gateway pages share this mark (signup, logout, OAuth, TOTP, etc.).
-document.querySelectorAll<HTMLImageElement>(".halo-logo img").forEach((image) => {
-  image.src = "/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6";
-  image.alt = "LemonSlice Cloud";
-  image.width = 64;
-  image.height = 64;
-});
+// Native gateway forms stay intact; their common logo receives the same
+// server-rendered brand used by login and password reset.
+const brandTemplate = document.querySelector<HTMLTemplateElement>("template[data-auth-brand]");
+if (brandTemplate) {
+  document.querySelectorAll(".halo-logo").forEach((container) => {
+    container.replaceWith(brandTemplate.content.cloneNode(true));
+  });
+}

@@ -19,16 +19,34 @@ if (header) {
   syncHeader();
   window.addEventListener("scroll", syncHeader, { passive: true });
   const toggle = header.querySelector("[data-menu-toggle]");
-  const closeMenu = () => {
+  const navigation = header.querySelector(".ls-nav");
+  const desktopNavigation = window.matchMedia("(min-width: 761px)");
+  const firstNavigationLink = () => navigation?.querySelector("a[href]");
+  const closeMenu = (returnFocus = false) => {
+    const activeElement = document.activeElement;
+    const navigationHadFocus = navigation?.contains(activeElement);
     header.classList.remove("is-menu-open");
     toggle?.setAttribute("aria-expanded", "false");
     toggle?.setAttribute("aria-label", "展开导航");
+    // Neither a newly hidden mobile menu nor the desktop-hidden toggle should
+    // retain focus after closing or crossing the responsive breakpoint.
+    if (desktopNavigation.matches) {
+      if (returnFocus || activeElement === toggle) firstNavigationLink()?.focus({ preventScroll: true });
+    } else if (returnFocus || navigationHadFocus) {
+      toggle?.focus({ preventScroll: true });
+    }
   };
   toggle?.addEventListener("click", () => {
-    const expanded = toggle.getAttribute("aria-expanded") !== "true";
-    header.classList.toggle("is-menu-open", expanded);
-    toggle.setAttribute("aria-expanded", String(expanded));
-    toggle.setAttribute("aria-label", expanded ? "收起导航" : "展开导航");
+    if (desktopNavigation.matches || header.classList.contains("is-menu-open")) {
+      closeMenu();
+      return;
+    }
+    header.classList.add("is-menu-open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "收起导航");
+    // The navigation precedes the action group in document order. Start here
+    // so Tab visits its links instead of jumping straight into the article.
+    firstNavigationLink()?.focus({ preventScroll: true });
   });
   header.querySelectorAll(".ls-nav a").forEach((link) => {
     const url = new URL(link.href, window.location.href);
@@ -36,11 +54,18 @@ if (header) {
       if (url.pathname === window.location.pathname) link.setAttribute("aria-current", "page");
       else if (url.pathname === header.dataset.navSection) link.setAttribute("aria-current", "location");
     }
-    link.addEventListener("click", closeMenu);
+    link.addEventListener("click", () => closeMenu());
   });
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
-  window.matchMedia("(min-width: 761px)").addEventListener("change", (event) => { if (event.matches) closeMenu(); });
-  header.querySelector("[data-site-search]")?.addEventListener("click", () => { window.SearchWidget?.open(); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || event.defaultPrevented || !header.classList.contains("is-menu-open")) return;
+    event.preventDefault();
+    closeMenu(true);
+  });
+  desktopNavigation.addEventListener("change", () => closeMenu());
+  header.querySelector("[data-site-search]")?.addEventListener("click", () => {
+    closeMenu();
+    window.SearchWidget?.open();
+  });
 }
 
 document.querySelectorAll(".ls-post-cover img").forEach((image) => {

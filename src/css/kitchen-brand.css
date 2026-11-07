@@ -1,0 +1,24 @@
+/* Keep the kitchen's existing sizes; consume the blog's brand typography. */
+#app[data-dishes-site-title] .ls-brand h1 {
+  color: var(--ls-ink);
+  font-family: var(--ls-font-sans);
+  font-weight: var(--ls-brand-name-weight);
+  letter-spacing: normal;
+}
+
+#app[data-dishes-site-title] .ls-brand__kicker {
+  color: var(--ls-brand-accent);
+  font-family: var(--ls-font-sans);
+  font-weight: var(--ls-brand-eyebrow-weight);
+  letter-spacing: 0.1em;
+}
+
+#app[data-dishes-site-title] .daily-menu-heading h2,
+#app[data-dishes-site-title] .k-page-heading h2 {
+  font-weight: var(--ls-brand-name-weight);
+}
+
+#app[data-dishes-site-title] .daily-menu-heading .k-eyebrow,
+#app[data-dishes-site-title] .k-page-heading .k-eyebrow {
+  font-weight: var(--ls-brand-eyebrow-weight);
+}

@@ -14,17 +14,24 @@
               <span th:text="${#dates.format(post.spec.publishTime,'yyyy-MM-dd')}"></span>
               <i class="i-mdi-eye h-3 w-3"></i>
               <span th:text="${post.stats.visit}"></span>
-              <i class="i-mdi-comment-outline h-3 w-3"></i>
-              <a href="#comment_widget" th:text="${post.stats.comment}">0</a>
-              <div
-                class="inline-block cursor-pointer hover:text-red-700"
-                x-bind:class="{'text-red-700': upvoted(name)}"
+              <th:block th:if="${post.spec.allowComment != false and pluginFinder.available('PluginCommentWidget')}">
+                <i class="i-mdi-comment-outline h-3 w-3"></i>
+                <a href="#comment_widget" th:text="${post.stats.comment}">0</a>
+              </th:block>
+              <button
+                type="button"
+                class="ls-like-button"
+                x-bind:aria-pressed="upvoted(name)"
+                x-bind:aria-busy="isPending(name)"
+                x-bind:disabled="isPending(name) || upvoted(name)"
+                x-bind:aria-label="isPending(name) ? '正在点赞' : (upvoted(name) ? '已点赞' : '点赞')"
                 x-on:click="handleUpvote(name)"
               >
-                <i x-show="upvoted(name)" class="i-mdi-heart h-3 w-3"></i>
-                <i x-show="!upvoted(name)" class="i-mdi-heart-outline h-3 w-3"></i>
+                <i x-show="upvoted(name)" class="i-mdi-heart h-3 w-3" aria-hidden="true"></i>
+                <i x-show="!upvoted(name)" class="i-mdi-heart-outline h-3 w-3" aria-hidden="true"></i>
                 <span th:attr="data-upvote-post-name=${post.metadata.name}" th:text="${post.stats.upvote}"></span>
-              </div>
+              </button>
+              <span class="ls-action-status" role="status" x-show="errorFor(name)" x-text="errorFor(name)"></span>
               <th:block th:if="${not #lists.isEmpty(post.categories)}" class="inline-block">
                 <i class="i-mdi-folder-outline h-3 w-3"></i>
                 <a
@@ -56,28 +63,28 @@
       </div>
       <div
         th:with="postCursor = ${postFinder.cursor(post.metadata.name)}"
-        class="pagination flex items-center justify-between"
+        class="pagination ls-pagination ls-pagination--cursor"
       >
         <a
-          class="btn"
+          class="btn ls-pagination-prev"
           th:if="${postCursor.hasPrevious()}"
-          role="navigation"
+          rel="prev"
           th:href="@{${postCursor.previous.status.permalink}}"
           th:title="${postCursor.previous.spec.title}"
         >
           上一篇
         </a>
         <a
-          class="btn"
+          class="btn ls-pagination-next"
           th:if="${postCursor.hasNext()}"
-          role="navigation"
+          rel="next"
           th:href="@{${postCursor.next.status.permalink}}"
           th:title="${postCursor.next.spec.title}"
         >
           下一篇
         </a>
       </div>
-      <div id="comment_widget" class="ls-comments">
+      <div id="comment_widget" class="ls-comments" th:if="${post.spec.allowComment != false and pluginFinder.available('PluginCommentWidget')}">
         <th:block th:replace="~{module/comments :: html(group='content.halo.run',kind='Post',name=${post.metadata.name})}" />
       </div>
     </div>

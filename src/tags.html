@@ -1,38 +1,26 @@
 <include src="layout.html">
   <template name="head">
     <title th:text="'标签 - ' + ${site.title}"></title>
-    <script type="module" src="./assets/interactive.ts"></script>
   </template>
 
     <th:block
       th:replace="~{module/page-heading :: html(title = '标签', subtitle= ${#lists.size(tags)}, nested = null)}"
     ></th:block>
-    <div
-      class="post-page"
-      x-data="{handleHighlightTag: (tag,highlight) => {
-    const targetTag = document.getElementById('tag-' + tag)
-    if (targetTag) {
-        const classList = targetTag.classList
-        highlight ? classList.add('ls-bg-surface', 'p-1', 'rounded-lg') : classList.remove('ls-bg-surface', 'p-1', 'rounded-lg')
-    }
-}}"
-    >
+    <div class="post-page">
       <div class="post animated fadeInDown">
-        <div class="mb-10 flex flex-row flex-wrap gap-2">
+        <nav class="ls-tag-index" aria-label="按标签浏览文章">
           <a
             th:each="tag : ${tags}"
+            th:href="@{${tag.status.permalink}}"
             th:text="|#${tag.spec.displayName}|"
-            class="text-sm ls-text-strong hover:font-medium hover:underline"
-            th:attr="x-data=|{slug:'${tag.spec.slug}'}|"
-            x-on:mouseenter="handleHighlightTag(slug,true)"
-            x-on:mouseleave="handleHighlightTag(slug,false)"
+            class="ls-tag-link"
           >
           </a>
-        </div>
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2">
+        </nav>
+        <div class="ls-taxonomy-grid">
           <th:block th:each="tag : ${tags}" th:with="posts=${postFinder.listByTag(1,10,tag.metadata.name)}">
-            <div th:id="|tag-${tag.spec.slug}|" th:if="${posts.total gt 0}" class="transition-all duration-300">
-              <a th:href="@{${tag.status.permalink}}" class="underline-offset-1 hover:underline">
+            <div th:id="|tag-${tag.spec.slug}|" th:if="${posts.total gt 0}">
+              <a th:href="@{${tag.status.permalink}}" class="ls-taxonomy-heading">
                 <div class="inline-flex items-center text-base font-medium ls-text-strong">
                   <i class="i-mdi-tag h-5 w-5"></i>
                   <span class="ml-2">
@@ -41,31 +29,27 @@
                   </span>
                 </div>
               </a>
-              <div class="mt-3">
-                <div class="flex flex-col gap-y-2 pl-5">
+              <div class="ls-taxonomy-posts">
                   <th:block th:if="${posts.total gt 0}">
-                    <div th:each="post : ${posts.items}" class="flex justify-between">
+                    <div th:each="post : ${posts.items}" class="ls-taxonomy-post">
                       <a
                         th:href="@{${post.status.permalink}}"
-                        class="text-sm ls-text-strong hover:font-medium hover:underline"
+                        class="ls-taxonomy-post-title"
+                        th:title="${post.spec.title}"
                         th:text="${post.spec.title}"
                       ></a>
-                      <span
-                        class="text-sm ls-text-muted"
-                        th:text="${#dates.format(post.spec.publishTime,'yyyy-MM-dd HH:mm')}"
-                      ></span>
+                      <time class="ls-taxonomy-post-date" th:datetime="${post.spec.publishTime}"
+                            th:text="${#dates.format(post.spec.publishTime,'yyyy-MM-dd')}"></time>
                     </div>
-                    <div th:if="${posts.total gt 10}" class="mt-2 flex justify-end">
+                    <div th:if="${posts.total gt 10}" class="ls-taxonomy-more">
                       <a
                         th:href="@{${tag.status.permalink}}"
-                        class="inline-flex items-center text-sm ls-text-muted hover:font-medium hover:underline"
                       >
-                        <i class="i-mdi-unfold-more-vertical mr-2"></i>
                         更多
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
                       </a>
                     </div>
                   </th:block>
-                </div>
               </div>
             </div>
           </th:block>

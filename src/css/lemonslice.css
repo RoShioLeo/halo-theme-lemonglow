@@ -4,7 +4,7 @@ html {
 }
 
 body.lemonslice {
-  --halo-search-widget-kbd-border-color: var(--ls-input-border);
+  --halo-search-widget-kbd-border-color: var(--ls-control-border);
   --halo-search-widget-kbd-shadow: none;
   /* Spacing is restricted to powers of two; typography and sizing stay separate. */
   --ls-space-4: 4px;
@@ -72,7 +72,7 @@ body.lemonslice {
 
 .lemonslice a:focus-visible,
 .lemonslice button:focus-visible {
-  outline: 2px solid var(--ls-accent);
+  outline: 2px solid var(--ls-focus-ring);
   outline-offset: var(--ls-space-8);
 }
 
@@ -200,13 +200,19 @@ body.lemonslice > .ls-home-layout {
   gap: var(--ls-space-16);
 }
 
+.lemonslice .ls-actions button {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
 .lemonslice .ls-color-mode {
   position: relative;
   display: inline-flex;
-  flex: 0 0 32px;
+  flex: 0 0 44px;
   align-items: center;
   justify-content: center;
-  width: 32px;
+  width: 44px;
   min-height: 44px;
   color: inherit;
   cursor: pointer;
@@ -218,7 +224,7 @@ body.lemonslice > .ls-home-layout {
 }
 
 .lemonslice .ls-color-mode-toggle:focus-visible {
-  outline: 2px solid var(--ls-accent);
+  outline: 2px solid var(--ls-focus-ring);
   outline-offset: var(--ls-space-4);
   border-radius: var(--ls-space-4);
 }
@@ -507,6 +513,9 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
 }
 
 .lemonslice .ls-section-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ls-space-4);
   margin: 0;
   color: var(--ls-muted);
   font-size: 11px;
@@ -559,7 +568,7 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
 }
 
 .lemonslice .ls-post-meta a:hover {
-  color: var(--ls-accent);
+  color: var(--ls-link);
 }
 
 .lemonslice .ls-post-title {
@@ -616,7 +625,7 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
 }
 
 .lemonslice .ls-post-more:hover {
-  color: var(--ls-accent);
+  color: var(--ls-link);
 }
 
 .lemonslice .ls-post-more:hover::after {
@@ -647,10 +656,9 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
 }
 
 .lemonslice .ls-pagination {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: var(--ls-space-16);
   margin: 0;
   padding: var(--ls-space-32) 0 0;
@@ -662,6 +670,7 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
 .lemonslice .ls-pagination a {
   display: inline-flex;
   align-items: center;
+  gap: var(--ls-space-8);
   min-height: 44px;
   padding: var(--ls-space-4) 0;
   border: 0;
@@ -673,6 +682,27 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
 
 .lemonslice .ls-pagination a:hover {
   color: var(--ls-ink);
+}
+
+.lemonslice :is(.ls-pagination, .pagination) .ls-pagination-prev {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.lemonslice :is(.ls-pagination, .pagination) .ls-pagination-page {
+  grid-column: 2;
+  justify-self: center;
+  white-space: nowrap;
+}
+
+.lemonslice :is(.ls-pagination, .pagination) .ls-pagination-next {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.lemonslice :is(.ls-pagination, .pagination) svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .lemonslice .ls-footer {
@@ -736,10 +766,17 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--ls-space-32);
-  height: var(--ls-space-32);
+  width: 32px;
+  height: 32px;
   color: inherit;
   line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .lemonslice .ls-social-links a {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 .lemonslice .ls-social-links a:focus-visible {
@@ -891,7 +928,8 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
 }
 
 .lemonslice .ls-toc-list a[aria-current] {
-  border-left-color: var(--ls-ink);
+  border-left-color: var(--ls-brand-accent);
+  color: var(--ls-link);
   font-weight: 500;
 }
 
@@ -995,15 +1033,29 @@ html.has-article-toc {
 }
 
 .lemonslice.inner-page .pagination {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ls-space-16);
   margin: var(--ls-space-32) 0;
   padding: 0 0 var(--ls-space-32);
   border-color: var(--ls-faint);
+  color: var(--ls-muted);
+  font-size: 12px;
+  line-height: 1.8;
 }
 
 .lemonslice.inner-page .pagination a {
-  padding: var(--ls-space-8) var(--ls-space-16);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ls-space-8);
+  min-height: 44px;
+  padding: var(--ls-space-8) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--ls-muted);
-  border-color: var(--ls-faint);
+  text-decoration: none;
 }
 
 .lemonslice.inner-page .pagination a:hover {
@@ -1024,7 +1076,7 @@ html.has-article-toc {
 }
 
 .lemonslice.inner-page .listing-post a:hover {
-  color: var(--ls-accent);
+  color: var(--ls-link);
 }
 
 .lemonslice.inner-page .listing-post .post-time,
@@ -1060,7 +1112,7 @@ html.has-article-toc {
 }
 
 .lemonslice .ls-border:hover {
-  border-color: var(--ls-input-border);
+  border-color: var(--ls-control-border);
 }
 
 .lemonslice.inner-page .list-with-title .listing-post {
@@ -1107,6 +1159,153 @@ html.has-article-toc {
 
 .lemonslice.inner-page .post-info .meta .info i {
   margin-right: var(--ls-space-4);
+}
+
+.lemonslice.inner-page .ls-list-excerpt {
+  margin: var(--ls-space-16) 0;
+  color: var(--ls-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.lemonslice.inner-page .ls-list-excerpt p {
+  margin: 0;
+}
+
+.lemonslice.inner-page .ls-list-meta {
+  padding-bottom: var(--ls-space-32);
+  border-bottom: 1px solid var(--ls-faint);
+}
+
+.lemonslice .ls-tag-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ls-space-8) var(--ls-space-16);
+  margin-bottom: var(--ls-space-32);
+}
+
+.lemonslice .ls-tag-link,
+.lemonslice .ls-taxonomy-heading {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--ls-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.lemonslice .ls-tag-link {
+  font-size: 14px;
+}
+
+.lemonslice :is(.ls-tag-link, .ls-taxonomy-heading, .ls-taxonomy-post-title):hover {
+  text-decoration: underline;
+  text-underline-offset: var(--ls-space-4);
+}
+
+.lemonslice .ls-taxonomy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--ls-space-32);
+}
+
+.lemonslice .ls-taxonomy-posts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ls-space-8);
+  margin-top: var(--ls-space-16);
+  padding-left: var(--ls-space-32);
+}
+
+.lemonslice .ls-taxonomy-post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--ls-space-4) var(--ls-space-16);
+  min-width: 0;
+}
+
+.lemonslice .ls-taxonomy-post-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--ls-ink);
+  font-size: 14px;
+  line-height: 1.8;
+  text-decoration: none;
+}
+
+.lemonslice .ls-taxonomy-post-date {
+  color: var(--ls-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.lemonslice .ls-taxonomy-more {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--ls-space-8);
+}
+
+.lemonslice .ls-taxonomy-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ls-space-8);
+  min-height: 44px;
+  color: var(--ls-muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.lemonslice .ls-like-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ls-space-4);
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: var(--ls-space-4) var(--ls-space-8);
+  border: 0;
+  background: transparent;
+  color: var(--ls-muted);
+  font: inherit;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.lemonslice .ls-like-button > :is(i, span),
+.lemonslice.inner-page .post-info .meta .info .ls-like-button > :is(i, span) {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.lemonslice .ls-like-button[aria-pressed="true"],
+.lemonslice .ls-like-button[aria-pressed]:hover:not(:disabled) {
+  color: var(--ls-like);
+}
+
+.lemonslice .ls-like-button[aria-expanded]:hover {
+  color: var(--ls-ink);
+}
+
+.lemonslice .ls-like-button:disabled {
+  cursor: default;
+}
+
+.lemonslice .ls-like-button[aria-busy="true"] {
+  opacity: 0.64;
+  cursor: progress;
+}
+
+.lemonslice .ls-action-status {
+  color: var(--ls-like);
+  font-size: 12px;
 }
 
 .lemonslice.inner-page .markdown-body {
@@ -1190,11 +1389,11 @@ html.has-article-toc {
   }
 
   .lemonslice .ls-nav {
-    gap: var(--ls-space-32);
+    gap: var(--ls-space-16);
   }
 
   .lemonslice.inner-page {
-    --ls-sidebar-width: 192px;
+    --ls-sidebar-width: 224px;
   }
 
   .lemonslice.inner-page .sidebar {
@@ -1375,6 +1574,10 @@ html.has-article-toc {
 }
 
 @media (max-width: 520px) {
+  .lemonslice .ls-taxonomy-post {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .lemonslice .ls-post.has-cover {
     grid-template-columns: minmax(0, 1fr) 106px;
     gap: var(--ls-space-16);

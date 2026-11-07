@@ -4,10 +4,10 @@
       <a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}"></a>
     </h3>
   </div>
-  <div class="post-content text-sm ls-text-muted">
-    <p class="py-2.5" th:text="|${post.status.excerpt}...|"></p>
+  <div class="post-content ls-list-excerpt" th:if="${not #strings.isEmpty(post.status.excerpt)}">
+    <p th:text="${post.status.excerpt}"></p>
   </div>
-  <div class="post-info border-b ls-border pb-[30px]">
+  <div class="post-info ls-list-meta">
     <div class="meta">
       <div class="info">
         <i class="i-mdi-calendar-month-outline h-3 w-3"></i>
@@ -16,15 +16,18 @@
         <span th:text="${post.stats.visit}">0</span>
         <i class="i-mdi-comment-outline h-3 w-3"></i>
         <a th:href="@{${post.status.permalink}}" th:text="${post.stats.comment}">${post.commentCount!}</a>
-        <div
-          class="inline-block cursor-pointer hover:text-red-700"
-          x-bind:class="{'text-red-700': upvoted(name)}"
+        <button
+          type="button" class="ls-like-button" aria-label="点赞"
+          x-bind:aria-pressed="upvoted(name)"
+          x-bind:aria-busy="isPending(name)"
+          x-bind:disabled="upvoted(name) || isPending(name)"
           @click="handleUpvote(name)"
         >
-          <i x-show="upvoted(name)" class="i-mdi-heart h-3 w-3"></i>
-          <i x-show="!upvoted(name)" class="i-mdi-heart-outline h-3 w-3"></i>
+          <i x-show="upvoted(name)" class="i-mdi-heart h-3 w-3" aria-hidden="true"></i>
+          <i x-show="!upvoted(name)" class="i-mdi-heart-outline h-3 w-3" aria-hidden="true"></i>
           <span th:attr="data-upvote-post-name=${post.metadata.name}" th:text="${post.stats.upvote}">0</span>
-        </div>
+        </button>
+        <span class="ls-action-status" role="status" x-show="errorFor(name)" x-text="errorFor(name)"></span>
         <th:block th:if="${not #lists.isEmpty(post.categories)}" class="inline-block">
           <i class="i-mdi-folder-outline h-3 w-3"></i>
           <a

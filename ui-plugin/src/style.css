@@ -16,6 +16,10 @@ svg.sidebar__logo > * {
   object-fit: contain;
 }
 
+.avatar-wrapper.avatar-xs > img[data-lemonslice-editor-logo] {
+  object-fit: contain;
+}
+
 /* Console and UC sidebars. Native width, positioning, scrolling, mobile visibility,
    menus and the main workspace remain under Halo's control. */
 .ls-app-typography body {
@@ -24,13 +28,69 @@ svg.sidebar__logo > * {
   text-rendering: optimizeLegibility;
 }
 
+/* Halo 2.27.2 VButton themes are primary / secondary / default / danger.
+   Core backgrounds use !important; limit overrides to ordinary app controls,
+   excluding semantic states, ghost variants and editable user content. */
+.ls-app-typography .btn.btn-primary:not(.btn-ghost):not(.btn-danger, .btn-success, .btn-warning, .btn-error, .ProseMirror *, .markdown-body *, [contenteditable="true"] *) {
+  background-color: var(--ls-primary-bg) !important;
+  color: var(--ls-primary-ink);
+  border-color: var(--ls-primary-bg);
+}
+
+.ls-app-typography .btn.btn-primary:not(.btn-ghost):not(.btn-danger, .btn-success, .btn-warning, .btn-error, .ProseMirror *, .markdown-body *, [contenteditable="true"] *):is(:hover, :active):not(:disabled):not(.btn-loading) {
+  background-color: var(--ls-primary-hover) !important;
+  color: var(--ls-primary-ink);
+  border-color: var(--ls-primary-hover);
+  opacity: 1;
+}
+
+.ls-app-typography :is(.btn.btn-default, .btn.btn-secondary):not(.btn-ghost):not(.btn-danger, .btn-success, .btn-warning, .btn-error, .ProseMirror *, .markdown-body *, [contenteditable="true"] *) {
+  background-color: var(--ls-secondary-bg) !important;
+  color: var(--ls-secondary-ink);
+  border-color: var(--ls-control-border);
+}
+
+/* Paint the secondary outline inside the existing box, keeping native sizing. */
+.ls-app-typography .btn.btn-secondary:not(.btn-ghost):not(.btn-danger, .btn-success, .btn-warning, .btn-error, .ProseMirror *, .markdown-body *, [contenteditable="true"] *) {
+  box-shadow: inset 0 0 0 1px var(--ls-control-border);
+}
+
+.ls-app-typography :is(.btn.btn-default, .btn.btn-secondary):not(.btn-ghost):not(.btn-danger, .btn-success, .btn-warning, .btn-error, .ProseMirror *, .markdown-body *, [contenteditable="true"] *):is(:hover, :active):not(:disabled):not(.btn-loading) {
+  background-color: var(--ls-secondary-hover) !important;
+  color: var(--ls-secondary-ink);
+  opacity: 1;
+}
+
+.ls-app-typography :is(.btn.btn-primary, .btn.btn-secondary, .btn.btn-default).btn-ghost:not(.btn-danger, .btn-success, .btn-warning, .btn-error, .ProseMirror *, .markdown-body *, [contenteditable="true"] *) {
+  background-color: transparent !important;
+  color: var(--ls-secondary-ink);
+}
+
+.ls-app-typography .btn.btn-primary.btn-ghost:not(.btn-danger, .btn-success, .btn-warning, .btn-error, .ProseMirror *, .markdown-body *, [contenteditable="true"] *) {
+  color: var(--ls-link);
+}
+
+.ls-app-typography :is(.btn.btn-primary, .btn.btn-secondary, .btn.btn-default).btn-ghost:not(.btn-danger, .btn-success, .btn-warning, .btn-error, .ProseMirror *, .markdown-body *, [contenteditable="true"] *):is(:hover, :active):not(:disabled):not(.btn-loading) {
+  background-color: var(--ls-secondary-hover) !important;
+  opacity: 1;
+}
+
+.ls-app-typography :is(.btn.btn-primary, .btn.btn-secondary, .btn.btn-default):not(.btn-danger, .btn-success, .btn-warning, .btn-error, .ProseMirror *, .markdown-body *, [contenteditable="true"] *) .btn-icon {
+  color: inherit;
+}
+
+.ls-app-typography .btn:not(.ProseMirror *, .markdown-body *, [contenteditable="true"] *):focus-visible {
+  outline: 2px solid var(--ls-focus-ring);
+  outline-offset: 4px;
+}
+
 .sidebar.ls-app-sidebar {
   --ls-app-ink: var(--ls-interface-ink);
   --ls-app-muted: var(--ls-interface-muted);
   --ls-app-line: var(--ls-interface-line);
-  --ls-app-hover: #f5f5f6;
-  --ls-app-active: #ededf0;
-  background-color: #fff;
+  --ls-app-hover: var(--ls-surface);
+  --ls-app-active: var(--ls-option-hover, var(--ls-surface));
+  background-color: var(--ls-paper);
   color: var(--ls-app-ink);
   border-inline-end: 1px solid var(--ls-app-line);
   box-shadow: none;
@@ -65,13 +125,13 @@ svg.sidebar__logo > * {
   padding: 8px 16px;
   border: 1px solid var(--ls-app-line);
   border-radius: 8px;
-  background-color: #fff;
+  background-color: var(--ls-paper);
   color: var(--ls-app-muted);
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .sidebar.ls-app-sidebar .sidebar__search:hover {
-  border-color: #d1d1d7;
+  border-color: var(--ls-control-border);
   background-color: var(--ls-app-hover);
   color: var(--ls-app-ink);
 }
@@ -142,7 +202,7 @@ svg.sidebar__logo > * {
   width: 4px;
   height: 16px;
   border-radius: 4px;
-  background-color: #e7b63e;
+  background-color: var(--ls-brand-accent);
   transform: translateY(-50%);
 }
 
@@ -182,7 +242,7 @@ svg.sidebar__logo > * {
 .sidebar.ls-app-sidebar .user-profile {
   gap: 8px;
   padding: 8px 16px;
-  background-color: #fff;
+  background-color: var(--ls-paper);
 }
 
 .sidebar.ls-app-sidebar .user-profile__name {
@@ -211,7 +271,7 @@ svg.sidebar__logo > * {
 }
 
 .sidebar.ls-app-sidebar :is(a, button):focus-visible {
-  outline: 2px solid #85858f;
+  outline: 2px solid var(--ls-focus-ring);
   outline-offset: 4px;
 }
 
@@ -251,8 +311,27 @@ svg.sidebar__logo > * {
 }
 
 @media (max-width: 767px) {
+  .page-header__actions.ls-app-header-actions .btn {
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .page-header__actions.ls-app-header-actions .btn.btn-circle {
+    width: 44px;
+    min-width: 44px;
+  }
+
   .page-header__actions.ls-app-header-actions .btn:not(.btn-circle) {
     padding-right: 8px;
     padding-left: 8px;
+  }
+
+  .sidebar.ls-app-sidebar .user-profile__action-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .sidebar.ls-app-sidebar :is(.menu-item-title, .sidebar__search) {
+    min-height: 44px;
   }
 }

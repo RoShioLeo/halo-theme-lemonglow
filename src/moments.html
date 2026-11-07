@@ -46,27 +46,36 @@
                 </th:block>
               </div>
               <div class="mt-3 flex items-center gap-4">
-                <div
-                  class="journal-likes inline-flex cursor-pointer items-center text-sm ls-text-muted transition-all hover:text-red-700"
-                  x-bind:class="{'text-red-700': upvoted(name)}"
+                <button
+                  type="button"
+                  class="journal-likes ls-like-button"
+                  x-bind:aria-pressed="upvoted(name)"
+                  x-bind:aria-busy="isPending(name)"
+                  x-bind:disabled="isPending(name) || upvoted(name)"
+                  x-bind:aria-label="isPending(name) ? '正在点赞' : (upvoted(name) ? '已点赞' : '点赞')"
                   @click="handleUpvote(name)"
                 >
-                  <i x-show="upvoted(name)" class="i-mdi-heart h-3 w-3"></i>
-                  <i x-show="!upvoted(name)" class="i-mdi-heart-outline h-3 w-3"></i>
+                  <i x-show="upvoted(name)" class="i-mdi-heart h-3 w-3" aria-hidden="true"></i>
+                  <i x-show="!upvoted(name)" class="i-mdi-heart-outline h-3 w-3" aria-hidden="true"></i>
                   <span
                     class="ml-1"
                     th:attr="data-upvote-moment-name=${moment.metadata.name}"
                     th:text="${moment.stats.upvote}"
                   >
                   </span>
-                </div>
-                <div
-                  class="inline-flex cursor-pointer items-center text-sm ls-text-muted transition-all hover:underline"
+                </button>
+                <button
+                  type="button"
+                  class="ls-like-button"
+                  x-bind:aria-expanded="showComment"
+                  x-bind:aria-label="showComment ? '收起评论' : '展开评论'"
+                  th:attr="aria-controls=${'moment-comments-' + moment.metadata.name}"
                   x-on:click="showComment = !showComment"
                 >
-                  <i class="i-mdi-comment-outline h-3 w-3"></i>
+                  <i class="i-mdi-comment-outline h-3 w-3" aria-hidden="true"></i>
                   <span class="ml-1" th:text="${moment.stats.approvedComment}"> </span>
-                </div>
+                </button>
+                <span class="ls-action-status" role="status" x-show="errorFor(name)" x-text="errorFor(name)"></span>
                 <div
                   class="inline-flex cursor-pointer items-center text-sm ls-text-muted transition-all hover:underline sm:hidden"
                 >
@@ -75,7 +84,7 @@
                 </div>
               </div>
 
-              <div class="mt-2" x-show="showComment">
+              <div class="mt-2" th:id="${'moment-comments-' + moment.metadata.name}" x-bind:hidden="!showComment" hidden>
                 <th:block th:replace="~{module/comments :: html(group='moment.halo.run',kind='Moment',name=${moment.metadata.name})}" />
               </div>
             </div>

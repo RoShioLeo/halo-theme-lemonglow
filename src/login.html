@@ -3,13 +3,7 @@
       th:replace="~{gateway_fragments/layout :: layout(title = |#{title} - ${site.title}|, head = null, body = ~{::body})}">
   <th:block th:fragment="body">
     <main class="gateway-wrapper ls-auth-wrapper">
-      <div class="ls-auth-brand">
-        <a href="/">
-          <img src="/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6" width="64" height="64" alt="" />
-          <span th:text="${site.title}">洛骁的柠檬汽水池</span>
-        </a>
-        <p>LEMONSLICE CLOUD</p>
-      </div>
+      <div th:replace="~{gateway_fragments/brand::brand}"></div>
 
       <div class="halo-form-wrapper">
         <h1 class="ls-auth-title" th:text="#{title}">登录</h1>

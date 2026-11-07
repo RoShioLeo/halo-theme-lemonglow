@@ -28,3 +28,9 @@ templates
 .gradle
 build
 halo2
+
+# Generated from the shared palette, auth styles and invitation adapter.
+public/assets/gateway-branding.css
+public/assets/gateway-branding.js
+public/assets/kitchen-branding.css
+public/assets/search-branding.js

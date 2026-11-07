@@ -6,7 +6,7 @@
          th:text="${menuItem.status.displayName}" th:target="${menuItem.spec.target?.value}" rel="noopener noreferrer"></a>
     </th:block>
     <th:block th:if="${primaryMenu == null or #lists.isEmpty(primaryMenu.menuItems)}">
-      <a href="/">首页</a><a href="/archives">归档</a><a href="/categories">分类</a><a href="https://www.lemonslice.cloud/" target="_blank" rel="noopener noreferrer">旧站</a>
+      <a href="/">首页</a><a href="/archives">文章</a><a href="/categories">分类</a><a href="https://www.lemonslice.cloud/" target="_blank" rel="noopener noreferrer">旧站</a>
     </th:block>
   </nav>
   <div class="ls-actions">

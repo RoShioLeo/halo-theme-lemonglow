@@ -10,15 +10,15 @@ html {
   --ls-ink: var(--ls-interface-ink);
   --ls-muted: var(--ls-interface-muted);
   --ls-faint: var(--ls-interface-line);
-  --ls-accent: #697d60;
+  --ls-accent: var(--ls-brand-accent);
   --ls-excerpt: #727771;
   --ls-divider: #c5cbc2;
   --ls-input-border: #cdd5e1;
   --ls-scrollbar: #ddd;
   --ls-scrollbar-hover: #bbb;
-  --ls-selection: rgb(105 125 96 / 0.2);
+  --ls-selection: rgb(148 109 18 / 0.2);
   --ls-like: #b91c1c;
-  --ls-comment-button-ink: #fff;
+  --ls-comment-button-ink: var(--ls-primary-ink);
   --ls-option-hover: #f0f2f5;
   --ls-popover-shadow: 0 8px 32px rgb(15 23 42 / 0.16);
   background: var(--ls-paper);
@@ -33,8 +33,17 @@ html {
   --ls-ink: #e7e9ec;
   --ls-muted: #a5acb6;
   --ls-faint: #30353d;
-  --ls-accent: #e4cf72;
+  --ls-accent: var(--ls-brand-accent);
   --ls-brand-accent: #e4cf72;
+  --ls-primary-bg: #e7e9ec;
+  --ls-primary-ink: #15171b;
+  --ls-primary-hover: #fff;
+  --ls-secondary-bg: transparent;
+  --ls-secondary-ink: var(--ls-ink);
+  --ls-secondary-hover: var(--ls-surface);
+  --ls-control-border: var(--ls-input-border);
+  --ls-focus-ring: var(--ls-brand-accent);
+  --ls-link: var(--ls-brand-accent);
   --ls-excerpt: #b2b8c1;
   --ls-divider: #4b535e;
   --ls-input-border: #414955;
@@ -42,7 +51,7 @@ html {
   --ls-scrollbar-hover: #616b79;
   --ls-selection: rgb(228 207 114 / 0.25);
   --ls-like: #f87171;
-  --ls-comment-button-ink: #102a21;
+  --ls-comment-button-ink: var(--ls-primary-ink);
   --ls-option-hover: #252a32;
   --ls-popover-shadow: 0 8px 32px rgb(0 0 0 / 0.4);
 }

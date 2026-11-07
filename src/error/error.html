@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="https://www.thymeleaf.org"
+      th:with="statusCode=${error.status},
+               errorTitle=${statusCode == 404 ? '页面未找到' : (statusCode == 403 ? '暂时无法访问' : (statusCode ge 500 ? '服务暂时不可用' : '页面暂时无法打开'))},
+               errorMessage=${statusCode == 404 ? '页面可能已移动，或链接有误。' : (statusCode == 403 ? '你目前没有访问这个页面的权限。' : (statusCode ge 500 ? '服务暂时遇到问题，请稍后再试。' : '请求暂时无法完成，请返回后重试。'))}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,follow" />
+    <title th:text="|${statusCode} - ${errorTitle} - ${site.title}|"></title>
+    <include src="color-scheme.html"></include>
+    <include src="metadata.html"></include>
+    <link rel="icon" th:href="${#strings.isEmpty(site.favicon) ? '/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6' : site.favicon}" />
+    <script type="module" src="../assets/main.ts"></script>
+  </head>
+  <body class="lemonslice ls-error-page">
+    <div class="ls-error-shell">
+      <header class="ls-error-header">
+        <a class="ls-site-brand" href="/" th:attr="aria-label=${site.title}">
+          <img class="ls-site-brand-logo" th:src="${#strings.isEmpty(site.logo) ? '/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6' : site.logo}" alt="" width="32" height="32" />
+          <span class="ls-site-brand-copy">
+            <span class="ls-site-brand-eyebrow">LEMONSLICE CLOUD</span>
+            <span class="ls-site-brand-name" th:text="${site.title}" th:title="${site.title}"></span>
+          </span>
+        </a>
+      </header>
+      <main class="ls-error-content">
+        <p class="ls-error-code" th:text="${statusCode}">404</p>
+        <h1 th:text="${errorTitle}">页面未找到</h1>
+        <p class="ls-error-message" th:text="${errorMessage}">页面可能已移动，或链接有误。</p>
+        <nav class="ls-error-actions" aria-label="继续浏览">
+          <a href="/">回到首页</a>
+          <a th:href="${site.routes.archivesUri}">全部文章<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>
+        </nav>
+      </main>
+      <footer class="ls-error-footer">
+        <th:block th:replace="~{module/copyright :: html}" />
+        <th:block th:replace="~{module/icp :: html}" />
+      </footer>
+    </div>
+  </body>
+</html>

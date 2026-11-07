@@ -4,6 +4,10 @@
 
 [源码](https://github.com/RoShioLeo/halo-theme-lemonglow) · [下载主题](https://github.com/RoShioLeo/halo-theme-lemonglow/releases) · [反馈问题](https://github.com/RoShioLeo/halo-theme-lemonglow/issues)
 
+当前版本：**0.1.7**（2026-11-08）。本版统一主题色、品牌文字与按钮，修正导航、分页和点赞反馈，并补齐分享信息与主题错误页。完整变化见 [更新记录](https://github.com/RoShioLeo/halo-theme-lemonglow/blob/v0.1.7/CHANGELOG.md)。
+
+[界面颜色、按钮与品牌规范](https://github.com/RoShioLeo/halo-theme-lemonglow/blob/v0.1.7/docs/design-system.md)
+
 ## 功能
 
 - 首页固定大图与底部渐变，滚动时文章列表覆盖头图；文章列表使用轻量分隔与可选封面。
@@ -14,12 +18,15 @@
 - 页脚展示社交链接、版权与备案信息，桌面内页将其放在侧栏底部；支持哔哩哔哩、小红书、微信、GitHub 等图标。
 - 登录及找回密码页面的品牌外观，以及 Console、个人中心侧栏和顶部操作区的轻量 UI 适配。认证、权限和表单流程沿用 Halo。
 - 前台侧栏、Console 和个人中心共用站点标识及文字样式，后台站点名称随 Halo 站点设置更新。
+- 主按钮、次按钮、链接、焦点及搜索高亮共用语义颜色变量，保留错误、危险、成功等状态色；品牌英文使用柠檬金。
+- 分类与标签列表提供真实导航、统一日期和稳定分页；点赞提供加载、成功及失败重试反馈。
+- 文章和页面补齐 Open Graph、Twitter 与 canonical 信息；404、403、服务错误页面沿用本站品牌和外观模式。
 
 ## 安装与配置
 
 需要 Halo **2.25.0 或以上版本**；当前适配验证使用 Halo 2.27.2。
 
-1. 从 [Releases](https://github.com/RoShioLeo/halo-theme-lemonglow/releases) 下载 `theme-anatole-lemonslice-<版本>.zip`。
+1. 从 [Releases](https://github.com/RoShioLeo/halo-theme-lemonglow/releases) 下载 `theme-anatole-lemonslice-0.1.7.zip`。
 2. 在 Halo 后台的主题管理中上传并启用；更新已安装版本时使用主题升级入口。
 3. 在主题设置中配置以下内容：
 
@@ -29,7 +36,7 @@
 | 基本设置 | 侧栏背景图、头像形状 |
 | 社交资料 | 社交图标、名称与链接；链接填写完整 `https://…`，邮箱使用 `mailto:…` |
 
-站点标题、Logo、Favicon、版权和备案信息在 Halo 的站点设置中维护，导航使用 Halo 的主菜单。头图和文章封面使用 Halo 附件地址，可配合已配置的 OSS 存储策略使用。
+站点标题、Logo 和 Favicon 在 Halo 的站点设置中维护，导航使用 Halo 的主菜单。当前站点的版权与备案文案分别在 `src/module/copyright.html`、`src/module/icp.html` 中维护。头图和文章封面使用 Halo 附件地址，可配合已配置的 OSS 存储策略使用。
 
 评论、搜索等功能需要安装相应插件：
 
@@ -39,6 +46,12 @@
 - [相册](https://github.com/halo-sigs/plugin-photos)
 
 主题内的品牌 UI 通过 Halo 主题扩展加载。更换品牌时需同步审查 `public/assets/images/`、认证页和 `ui-plugin/src/`；升级 Halo 核心后应复核后台相关 DOM 与选择器。
+
+登录、找回密码、前台及后台标识共用品牌文字规范，Logo 跟随 Halo 的站点设置。邀请码插件独立输出的页面可通过 [`deployment/nginx-invitation-branding.conf`](https://github.com/RoShioLeo/halo-theme-lemonglow/blob/v0.1.7/deployment/nginx-invitation-branding.conf) 接入主题外观；按实际 Halo 地址调整代理配置，再放入对应站点的 HTTPS server。此适配只追加主题自有资源，保留插件的表单、邀请码校验、请求和响应状态；主题构建自动更新同路径资源，无需修改第三方插件。
+
+私厨通过同一套品牌变量生成 `assets/kitchen-branding.css`：中英文站名共用品牌颜色和字重，“当日菜单 / 看看吃啥”标题使用 700 字重，对应英文使用 600 字重，保留原有字号和英文金色。品牌颜色、字体仍限定在标识作用域，页面标题只共享字重，私厨内容表层与功能沿用插件。当前站点通过 Halo「代码注入 → 全局 head」加载该文件；稳定路径资源使用上述代理配置的缓存重验证规则。
+
+独立私厨页还通过同一入口加载 `assets/search-branding.js`，复用搜索弹窗适配。搜索插件的原生 `--halo-search-widget-primary-color` 绑定到主题品牌金色；适配脚本可重复引入，但每个窗口只安装一次。
 
 ## 本地开发与构建
 
@@ -51,7 +64,7 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
-安装包输出到 `dist/theme-anatole-lemonslice-<版本>.zip`。构建同时生成 Markdown 配色和带内容哈希的品牌 UI 资源。
+安装包输出到 `dist/theme-anatole-lemonslice-<版本>.zip`。构建同时生成 Markdown 配色和带内容哈希的品牌 UI 资源。安装包包含运行资源、README 和许可文件，更新记录、界面规范及部署示例在上述源码链接中查看。
 
 ```bash
 # 监听源码变动并持续构建

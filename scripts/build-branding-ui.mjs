@@ -1,6 +1,9 @@
 // Build Halo's three-file ESM UI provider without another bundler or dependency.
 import crypto from "node:crypto";
 import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import { compileAsync } from "sass-embedded";
+import postcss from "postcss";
 
 const source = new URL("../ui-plugin/src/", import.meta.url);
 const output = new URL("../ui-plugin/dist/", import.meta.url);
@@ -36,3 +39,57 @@ for (const name of fs.readdirSync(output)) {
     fs.unlinkSync(new URL(name, output));
   }
 }
+
+// The invitation plugin renders its own HTML. The site's scoped proxy adapter
+// loads these stable assets, built from the same palette and auth styles.
+const gatewayAssets = new URL("../public/assets/", import.meta.url);
+fs.mkdirSync(gatewayAssets, { recursive: true });
+const palette = await compileAsync(fileURLToPath(new URL("../src/css/color-scheme.scss", import.meta.url)), { style: "compressed" });
+fs.writeFileSync(new URL("gateway-branding.css", gatewayAssets), [
+  palette.css,
+  fs.readFileSync(new URL("../src/css/auth.css", import.meta.url), "utf8"),
+  fs.readFileSync(new URL("../src/css/invite.css", import.meta.url), "utf8"),
+].join("\n"));
+fs.writeFileSync(new URL("gateway-branding.js", gatewayAssets), [
+  `try { const saved = localStorage.getItem("lemonslice-color-mode"); if (["light", "dark", "system"].includes(saved)) document.documentElement.dataset.colorMode = saved; } catch (_) {}`,
+  fs.readFileSync(new URL("../src/assets/color-scheme.js", import.meta.url), "utf8"),
+  fs.readFileSync(new URL("../src/assets/invite-brand.js", import.meta.url), "utf8"),
+].join("\n"));
+fs.writeFileSync(new URL('search-branding.js', gatewayAssets), fs.readFileSync(new URL('../src/assets/search-style.js', import.meta.url), 'utf8'));
+
+// Share only brand typography with the independently versioned kitchen plugin.
+// Scope the palette so its menu surfaces and unpublished features stay separate.
+const kitchenBrandSelector = '#app[data-dishes-site-title] .ls-brand';
+const brandVariables = new Set(['--ls-font-sans', '--ls-interface-ink', '--ls-ink', '--ls-brand-accent', '--ls-brand-name-weight', '--ls-brand-eyebrow-weight']);
+const kitchenPalette = postcss.parse(palette.css);
+kitchenPalette.walkRules((rule) => {
+  if (![':root', 'html', 'html[data-color-scheme=dark]', 'html[data-color-scheme="dark"]', 'html:not([data-color-scheme])'].includes(rule.selector)) {
+    rule.remove();
+    return;
+  }
+  for (const declaration of [...rule.nodes]) {
+    if (declaration.type !== 'decl' || !brandVariables.has(declaration.prop)) declaration.remove();
+  }
+  if (!rule.nodes.length) { rule.remove(); return; }
+  rule.selector = [':root', 'html'].includes(rule.selector) ? kitchenBrandSelector : `${rule.selector} ${kitchenBrandSelector}`;
+});
+kitchenPalette.walkAtRules((rule) => { if (rule.nodes && !rule.nodes.length) rule.remove(); });
+// Search modals also mount outside the kitchen brand. Expose only their
+// color variables globally; keep the kitchen's own surfaces and text intact.
+const searchPalette = postcss.parse(palette.css);
+searchPalette.walkRules((rule) => {
+  if (![':root', 'html', 'html[data-color-scheme=dark]', 'html[data-color-scheme="dark"]', 'html:not([data-color-scheme])'].includes(rule.selector)) { rule.remove(); return; }
+  for (const declaration of [...rule.nodes]) {
+    if (declaration.type !== 'decl' || (declaration.prop !== '--ls-brand-accent' && !declaration.prop.startsWith('--halo-search-widget-'))) declaration.remove();
+  }
+  if (!rule.nodes.length) rule.remove();
+});
+searchPalette.walkAtRules((rule) => { if (rule.nodes && !rule.nodes.length) rule.remove(); });
+const kitchenWeights = postcss.rule({ selector: '#app[data-dishes-site-title]' });
+postcss.parse(typography).walkRules((rule) => {
+  if (rule.selector !== ':root') return;
+  rule.walkDecls((declaration) => {
+    if (['--ls-brand-name-weight', '--ls-brand-eyebrow-weight'].includes(declaration.prop)) kitchenWeights.append(declaration.clone());
+  });
+});
+fs.writeFileSync(new URL('kitchen-branding.css', gatewayAssets), kitchenWeights.toString() + '\n' + searchPalette.toString() + '\n' + kitchenPalette.toString() + '\n' + fs.readFileSync(new URL('../src/css/kitchen-brand.css', import.meta.url), 'utf8'));

@@ -5,11 +5,38 @@
   --ls-interface-muted: #777c78;
   --ls-interface-line: #eceeeb;
   --ls-brand-accent: #946d12;
+  --halo-search-widget-primary-color: var(--ls-brand-accent);
+  /* Complete light defaults also serve the standalone Console / UC provider. */
+  --ls-paper: #fff;
+  --ls-surface: #f8f9f7;
+  --ls-ink: var(--ls-interface-ink);
+  --ls-muted: var(--ls-interface-muted);
+  --ls-faint: var(--ls-interface-line);
+  --ls-input-border: #cdd5e1;
+  --ls-primary-bg: #292b2a;
+  --ls-primary-ink: #fff;
+  --ls-primary-hover: #3d413e;
+  --ls-secondary-bg: transparent;
+  --ls-secondary-ink: var(--ls-ink);
+  --ls-secondary-hover: var(--ls-surface);
+  --ls-control-border: var(--ls-input-border);
+  --ls-focus-ring: var(--ls-brand-accent);
+  --ls-link: var(--ls-brand-accent);
+  --ls-accent: var(--ls-brand-accent);
+  --ls-selection: rgb(148 109 18 / 0.2);
+  --ls-comment-button-ink: var(--ls-primary-ink);
+  --ls-brand-name-weight: 700;
+  --ls-brand-eyebrow-weight: 600;
   --ls-brand-logo-size: 32px;
   --ls-menu-font-size: 14px;
   --ls-menu-line-height: 24px;
   --ls-label-font-size: 12px;
   --ls-label-line-height: 16px;
+}
+
+::selection {
+  background-color: var(--ls-selection);
+  color: var(--ls-ink);
 }
 
 .ls-site-brand {
@@ -37,7 +64,7 @@
 .ls-site-brand-eyebrow {
   color: var(--ls-brand-accent);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: var(--ls-brand-eyebrow-weight);
   letter-spacing: 0.1em;
   line-height: 16px;
   white-space: nowrap;
@@ -48,7 +75,7 @@
   overflow: hidden;
   color: var(--ls-ink, var(--ls-interface-ink));
   font-size: 18px;
-  font-weight: 700;
+  font-weight: var(--ls-brand-name-weight);
   letter-spacing: normal;
   line-height: 24px;
   text-overflow: ellipsis;

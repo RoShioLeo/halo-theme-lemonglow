@@ -27,25 +27,23 @@
         </th:block>
       </ul>
     </div>
-    <div th:if="${archives.hasPrevious() || archives.hasNext()}" class="pagination flex items-center justify-between">
+    <nav th:if="${archives.hasPrevious() || archives.hasNext()}" class="pagination" aria-label="全部文章分页">
       <a
         th:if="${archives.hasPrevious()}"
-        class="btn w-20"
-        role="navigation"
+        class="ls-pagination-prev"
         th:href="@{${archives.prevUrl}}"
-        title="上一页"
+        rel="prev"
       >
-        上一页
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>上一页
       </a>
-      <span class="text-sm" th:text="${archives.page} +'/'+ ${archives.totalPages}"></span>
+      <span class="ls-pagination-page" th:text="|${archives.page} / ${archives.totalPages}|"></span>
       <a
         th:if="${archives.hasNext()}"
-        class="btn w-20"
-        role="navigation"
+        class="ls-pagination-next"
         th:href="@{${archives.nextUrl}}"
-        title="下一页"
+        rel="next"
       >
-        下一页
+        下一页<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
       </a>
-    </div>
+    </nav>
 </include>

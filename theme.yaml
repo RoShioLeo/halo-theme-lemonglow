@@ -12,5 +12,5 @@ spec:
   description: 基于 Anatole 的 Halo 主题，提供沉浸式头图、终端打字标题、深浅外观、文章侧栏与柠檬品牌 UI。
   settingName: theme-anatole-lemonslice-setting
   configMapName: theme-anatole-lemonslice-configMap
-  version: 0.1.6
+  version: 0.1.7
   requires: ">=2.25.0"

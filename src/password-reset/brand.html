@@ -1,7 +1,2 @@
-<div xmlns:th="https://www.thymeleaf.org" th:fragment="brand" class="ls-auth-brand">
-  <a href="/">
-    <img src="/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6" width="64" height="64" alt="" />
-    <span th:text="${site.title}">洛骁的柠檬汽水池</span>
-  </a>
-  <p>LEMONSLICE CLOUD</p>
-</div>
+<div xmlns:th="https://www.thymeleaf.org" th:fragment="brand"
+     th:replace="~{gateway_fragments/brand::brand}"></div>

@@ -19,7 +19,9 @@ function styleNativeForms() {
     .form-logout { padding: var(--ls-space-8, 8px) 0; border: 0; border-radius: 0; color: var(--ls-muted, #777c78); background: transparent; }
     .form-logout:hover { color: var(--ls-ink, #292b2a); }
     .form-actions { margin-left: auto; gap: var(--ls-space-16, 16px); }
-    .form-submit { height: auto; min-height: 40px; padding: var(--ls-space-8, 8px) var(--ls-space-16, 16px); border-radius: 8px; font-weight: 400; background: #4ccba0; color: var(--ls-comment-button-ink, #fff); }
+    .form-submit { height: auto; min-height: 40px; padding: var(--ls-space-8, 8px) var(--ls-space-16, 16px); border-radius: 8px; font-weight: 400; background: var(--ls-primary-bg); color: var(--ls-primary-ink); border-color: var(--ls-primary-bg); }
+    .form-submit:hover:not(:disabled), .form-submit:active:not(:disabled) { background: var(--ls-primary-hover); color: var(--ls-primary-ink); border-color: var(--ls-primary-hover); opacity: 1; }
+    .form-submit:focus-visible, .form-logout:focus-visible { outline: 2px solid var(--ls-focus-ring); outline-offset: 4px; }
   `);
   BaseForm.elementStyles = [...BaseForm.elementStyles, styles];
 }
@@ -33,9 +35,9 @@ function createGuestView(loginUrl) {
       .ls-comment-guest { position: relative; display: grid; place-items: center; min-height: 128px; margin-bottom: var(--ls-space-32, 32px); }
       .ls-comment-guest textarea { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: var(--ls-space-16, 16px); resize: none; border: 1px solid var(--ls-faint, #eceeeb); border-radius: 8px; background: var(--ls-surface, #f8f9f7); opacity: 1; cursor: not-allowed; }
       .ls-comment-guest p { position: relative; margin: 0; padding: var(--ls-space-16, 16px); color: var(--ls-muted, #777c78); font: 400 14px/1.8 var(--ls-font-sans, sans-serif); text-align: center; }
-      .ls-comment-guest a { color: var(--ls-accent, #697d60); text-decoration: underline; text-underline-offset: 4px; }
+      .ls-comment-guest a { color: var(--ls-link, var(--ls-brand-accent, #946d12)); text-decoration: underline; text-underline-offset: 4px; }
       .ls-comment-guest a:hover { color: var(--ls-ink, #292b2a); }
-      .ls-comment-guest a:focus-visible { outline: 2px solid var(--ls-accent, #697d60); outline-offset: 4px; border-radius: 4px; }
+      .ls-comment-guest a:focus-visible { outline: 2px solid var(--ls-focus-ring, var(--ls-brand-accent, #946d12)); outline-offset: 4px; border-radius: 4px; }
     </style>
     <div class="ls-comment-guest">
       <textarea disabled aria-label="评论输入框，请先登录"></textarea>

@@ -1,0 +1,28 @@
+<meta name="lemonglow-site-logo" th:content="${#strings.isEmpty(site.logo) ? '/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6' : site.logo}" />
+<meta name="lemonglow-site-title" th:content="${site.title}" />
+<!-- Content descriptions are already supplied by Halo's ContentTemplateHeadProcessor. -->
+<th:block th:if="${error == null}" th:with="
+  contentItem=${post != null ? post : singlePage},
+  siteUrl=${#strings.toString(site.url)},
+  siteBase=${#strings.endsWith(siteUrl, '/') ? #strings.substring(siteUrl, 0, #strings.length(siteUrl) - 1) : siteUrl},
+  pageLabel=${contentItem != null ? contentItem.spec.title : (category != null ? '分类：' + category.spec.displayName : (tag != null ? '标签：' + tag.spec.displayName : (_templateId == 'archives' ? '全部文章' : (_templateId == 'categories' ? '分类目录' : (_templateId == 'tags' ? '标签' : (_templateId == 'moments' ? '瞬间' : (_templateId == 'links' ? '友情链接' : null)))))))},
+  metaTitle=${#strings.isEmpty(pageLabel) ? site.title : pageLabel + ' - ' + site.title},
+  defaultDescription=${not #strings.isEmpty(site.seo.description) ? site.seo.description : site.subtitle},
+  metaDescription=${contentItem != null and not #strings.isEmpty(contentItem.status.excerpt) ? contentItem.status.excerpt : defaultDescription},
+  canonicalPath=${contentItem != null ? contentItem.status.permalink : (category != null and (posts == null or posts.page == 1) ? category.status.permalink : (tag != null and (posts == null or posts.page == 1) ? tag.status.permalink : (_templateId == 'index' and (posts == null or posts.page == 1) ? '/' : (_templateId == 'archives' and (archives == null or archives.page == 1) ? site.routes.archivesUri : (_templateId == 'categories' ? site.routes.categoriesUri : (_templateId == 'tags' ? site.routes.tagsUri : null))))))},
+  canonicalUrl=${#strings.isEmpty(canonicalPath) ? null : (#strings.startsWith(canonicalPath, 'https://') or #strings.startsWith(canonicalPath, 'http://') ? canonicalPath : (#strings.startsWith(canonicalPath, '//') ? site.url.protocol + ':' + canonicalPath : siteBase + (#strings.startsWith(canonicalPath, '/') ? '' : '/') + canonicalPath))},
+  imagePath=${contentItem != null ? contentItem.spec.cover : (_templateId == 'index' ? (#strings.isEmpty(theme.config.home?.hero_image) ? '/themes/theme-anatole-lemonslice/assets/images/hero-old-site.jpg' : theme.config.home.hero_image) : null)},
+  imageUrl=${#strings.isEmpty(imagePath) ? null : (#strings.startsWith(imagePath, 'https://') or #strings.startsWith(imagePath, 'http://') ? imagePath : (#strings.startsWith(imagePath, '//') ? site.url.protocol + ':' + imagePath : siteBase + (#strings.startsWith(imagePath, '/') ? '' : '/') + imagePath))}">
+  <meta name="description" th:if="${contentItem == null and not #strings.isEmpty(metaDescription)}" th:content="${#strings.abbreviate(#strings.trim(metaDescription), 200)}" />
+  <meta property="og:site_name" th:content="${site.title}" />
+  <meta property="og:title" th:content="${metaTitle}" />
+  <meta property="og:type" th:content="${post != null ? 'article' : 'website'}" />
+  <meta property="og:description" th:if="${not #strings.isEmpty(metaDescription)}" th:content="${#strings.abbreviate(#strings.trim(metaDescription), 200)}" />
+  <meta property="og:url" th:if="${not #strings.isEmpty(canonicalUrl)}" th:content="${canonicalUrl}" />
+  <meta property="og:image" th:if="${not #strings.isEmpty(imageUrl)}" th:content="${imageUrl}" />
+  <meta name="twitter:card" th:content="${#strings.isEmpty(imageUrl) ? 'summary' : 'summary_large_image'}" />
+  <meta name="twitter:title" th:content="${metaTitle}" />
+  <meta name="twitter:description" th:if="${not #strings.isEmpty(metaDescription)}" th:content="${#strings.abbreviate(#strings.trim(metaDescription), 200)}" />
+  <meta name="twitter:image" th:if="${not #strings.isEmpty(imageUrl)}" th:content="${imageUrl}" />
+  <link rel="canonical" th:if="${not #strings.isEmpty(canonicalUrl)}" th:href="${canonicalUrl}" />
+</th:block>

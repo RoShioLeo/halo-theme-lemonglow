@@ -34,14 +34,14 @@
   <main class="ls-home-main" id="articles">
     <div class="ls-section-heading">
       <h2 th:text="${#strings.isEmpty(#strings.trim(theme.config.home?.list_title)) ? '最新文章' : #strings.trim(theme.config.home.list_title)}">最新文章</h2>
-      <a class="ls-section-note" href="/archives">全部 <span aria-hidden="true">↗</span></a>
+      <a class="ls-section-note" href="/archives">全部 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>
     </div>
     <div class="ls-post-list">
       <article class="ls-post" th:each="post : ${posts.items}"
                th:classappend="${theme.config.home?.show_covers != false and not #strings.isEmpty(post.spec.cover)} ? 'has-cover'">
         <div class="ls-post-body">
           <div class="ls-post-meta">
-            <time th:datetime="${post.spec.publishTime}" th:text="${#dates.format(post.spec.publishTime,'yyyy.MM.dd')}"></time>
+            <time th:datetime="${post.spec.publishTime}" th:text="${#dates.format(post.spec.publishTime,'yyyy-MM-dd')}"></time>
             <a th:if="${not #lists.isEmpty(post.categories)}" th:href="${post.categories[0].status.permalink}" th:text="${post.categories[0].spec.displayName}"></a>
           </div>
           <h2 class="ls-post-title"><a th:href="${post.status.permalink}" th:text="${post.spec.title}"></a></h2>
@@ -56,9 +56,9 @@
       <p class="ls-empty" th:if="${#lists.isEmpty(posts.items)}">文章正在准备中。</p>
     </div>
     <nav class="ls-pagination" aria-label="文章分页" th:if="${posts.hasPrevious() || posts.hasNext()}">
-      <a th:if="${posts.hasPrevious()}" th:href="${posts.prevUrl}">← 上一页</a>
-      <span th:text="|${posts.page} / ${posts.totalPages}|"></span>
-      <a th:if="${posts.hasNext()}" th:href="${posts.nextUrl}">下一页 →</a>
+      <a class="ls-pagination-prev" th:if="${posts.hasPrevious()}" th:href="${posts.prevUrl}" rel="prev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>上一页</a>
+      <span class="ls-pagination-page" th:text="|${posts.page} / ${posts.totalPages}|"></span>
+      <a class="ls-pagination-next" th:if="${posts.hasNext()}" th:href="${posts.nextUrl}" rel="next">下一页<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a>
     </nav>
   </main>
   </div>

@@ -4,6 +4,7 @@ import "../css/color-scheme.scss";
 import "../css/lemonslice.css";
 import "../css/social-icons.css";
 import "../css/back-to-top.css";
+import "../css/errors.css";
 import "./lemonslice.js";
 import "./comments.js";
 import "./sidebar.js";

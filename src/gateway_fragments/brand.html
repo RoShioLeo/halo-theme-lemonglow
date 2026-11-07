@@ -1,0 +1,11 @@
+<div xmlns:th="https://www.thymeleaf.org" th:fragment="brand" class="ls-auth-brand">
+  <a href="/" class="ls-site-brand" th:attr="aria-label=${site.title}">
+    <img class="ls-site-brand-logo"
+         th:src="${#strings.isEmpty(site.logo) ? '/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6' : site.logo}"
+         width="64" height="64" alt="" />
+    <span class="ls-site-brand-copy">
+      <span class="ls-site-brand-eyebrow">LEMONSLICE CLOUD</span>
+      <span class="ls-site-brand-name" th:text="${site.title}" th:title="${site.title}"></span>
+    </span>
+  </a>
+</div>

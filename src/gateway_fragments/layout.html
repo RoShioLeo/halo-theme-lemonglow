@@ -14,6 +14,9 @@
     <script type="module" src="../assets/auth.ts"></script>
   </head>
   <body class="gateway-page ls-auth-page">
+    <template data-auth-brand>
+      <th:block th:replace="~{gateway_fragments/brand::brand}"></th:block>
+    </template>
     <th:block th:replace="${body}" />
   </body>
 </html>

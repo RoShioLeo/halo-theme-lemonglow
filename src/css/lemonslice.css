@@ -196,6 +196,130 @@ body.lemonslice > .ls-home-layout {
   opacity: 0.7;
 }
 
+.lemonslice .ls-nav-list,
+.lemonslice .ls-nav-submenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lemonslice .ls-nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--ls-space-32);
+}
+
+.lemonslice .ls-nav-item {
+  position: relative;
+  min-width: 0;
+}
+
+.lemonslice .ls-nav-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ls-space-4);
+}
+
+.lemonslice .ls-nav-submenu-toggle {
+  display: inline-flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  min-height: 44px;
+  margin: 0;
+  padding: var(--ls-space-4);
+  border: 0;
+  border-radius: var(--ls-space-4);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lemonslice .ls-nav-submenu-toggle svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.lemonslice .ls-nav-submenu-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.lemonslice .ls-nav-submenu-toggle:focus-visible {
+  outline-offset: -4px;
+}
+
+.lemonslice .ls-nav-list > .ls-nav-item > .ls-nav-submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  min-width: 192px;
+  max-width: min(320px, calc(100vw - var(--ls-space-32)));
+  max-height: calc(100dvh - var(--ls-header-height) - var(--ls-space-32));
+  overflow-y: auto;
+  padding: var(--ls-space-8);
+  border: 1px solid var(--ls-faint);
+  border-radius: var(--ls-space-8);
+  background: var(--ls-paper);
+  color: var(--ls-ink);
+  box-shadow: var(--ls-popover-shadow);
+  scrollbar-width: thin;
+  transform: translateX(var(--ls-submenu-offset, 0px));
+}
+
+.lemonslice .ls-nav-submenu .ls-nav-row {
+  border-radius: var(--ls-space-4);
+}
+
+.lemonslice .ls-nav-submenu .ls-nav-link {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 40px;
+  padding: var(--ls-space-8) var(--ls-space-16);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lemonslice .ls-nav-submenu .ls-nav-link::after {
+  display: none;
+}
+
+.lemonslice .ls-nav-submenu .ls-nav-link:focus-visible {
+  outline-offset: -4px;
+}
+
+.lemonslice .ls-nav-submenu .ls-nav-row:hover,
+.lemonslice .ls-nav-submenu .ls-nav-row:focus-within {
+  background: var(--ls-option-hover);
+}
+
+.lemonslice .ls-nav-submenu .ls-nav-link[aria-current="page"],
+.lemonslice .ls-nav-submenu .is-current-ancestor > .ls-nav-row > .ls-nav-link {
+  color: var(--ls-brand-accent);
+}
+
+.lemonslice .ls-nav-submenu .ls-nav-submenu-toggle {
+  flex-basis: 40px;
+  width: 40px;
+  min-height: 40px;
+}
+
+.lemonslice .ls-nav-submenu .ls-nav-submenu {
+  padding-left: var(--ls-space-16);
+}
+
+.lemonslice .ls-nav-list > .is-current-ancestor > .ls-nav-row > .ls-nav-link::after {
+  opacity: 0.7;
+}
+
 .lemonslice .ls-actions {
   gap: var(--ls-space-16);
 }
@@ -770,6 +894,12 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
   height: 32px;
   color: inherit;
   line-height: 1;
+}
+
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .lemonslice .ls-nav-submenu-toggle {
+    display: none;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1392,6 +1522,10 @@ html.has-article-toc {
     gap: var(--ls-space-16);
   }
 
+  .lemonslice .ls-nav-list {
+    gap: var(--ls-space-16);
+  }
+
   .lemonslice.inner-page {
     --ls-sidebar-width: 224px;
   }
@@ -1448,6 +1582,56 @@ html.has-article-toc {
     border-bottom: 1px solid var(--ls-faint);
     background: var(--ls-paper);
     color: var(--ls-ink);
+    max-height: calc(100dvh - var(--ls-header-height));
+    overflow-y: auto;
+  }
+
+  .lemonslice .ls-nav-list {
+    display: block;
+    width: 100%;
+  }
+
+  .lemonslice .ls-nav-row {
+    gap: 0;
+    padding-right: var(--ls-page-gutter);
+  }
+
+  .lemonslice .ls-nav-row > .ls-nav-link {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    padding-right: var(--ls-space-8);
+  }
+
+  .lemonslice .ls-nav-submenu-toggle,
+  .lemonslice .ls-nav-submenu .ls-nav-submenu-toggle {
+    flex-basis: 44px;
+    width: 44px;
+    min-height: 44px;
+  }
+
+  .lemonslice .ls-nav-submenu-toggle:hover {
+    background: var(--ls-option-hover);
+  }
+
+  .lemonslice .ls-nav-list > .ls-nav-item > .ls-nav-submenu {
+    position: static;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    padding: 0 0 0 var(--ls-space-16);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .lemonslice .ls-nav-submenu .ls-nav-link {
+    min-height: 44px;
+    padding: var(--ls-space-8) var(--ls-page-gutter);
+    font-size: 14px;
   }
 
   .lemonslice .ls-header.is-menu-open,

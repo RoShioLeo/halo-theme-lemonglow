@@ -6,11 +6,11 @@ spec:
   displayName: 柠光 · LemonGlow
   author:
     name: RoShioLeo
-    website: https://blog.lemonslice.cloud
+    website: https://www.lemonslice.cloud
   website: https://github.com/RoShioLeo/halo-theme-lemonglow
   repo: https://github.com/RoShioLeo/halo-theme-lemonglow
   description: 基于 Anatole 的 Halo 主题，提供沉浸式头图、终端打字标题、深浅外观、文章侧栏与柠檬品牌 UI。
   settingName: theme-anatole-lemonslice-setting
   configMapName: theme-anatole-lemonslice-configMap
-  version: 0.1.7
+  version: 0.1.8
   requires: ">=2.25.0"

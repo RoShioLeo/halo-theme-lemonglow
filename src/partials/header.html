@@ -1,13 +1,34 @@
 <header class="ls-header" data-site-header th:classappend="${_templateId != 'index' ? 'ls-header-inner' : ''}"
         th:attr="data-nav-section=${_templateId == 'post' ? site.routes.archivesUri : null}">
   <nav class="ls-nav" id="site-navigation" aria-label="主导航" th:with="primaryMenu=${menuFinder.getPrimary()}">
-    <th:block th:if="${primaryMenu != null and not #lists.isEmpty(primaryMenu.menuItems)}">
-      <a th:each="menuItem : ${primaryMenu.menuItems}" th:href="${menuItem.status.href}"
-         th:text="${menuItem.status.displayName}" th:target="${menuItem.spec.target?.value}" rel="noopener noreferrer"></a>
-    </th:block>
-    <th:block th:if="${primaryMenu == null or #lists.isEmpty(primaryMenu.menuItems)}">
-      <a href="/">首页</a><a href="/archives">文章</a><a href="/categories">分类</a><a href="https://www.lemonslice.cloud/" target="_blank" rel="noopener noreferrer">旧站</a>
-    </th:block>
+    <ul class="ls-nav-list" th:if="${primaryMenu != null and not #lists.isEmpty(primaryMenu.menuItems)}">
+      <th:block th:each="menuItem : ${primaryMenu.menuItems}">
+        <li th:fragment="lsMenuItem(menuItem)" class="ls-nav-item" data-nav-item
+            th:classappend="${not #lists.isEmpty(menuItem.children) ? 'has-children' : ''}">
+          <div class="ls-nav-row">
+            <a class="ls-nav-link" data-nav-link th:href="${menuItem.status?.href}"
+               th:text="${menuItem.displayName}" th:target="${menuItem.spec.target?.value}" rel="noopener noreferrer"></a>
+            <button th:if="${not #lists.isEmpty(menuItem.children)}" type="button" class="ls-nav-submenu-toggle"
+                    data-submenu-toggle aria-expanded="false"
+                    th:attr="aria-controls=${'ls-submenu-' + menuItem.metadata.name},aria-label=${'展开' + menuItem.displayName + '的子菜单'},data-nav-label=${menuItem.displayName}">
+              <svg class="ls-nav-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          </div>
+          <ul class="ls-nav-submenu" data-submenu hidden th:if="${not #lists.isEmpty(menuItem.children)}"
+              th:id="${'ls-submenu-' + menuItem.metadata.name}">
+            <th:block th:each="child : ${menuItem.children}">
+              <th:block th:replace="~{::lsMenuItem(menuItem=${child})}"></th:block>
+            </th:block>
+          </ul>
+        </li>
+      </th:block>
+    </ul>
+    <ul class="ls-nav-list" th:if="${primaryMenu == null or #lists.isEmpty(primaryMenu.menuItems)}">
+      <li class="ls-nav-item" data-nav-item><div class="ls-nav-row"><a class="ls-nav-link" data-nav-link href="/">首页</a></div></li>
+      <li class="ls-nav-item" data-nav-item><div class="ls-nav-row"><a class="ls-nav-link" data-nav-link href="/archives">文章</a></div></li>
+      <li class="ls-nav-item" data-nav-item><div class="ls-nav-row"><a class="ls-nav-link" data-nav-link href="/categories">分类</a></div></li>
+      <li class="ls-nav-item" data-nav-item><div class="ls-nav-row"><a class="ls-nav-link" data-nav-link href="/old-site/" target="_blank" rel="noopener noreferrer">旧站</a></div></li>
+    </ul>
   </nav>
   <div class="ls-actions">
     <div class="ls-color-mode" data-color-mode-control hidden>

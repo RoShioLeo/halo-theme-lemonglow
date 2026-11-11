@@ -1,6 +1,6 @@
 {
   "name": "@roshioleo/halo-theme-lemonglow",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "LemonGlow Halo theme, based on Anatole.",
   "type": "module",
   "scripts": {
@@ -16,7 +16,7 @@
     "url": "https://github.com/RoShioLeo/halo-theme-lemonglow/issues"
   },
   "author": {
-    "url": "https://blog.lemonslice.cloud",
+    "url": "https://www.lemonslice.cloud",
     "name": "RoShioLeo"
   },
   "maintainers": [

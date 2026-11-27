@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 .pnpm-store
+.cache/
 dist
 dist-ssr
 templates

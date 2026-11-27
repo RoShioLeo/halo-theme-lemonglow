@@ -30,6 +30,14 @@ export function setupNavigation(header) {
   };
   const branchControl = (item) => desktop.matches ? (link(item) || toggle(item)) : (toggle(item) || link(item));
   const cancelTimer = (item) => { if (timers.has(item)) window.clearTimeout(timers.get(item)); timers.delete(item); };
+  const closeAfterFocusExit = (container, event, close) => {
+    if (!desktop.matches || container.contains(event.relatedTarget)) return;
+    // A focusout microtask can run while activeElement is temporarily body.
+    // Wait for the focus transfer to finish before hiding a potential click target.
+    window.setTimeout(() => {
+      if (desktop.matches && !container.contains(document.activeElement)) close();
+    }, 0);
+  };
   const fitSubmenu = (item) => {
     const submenu = panel(item);
     if (!submenu) return;
@@ -159,8 +167,8 @@ export function setupNavigation(header) {
       // keyboard entry. Restoring focus after Escape must not reopen it.
       if (desktop.matches && event.target === group && !restoringFocus && !expanded(item)) openBranch(item);
     });
-    item.addEventListener("focusout", () => {
-      queueMicrotask(() => { if (desktop.matches && !item.contains(document.activeElement)) closeBranch(item); });
+    item.addEventListener("focusout", (event) => {
+      closeAfterFocusExit(item, event, () => closeBranch(item));
     });
   });
   menuToggle?.addEventListener("click", () => {
@@ -221,8 +229,8 @@ export function setupNavigation(header) {
     if (!desktop.matches && header.classList.contains("is-menu-open")) closeMenu();
     else closeSubmenus();
   });
-  navigation.addEventListener("focusout", () => {
-    queueMicrotask(() => { if (desktop.matches && !navigation.contains(document.activeElement)) closeSubmenus(false); });
+  navigation.addEventListener("focusout", (event) => {
+    closeAfterFocusExit(navigation, event, () => closeSubmenus(false));
   });
   desktop.addEventListener("change", () => closeMenu());
   window.addEventListener("resize", () => rootItems.filter(expanded).forEach(fitSubmenu));

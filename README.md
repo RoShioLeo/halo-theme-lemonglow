@@ -4,9 +4,9 @@
 
 [源码](https://github.com/RoShioLeo/halo-theme-lemonglow) · [下载主题](https://github.com/RoShioLeo/halo-theme-lemonglow/releases) · [反馈问题](https://github.com/RoShioLeo/halo-theme-lemonglow/issues)
 
-当前版本为 **0.1.8**（2026-11-12）。主菜单支持多级子菜单，桌面端悬停展开，手机端通过箭头展开。完整变化见 [更新记录](https://github.com/RoShioLeo/halo-theme-lemonglow/blob/v0.1.8/CHANGELOG.md)。
+当前版本为 **0.1.9**（2026-11-27）。修复浏览器返回后桌面子菜单偶发点击无效的问题。主菜单支持多级子菜单，桌面端悬停展开，手机端通过箭头展开。完整变化见 [更新记录](https://github.com/RoShioLeo/halo-theme-lemonglow/blob/v0.1.9/CHANGELOG.md)。
 
-[界面颜色、按钮与品牌规范](https://github.com/RoShioLeo/halo-theme-lemonglow/blob/v0.1.8/docs/design-system.md)
+[界面颜色、按钮与品牌规范](https://github.com/RoShioLeo/halo-theme-lemonglow/blob/v0.1.9/docs/design-system.md)
 
 ## 功能
 
@@ -27,7 +27,7 @@
 
 需要 Halo **2.25.0 或以上版本**；当前适配验证使用 Halo 2.27.2。
 
-1. 从 [Releases](https://github.com/RoShioLeo/halo-theme-lemonglow/releases) 下载 `theme-anatole-lemonslice-0.1.8.zip`。
+1. 从 [Releases](https://github.com/RoShioLeo/halo-theme-lemonglow/releases) 下载 `theme-anatole-lemonslice-0.1.9.zip`。
 2. 在 Halo 后台的主题管理中上传并启用；更新已安装版本时使用主题升级入口。
 3. 在主题设置中配置以下内容：
 
@@ -48,7 +48,7 @@
 
 主题内的品牌 UI 通过 Halo 主题扩展加载。更换品牌时需同步审查 `public/assets/images/`、认证页和 `ui-plugin/src/`；升级 Halo 核心后应复核后台相关 DOM 与选择器。
 
-登录、找回密码、前台及后台标识共用品牌文字规范，Logo 跟随 Halo 的站点设置。邀请码插件独立输出的页面可通过 [`deployment/nginx-invitation-branding.conf`](https://github.com/RoShioLeo/halo-theme-lemonglow/blob/v0.1.8/deployment/nginx-invitation-branding.conf) 接入主题外观；按实际 Halo 地址调整代理配置，再放入对应站点的 HTTPS server。此适配只追加主题自有资源，保留插件的表单、邀请码校验、请求和响应状态；主题构建自动更新同路径资源，无需修改第三方插件。
+登录、找回密码、前台及后台标识共用品牌文字规范，Logo 跟随 Halo 的站点设置。邀请码插件独立输出的页面可通过 [`deployment/nginx-invitation-branding.conf`](https://github.com/RoShioLeo/halo-theme-lemonglow/blob/v0.1.9/deployment/nginx-invitation-branding.conf) 接入主题外观；按实际 Halo 地址调整代理配置，再放入对应站点的 HTTPS server。此适配只追加主题自有资源，保留插件的表单、邀请码校验、请求和响应状态；主题构建自动更新同路径资源，无需修改第三方插件。
 
 私厨通过同一套品牌变量生成 `assets/kitchen-branding.css`：中英文站名共用品牌颜色和字重，“当日菜单 / 看看吃啥”标题使用 700 字重，对应英文使用 600 字重，保留原有字号和英文金色。品牌颜色、字体仍限定在标识作用域，页面标题只共享字重，私厨内容表层与功能沿用插件。当前站点通过 Halo「代码注入 → 全局 head」加载该文件；稳定路径资源使用上述代理配置的缓存重验证规则。
 
@@ -62,6 +62,7 @@
 git clone https://github.com/RoShioLeo/halo-theme-lemonglow.git theme-anatole-lemonslice
 cd theme-anatole-lemonslice
 pnpm install --frozen-lockfile
+pnpm test
 pnpm build
 ```
 

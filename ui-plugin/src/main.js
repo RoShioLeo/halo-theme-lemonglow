@@ -1,5 +1,6 @@
 import { stores } from "@halo-dev/ui-shared";
 import { watch } from "vue";
+import { markDragHandles } from "./drag-handles.js";
 
 // Theme UI extension: replace only the core Halo brand surfaces we recognize.
 // The native PNG is embedded for exact matching, never used as our own image.
@@ -115,6 +116,7 @@ function updateBrand(element) {
 
 function updateSubtree(node) {
   if (!(node instanceof Element)) return;
+  markDragHandles(node);
   updateBrand(node);
   node.querySelectorAll("aside.sidebar, svg.sidebar__logo, .page-header__actions, .avatar-wrapper.avatar-xs > img").forEach(updateBrand);
 }

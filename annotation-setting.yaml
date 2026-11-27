@@ -1,0 +1,15 @@
+apiVersion: v1alpha1
+kind: AnnotationSetting
+metadata:
+  name: lemonglow-menu-item-icon
+spec:
+  targetRef:
+    group: ""
+    kind: MenuItem
+  formSchema:
+    - $formkit: iconify
+      name: lemonslice.cloud/menu-icon
+      label: 菜单图标
+      format: dataurl
+      value-only: true
+      help: 图标显示在文字左侧并跟随文字颜色，留空保持原样。

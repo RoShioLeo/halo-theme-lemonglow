@@ -178,6 +178,19 @@ body.lemonslice > .ls-home-layout {
   cursor: pointer;
 }
 
+.lemonslice .ls-nav-link { gap: var(--ls-space-8); }
+.lemonslice .ls-nav-label { min-width: 0; }
+.lemonslice .ls-menu-icon {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--ls-menu-icon) center / contain no-repeat;
+  mask: var(--ls-menu-icon) center / contain no-repeat;
+  pointer-events: none;
+}
+
 .lemonslice .ls-nav a::after {
   position: absolute;
   right: 0;

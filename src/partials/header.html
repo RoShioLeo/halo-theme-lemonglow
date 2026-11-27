@@ -7,7 +7,12 @@
             th:classappend="${not #lists.isEmpty(menuItem.children) ? 'has-children' : ''}">
           <div class="ls-nav-row">
             <a class="ls-nav-link" data-nav-link th:href="${menuItem.status?.href}"
-               th:text="${menuItem.displayName}" th:target="${menuItem.spec.target?.value}" rel="noopener noreferrer"></a>
+               th:target="${menuItem.spec.target?.value}" rel="noopener noreferrer">
+              <span th:if="${not #strings.isEmpty(#annotations.get(menuItem, 'lemonslice.cloud/menu-icon'))}"
+                    class="ls-menu-icon" hidden aria-hidden="true"
+                    th:attr="data-menu-icon=${#annotations.get(menuItem, 'lemonslice.cloud/menu-icon')}"></span>
+              <span class="ls-nav-label" th:text="${menuItem.displayName}"></span>
+            </a>
             <button th:if="${not #lists.isEmpty(menuItem.children)}" type="button" class="ls-nav-submenu-toggle"
                     data-submenu-toggle aria-expanded="false"
                     th:attr="aria-controls=${'ls-submenu-' + menuItem.metadata.name},aria-label=${'展开' + menuItem.displayName + '的子菜单'},data-nav-label=${menuItem.displayName}">

@@ -1,5 +1,8 @@
+import { setupMenuIcons } from './menu-icons.js';
+
 /** Native link navigation with independent, recursive disclosure controls. */
 export function setupNavigation(header) {
+  setupMenuIcons(header);
   const navigation = header.querySelector(".ls-nav");
   const menuToggle = header.querySelector("[data-menu-toggle]");
   if (!navigation) return;

@@ -22,7 +22,11 @@ const render = (name) => {
   }
   return template.replace(token, nativeUri);
 };
-const javascript = render("main.js");
+const dragImport = 'import { markDragHandles } from "./drag-handles.js";';
+const mainTemplate = render("main.js");
+if (!mainTemplate.includes(dragImport)) throw new Error('The shared drag-handle import is missing.');
+const dragHelpers = fs.readFileSync(new URL('drag-handles.js', source), 'utf8').replace(/^export /gm, '');
+const javascript = dragHelpers + '\n' + mainTemplate.replace(dragImport, '');
 const typography = fs.readFileSync(new URL("../src/css/interface-typography.css", import.meta.url), "utf8");
 const stylesheet = typography + "\n" + render("style.css");
 const entry = `main.${sha256(javascript).slice(0, 12)}.js`;

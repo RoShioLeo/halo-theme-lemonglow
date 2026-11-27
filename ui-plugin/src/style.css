@@ -1,3 +1,32 @@
+/* Shared list handle geometry follows LemonSlice Kitchen: 16px glyph, 8px inset,
+   no gray strip, revealed by the row. Keep native visibility/permission rules. */
+.ls-app-typography [data-ls-drag-handle] {
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  min-width: 16px;
+  color: var(--ls-interface-muted, #6b6b75);
+  background: transparent;
+  cursor: move;
+  opacity: 0;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+.ls-app-typography [data-ls-drag-handle]:hover { background: transparent; }
+.ls-app-typography [data-ls-drag-handle] svg { width: 16px; height: 16px; }
+.ls-app-typography [data-ls-drag-position="absolute"] { left: 8px; }
+.ls-app-typography [data-ls-sortable-row]:not(tr):has([data-ls-drag-position="absolute"]) { padding-inline-start: 32px; }
+.ls-app-typography [data-ls-sortable-row]:is(:hover, :focus-within) [data-ls-drag-handle] { opacity: 1; }
+.ls-app-typography :is(.sortable-chosen, .sortable-drag, .he-tree-dragging) [data-ls-drag-handle] { opacity: 1; cursor: grabbing; }
+.ls-app-typography [data-ls-drag-handle]:active { cursor: grabbing; }
+.ls-app-typography :is(.sortable-ghost, .he-tree-drag-placeholder):has([data-ls-drag-handle]),
+.ls-app-typography .he-tree-drag-placeholder {
+  background-color: var(--ls-secondary-hover, #f7f7f8);
+  outline: 1px dashed var(--ls-control-border, #cdd5e1);
+  outline-offset: -1px;
+}
+@media (prefers-reduced-motion: reduce) { .ls-app-typography [data-ls-drag-handle] { transition: none; } }
+
 /* Preserve Vue-owned SVG nodes while sharing the public site's brand mark. */
 svg.sidebar__logo {
   background-image: url("/themes/theme-anatole-lemonslice/assets/images/lemon.svg?v=6");

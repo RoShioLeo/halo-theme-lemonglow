@@ -28,9 +28,9 @@
   --color-link: var(--ls-link);
   --color-text: var(--ls-ink);
   --color-border: var(--ls-control-border);
-  --rounded-sm: 4px;
-  --rounded-base: 8px;
-  --rounded-lg: 8px;
+  --rounded-sm: var(--ls-radius-control);
+  --rounded-base: var(--ls-radius-control);
+  --rounded-lg: var(--ls-radius-control);
   --spacing-2xl: 32px;
   --spacing-xl: 32px;
   --spacing-lg: 16px;
@@ -92,7 +92,7 @@
 }
 
 .ls-auth-page .halo-form .form-input {
-  height: 48px;
+  height: var(--ls-control-height);
   padding: 0 16px;
   background: var(--ls-paper);
 }
@@ -151,7 +151,7 @@
 }
 
 .ls-auth-page .halo-form button[type="submit"] {
-  min-height: 48px;
+  min-height: var(--ls-control-height);
   height: auto;
   padding: 8px 16px;
   background: var(--ls-primary-bg);
@@ -170,7 +170,7 @@
 }
 
 .ls-auth-page .halo-form .form-input-group {
-  height: 48px;
+  height: var(--ls-control-height);
   grid-template-columns: minmax(0, 1fr) auto;
 }
 
@@ -307,3 +307,7 @@
     padding: 32px 16px;
   }
 }
+
+/* Form controls share their type size; explanatory text keeps its role. */
+.ls-auth-page .halo-form :is(input, select, button) { font-size: var(--ls-control-font-size); border-radius: var(--ls-radius-control); }
+.ls-auth-page .halo-form input[type="checkbox"] { border-radius: var(--ls-radius-item); }

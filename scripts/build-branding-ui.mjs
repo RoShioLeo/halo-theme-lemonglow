@@ -28,7 +28,8 @@ if (!mainTemplate.includes(dragImport)) throw new Error('The shared drag-handle 
 const dragHelpers = fs.readFileSync(new URL('drag-handles.js', source), 'utf8').replace(/^export /gm, '');
 const javascript = dragHelpers + '\n' + mainTemplate.replace(dragImport, '');
 const typography = fs.readFileSync(new URL("../src/css/interface-typography.css", import.meta.url), "utf8");
-const stylesheet = typography + "\n" + render("style.css");
+const designTokens = fs.readFileSync(new URL("../ui-plugin/src/design-tokens.css", import.meta.url), "utf8");
+const stylesheet = designTokens + "\n" + typography + "\n" + render("style.css");
 const entry = `main.${sha256(javascript).slice(0, 12)}.js`;
 const style = `style.${sha256(stylesheet).slice(0, 12)}.css`;
 
@@ -90,7 +91,7 @@ searchPalette.walkRules((rule) => {
 });
 searchPalette.walkAtRules((rule) => { if (rule.nodes && !rule.nodes.length) rule.remove(); });
 const kitchenWeights = postcss.rule({ selector: '#app[data-dishes-site-title]' });
-postcss.parse(typography).walkRules((rule) => {
+postcss.parse(designTokens + '\n' + typography).walkRules((rule) => {
   if (rule.selector !== ':root') return;
   rule.walkDecls((declaration) => {
     if (['--ls-brand-name-weight', '--ls-brand-eyebrow-weight'].includes(declaration.prop)) kitchenWeights.append(declaration.clone());

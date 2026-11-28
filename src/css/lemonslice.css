@@ -7,18 +7,10 @@ body.lemonslice {
   --halo-search-widget-kbd-border-color: var(--ls-control-border);
   --halo-search-widget-kbd-shadow: none;
   /* Spacing is restricted to powers of two; typography and sizing stay separate. */
-  --ls-space-4: 4px;
-  --ls-space-8: 8px;
-  --ls-space-16: 16px;
-  --ls-space-32: 32px;
-  --ls-space-64: 64px;
-  --ls-space-128: 128px;
-  --ls-space-256: 256px;
-  --ls-page-gutter: var(--ls-space-32);
-  --ls-header-gutter: var(--ls-space-64);
-  --ls-sidebar-width: 256px;
-  --ls-content-width: 980px;
-  --ls-header-height: 78px;
+
+  --ls-header-gutter: var(--ls-hero-header-gutter);
+  --ls-sidebar-width: var(--ls-sidebar-default-width);
+  --ls-content-width: var(--ls-reading-content-width);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -172,7 +164,7 @@ body.lemonslice > .ls-home-layout {
   color: inherit;
   text-decoration: none;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ls-control-font-size);
   letter-spacing: 0.08em;
   white-space: nowrap;
   cursor: pointer;
@@ -293,9 +285,9 @@ body.lemonslice > .ls-home-layout {
   flex: 1 1 auto;
   justify-content: flex-start;
   min-width: 0;
-  min-height: 40px;
+  min-height: var(--ls-control-height);
   padding: var(--ls-space-8) var(--ls-space-16);
-  font-size: 13px;
+  font-size: var(--ls-control-font-size);
   letter-spacing: 0.02em;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -320,9 +312,9 @@ body.lemonslice > .ls-home-layout {
 }
 
 .lemonslice .ls-nav-submenu .ls-nav-submenu-toggle {
-  flex-basis: 40px;
-  width: 40px;
-  min-height: 40px;
+  flex-basis: var(--ls-control-height);
+  width: var(--ls-control-height);
+  min-height: var(--ls-control-height);
 }
 
 .lemonslice .ls-nav-submenu .ls-nav-submenu {
@@ -458,7 +450,7 @@ html[data-color-mode="dark"] .ls-color-mode [data-color-mode-icon="dark"] {
   position: absolute;
   inset: auto 0 -1px;
   z-index: 0;
-  height: clamp(130px, 23svh, 240px);
+  height: calc(100% - clamp(0%, var(--ls-hero-transition-start, 75%), 100%));
   background: linear-gradient(
     to bottom,
     rgb(var(--ls-paper-rgb) / 0) 0%,
@@ -734,7 +726,7 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
   margin: 0;
   overflow: hidden;
   color: var(--ls-excerpt);
-  font-size: 13px;
+  font-size: var(--ls-control-font-size);
   font-weight: 400;
   letter-spacing: 0.025em;
   line-height: 2;
@@ -747,7 +739,7 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
   display: inline-flex;
   align-items: center;
   gap: var(--ls-space-8);
-  min-height: 40px;
+  min-height: var(--ls-control-height);
   margin: var(--ls-space-16) 0 calc(0px - var(--ls-space-8));
   color: var(--ls-muted);
   text-decoration: none;
@@ -917,8 +909,8 @@ html.ls-typewriter-pending .lemonslice .ls-hero-subtitle,
 
 @media (max-width: 760px) {
   .lemonslice .ls-social-links a {
-    width: 36px;
-    height: 36px;
+    width: var(--ls-control-height);
+    height: var(--ls-control-height);
   }
 }
 
@@ -1494,7 +1486,7 @@ html.has-article-toc {
 
 .lemonslice.inner-page .markdown-body pre {
   overflow-x: auto;
-  font-size: 13px;
+  font-size: var(--ls-control-font-size);
   line-height: 1.7;
 }
 
@@ -1540,7 +1532,7 @@ html.has-article-toc {
   }
 
   .lemonslice.inner-page {
-    --ls-sidebar-width: 224px;
+    --ls-sidebar-width: var(--ls-sidebar-compact-width);
   }
 
   .lemonslice.inner-page .sidebar {
@@ -1552,8 +1544,7 @@ html.has-article-toc {
 
 @media (max-width: 760px) {
   body.lemonslice {
-    --ls-header-height: 66px;
-    --ls-page-gutter: var(--ls-space-16);
+
     --ls-header-gutter: var(--ls-space-16);
   }
 
@@ -1665,7 +1656,7 @@ html.has-article-toc {
     max-width: 100%;
     min-height: 48px;
     padding: var(--ls-space-8) var(--ls-page-gutter);
-    font-size: 15px;
+    font-size: var(--ls-control-font-size);
     white-space: normal;
   }
 
@@ -1827,7 +1818,7 @@ html.has-article-toc {
   }
 
   .lemonslice .ls-brand {
-    font-size: 13px;
+    font-size: var(--ls-control-font-size);
   }
 
   .lemonslice .ls-home-main {

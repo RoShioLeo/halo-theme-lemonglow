@@ -37,6 +37,15 @@ spec:
           min: 0
           max: 75
           validation: required|min:0|max:75
+        - $formkit: number
+          name: hero_transition_start
+          label: 渐变开始位置（百分比）
+          help: 按头图高度计算，数值越小，渐变开始得越早；0% 从顶部开始，100% 不渐变。
+          value: 75
+          min: 0
+          max: 100
+          step: 1
+          validation: required|number|min:0|max:100
         - $formkit: select
           name: hero_focus
           label: 头图裁切位置

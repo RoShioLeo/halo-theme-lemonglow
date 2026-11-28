@@ -35,3 +35,12 @@ public/assets/gateway-branding.css
 public/assets/gateway-branding.js
 public/assets/kitchen-branding.css
 public/assets/search-branding.js
+
+# Workspace-only state and machine configuration.
+/.runtime/
+.env
+.env.*
+!.env.example
+*.credential.xml
+*.credentials.xml
+*.credentials.dpapi

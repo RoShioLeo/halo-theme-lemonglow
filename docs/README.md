@@ -13,6 +13,7 @@
 | `tests/` | 导航、菜单图标及交互测试 |
 | `theme.yaml`、`settings.yaml` | 主题元数据和设置表单 |
 | `annotation-setting.yaml` | 菜单项图标的扩展设置 |
+| [工具菜单图标](menu-icons/) | 适配 16 px 单色菜单的透明底 SVG，按需配置 |
 | `dist/`、`templates/` | 构建产物，由 Git 忽略 |
 
 [博客主题与界面规范](design-system.md)集中维护跨页面与插件的视觉约定，确认状态见正文开头。`ui-plugin/` 是主题自带的 Halo UI 扩展，随主题构建和发布。

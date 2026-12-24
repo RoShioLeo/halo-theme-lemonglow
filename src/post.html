@@ -10,12 +10,12 @@
         <div class="post-info mt-2" x-data="upvote('post','content.halo.run','posts')">
           <div th:attr="x-data=|{name:'${post.metadata.name}'}|" class="meta">
             <div class="info">
-              <i class="i-mdi-calendar-month-outline h-3 w-3"></i>
+              <svg class="ls-icon" data-lucide="calendar-days" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg>
               <span th:text="${#dates.format(post.spec.publishTime,'yyyy-MM-dd')}"></span>
-              <i class="i-mdi-eye h-3 w-3"></i>
+              <svg class="ls-icon" data-lucide="eye" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
               <span th:text="${post.stats.visit}"></span>
               <th:block th:if="${post.spec.allowComment != false and pluginFinder.available('PluginCommentWidget')}">
-                <i class="i-mdi-comment-outline h-3 w-3"></i>
+                <svg class="ls-icon" data-lucide="message-square" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg>
                 <a href="#comment_widget" th:text="${post.stats.comment}">0</a>
               </th:block>
               <button
@@ -27,13 +27,13 @@
                 x-bind:aria-label="isPending(name) ? '正在点赞' : (upvoted(name) ? '已点赞' : '点赞')"
                 x-on:click="handleUpvote(name)"
               >
-                <i x-show="upvoted(name)" class="i-mdi-heart h-3 w-3" aria-hidden="true"></i>
-                <i x-show="!upvoted(name)" class="i-mdi-heart-outline h-3 w-3" aria-hidden="true"></i>
+                <svg class="ls-icon" x-show="upvoted(name)" data-lucide="heart" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>
+                <svg class="ls-icon" x-show="!upvoted(name)" data-lucide="heart" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>
                 <span th:attr="data-upvote-post-name=${post.metadata.name}" th:text="${post.stats.upvote}"></span>
               </button>
               <span class="ls-action-status" role="status" x-show="errorFor(name)" x-text="errorFor(name)"></span>
               <th:block th:if="${not #lists.isEmpty(post.categories)}" class="inline-block">
-                <i class="i-mdi-folder-outline h-3 w-3"></i>
+                <svg class="ls-icon" data-lucide="folder" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>
                 <a
                   th:each="category : ${post.categories}"
                   th:href="@{${category.status.permalink}}"
@@ -42,7 +42,7 @@
                 ></a>
               </th:block>
               <th:block th:if="${not #lists.isEmpty(post.tags)}" class="inline-block">
-                <i class="i-mdi-tag h-3 w-3"></i>
+                <svg class="ls-icon" data-lucide="tag" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></svg>
                 <a
                   th:each="tag : ${post.tags}"
                   th:href="@{${tag.status.permalink}}"

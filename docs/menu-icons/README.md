@@ -10,4 +10,4 @@
 | 眠岛 | [月亮与小岛](sleepisle.svg) |
 | 点棒 | [双点棒](tenbou.svg) |
 
-菜单项图标保存在 Halo 的 `lemonslice.cloud/menu-icon` 注解中。这里保存图标源文件，更新主题不会覆盖站点配置。私厨和 FRP 基于 Tabler Icons 调整，原许可和署名保留在 SVG 中。
+菜单项图标保存在 Halo 的 `lemonslice.cloud/menu-icon` 注解中。这里保存图标源文件，更新主题不会覆盖站点配置。私厨和 FRP 使用 Lucide 的 chef-hat 和 network，线宽 1.75，许可和署名随 SVG 一起保留。

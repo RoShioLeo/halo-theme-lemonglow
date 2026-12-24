@@ -16,7 +16,7 @@
             <button th:if="${not #lists.isEmpty(menuItem.children)}" type="button" class="ls-nav-submenu-toggle"
                     data-submenu-toggle aria-expanded="false"
                     th:attr="aria-controls=${'ls-submenu-' + menuItem.metadata.name},aria-label=${'展开' + menuItem.displayName + '的子菜单'},data-nav-label=${menuItem.displayName}">
-              <svg class="ls-nav-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              <svg class="ls-nav-chevron" data-lucide="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
             </button>
           </div>
           <ul class="ls-nav-submenu" data-submenu hidden th:if="${not #lists.isEmpty(menuItem.children)}"
@@ -38,26 +38,13 @@
   <div class="ls-actions">
     <div class="ls-color-mode" data-color-mode-control hidden>
       <button class="ls-color-mode-toggle" type="button" data-color-mode-toggle aria-label="外观模式：跟随系统，点击切换为浅色" title="外观：跟随系统">
-      <svg data-color-mode-icon="system" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <g class="ls-auto-sun-rays">
-          <path d="M1.65 12.75 2.57 12.37"></path><path d="M1.65 6.25 2.57 6.63"></path><path d="M6.25 1.65 6.63 2.57"></path><path d="M12.75 1.65 12.37 2.57"></path>
-        </g>
-        <path d="M6.32 12.68a4.5 4.5 0 0 1 6.36-6.36"></path>
-        <path d="M18.22 11.62a5.5 5.5 0 0 1-6.6 6.6 5.5 5.5 0 1 0 6.6-6.6Z"></path>
-        <path d="M4 20 20 4"></path>
-      </svg>
-      <svg data-color-mode-icon="light" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"></path>
-      </svg>
-      <svg data-color-mode-icon="dark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"></path>
-      </svg>
+      <svg data-color-mode-icon="system" data-lucide="sun-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v2" /><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /><path d="M16 12a4 4 0 0 0-4-4" /><path d="m19 5-1.256 1.256" /><path d="M20 12h2" /></svg>
+      <svg data-color-mode-icon="light" data-lucide="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
+      <svg data-color-mode-icon="dark" data-lucide="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
       </button>
     </div>
     <button th:if="${pluginFinder.available('PluginSearchWidget')}" type="button" class="ls-search" data-site-search aria-label="搜索文章">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4.5 4.5"></path>
-      </svg>
+      <svg data-lucide="search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
     </button>
     <a sec:authorize="isAnonymous()" class="ls-login" href="/login" data-site-login>登录</a>
     <th:block sec:authorize="isAuthenticated()">
@@ -68,9 +55,7 @@
       </a>
     </th:block>
     <button type="button" class="ls-menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="展开导航">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16"></path>
-      </svg>
+      <svg data-lucide="menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg>
     </button>
   </div>
 </header>

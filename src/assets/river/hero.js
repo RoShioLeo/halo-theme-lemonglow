@@ -1,3 +1,5 @@
+import { celebrationAt, ribbonStrength } from "./calendar.js";
+import { createShow, bridgeOrnaments, illuminateBridge } from "./celebration.js";
 import { createBridge } from "./bridge.js";
 import { lightAt } from "./light.js";
 import { panorama, ripples } from "./landscape.js";
@@ -12,6 +14,10 @@ export function mountRiver(canvas) {
   const bg = background.getContext("2d", { alpha: false });
   let width, sceneWidth, crop, height, line, bridge, banks, light, minute;
   let cssWidth, cssHeight, density;
+  let theme,
+    show,
+    partyLight,
+    firedAt = 0;
   let frame,
     timer,
     lastFrame,
@@ -46,27 +52,36 @@ export function mountRiver(canvas) {
     const current = Math.floor(Date.now() / 60000);
     const refresh = current !== minute;
     if (refresh) {
-      light = lightAt(new Date(), width / height < 1 ? 390 : 880);
+      const date = new Date(current * 60000);
+      light = lightAt(date, width / height < 1 ? 390 : 880);
+      const next = celebrationAt(date, light.dark, still.matches);
+      if (next?.interval !== theme?.interval || next?.ornament !== theme?.ornament) firedAt = elapsed;
+      theme = next;
+      partyLight = light.lights * (theme?.ornament === "gold" ? ribbonStrength(date) : light.city.crown);
       panorama(bg, width, height, line, light, sceneWidth, crop);
       bg.save();
       bg.translate(-crop, line - 84);
       bridge.drawDeck(bg, light.tone, light.lights);
+      if (theme?.ornament === "gold") illuminateBridge(bg, sceneWidth, partyLight, light.lights);
       bg.restore();
-      banks = makeBanks(sceneWidth, height, line, light, canvas.width / width);
+      banks = makeBanks(sceneWidth, height, line, light, canvas.width / width, theme?.ornament === "pine", partyLight);
+      show = theme?.interval ? createShow(c, width, height, line, sceneWidth, crop, light, theme) : null;
       minute = current;
     }
     if (lastFrame !== undefined) elapsed += Math.min(0.2, (now - lastFrame) / 1000);
     lastFrame = now;
     // Only repaint the lower part containing traffic and moving reflections.
-    const cut = refresh ? 0 : Math.floor(((line - 50) * canvas.height) / height);
+    const cut = refresh ? 0 : Math.floor(((line - (show ? 145 : 50)) * canvas.height) / height);
     c.save();
     c.resetTransform();
     c.drawImage(background, 0, cut, canvas.width, canvas.height - cut, 0, cut, canvas.width, canvas.height - cut);
     c.restore();
     ripples(c, width, height, line, light, elapsed, crop);
+    show?.(elapsed - firedAt);
     c.save();
     c.translate(-crop, line - 84);
     bridge.drawTraffic(elapsed, light.lights);
+    if (theme) bridgeOrnaments(c, sceneWidth, elapsed, theme, partyLight, still.matches);
     c.restore();
     // Do not accumulate antialiased tree edges in the untouched sky.
     c.save();
@@ -106,5 +121,8 @@ export function mountRiver(canvas) {
   }).observe(hero);
   document.addEventListener("visibilitychange", resume);
   window.addEventListener("pageshow", resume);
-  still.addEventListener("change", resume);
+  still.addEventListener("change", () => {
+    minute = undefined;
+    resume();
+  });
 }

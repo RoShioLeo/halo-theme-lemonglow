@@ -1,3 +1,4 @@
+import { celebrationAt, ribbonStrength } from "../src/assets/river/calendar.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { lightAt } from "../src/assets/river/light.js";
@@ -27,4 +28,63 @@ test("the sun travels across the open sky and stays clear of the title", () => {
       last = x;
     }
   }
+});
+
+test("the lunar trajectory and phase are invariant across orientation changes", () => {
+  for (let d = 1; d <= 30; d++) {
+    const date = new Date(2026, 11, d, 22, 5);
+    const portrait = lightAt(date, 390);
+    assert.ok(portrait.lunar);
+    for (const w of [589, 590, 880, 1380]) {
+      const wide = lightAt(date, w);
+      assert.deepEqual(
+        [wide.x, wide.y, wide.moon, wide.visible],
+        [portrait.x, portrait.y, portrait.moon, portrait.visible],
+      );
+    }
+  }
+});
+
+function scene(month, day, hour = 21, minute = 0, year = 2027, reduced = false) {
+  const date = new Date(year, month - 1, day, hour, minute);
+  return celebrationAt(date, lightAt(date, 880).dark, reduced);
+}
+
+test("the New Year bridge and bursts switch at local midnight and 00:20", () => {
+  assert.deepEqual(scene(12, 31, 23, 59, 2026), { ornament: "gold", interval: 10 });
+  assert.equal(scene(1, 1, 0, 0).interval, 6);
+  assert.equal(scene(1, 1, 0, 19).interval, 6);
+  assert.equal(scene(1, 1, 0, 20).interval, 0);
+  assert.equal(scene(1, 1, 12).interval, 0);
+  assert.equal(scene(1, 1).interval, 10);
+  assert.equal(scene(1, 2), null);
+});
+
+test("red lanterns last from lunar New Year's Eve through the Lantern Festival", () => {
+  assert.equal(scene(2, 4), null);
+  for (let d = 5; d <= 20; d++) assert.deepEqual(scene(2, d), { ornament: "red", interval: 10 });
+  assert.equal(scene(2, 6, 0, 19).interval, 6);
+  assert.equal(scene(2, 7, 0, 5).interval, 0);
+  assert.equal(scene(2, 21), null);
+  assert.equal(scene(1, 28, 23, 59, 2025).ornament, "red");
+  assert.equal(scene(2, 12, 20, 0, 2025).ornament, "red");
+});
+
+test("other decorations match the LCD and respect quiet days and reduced motion", () => {
+  assert.deepEqual(scene(10, 1), { ornament: "flag", interval: 29 });
+  assert.deepEqual(scene(9, 15), { ornament: "amber", interval: 0 });
+  assert.deepEqual(scene(9, 25, 21, 0, 2026), { ornament: "amber", interval: 0 });
+  for (const d of [24, 25]) assert.deepEqual(scene(12, d), { ornament: "pine", interval: 0 });
+  assert.equal(scene(9, 30), null);
+  assert.equal(scene(12, 13), null);
+  assert.deepEqual(scene(12, 31, 21, 0, 2026, true), { ornament: "gold", interval: 0 });
+});
+
+test("the New Year light strip fades independently of the city's windows", () => {
+  const times = [0, 120, 150, 165, 180, 240, 1260];
+  assert.deepEqual(
+    times.map((m) => ribbonStrength(new Date(2027, 0, 1, 0, m))),
+    [1, 1, 1, 0.5, 0, 0, 1],
+  );
+  assert.ok(sky(2).city.crown < 0.3);
 });

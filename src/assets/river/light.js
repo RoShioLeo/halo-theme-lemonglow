@@ -85,8 +85,9 @@ export function lightAt(date, width) {
   const progress = Math.min(1, Math.max(0, (time - 5.45) / 13.1));
   const moon = moonAt(date);
   const lunar = dark > 0.5;
-  // A wider, flatter arc on narrow screens clears the lettering.
-  const compact = width < 590;
+  // Keep the moon on one normalized track when a device rotates.
+  // Its reflection is anchored to the same x coordinate as the disk.
+  const compact = lunar || width < 590;
   const delta = lunar ? Math.sin(moon.hour) : -Math.cos(Math.PI * progress);
   const x = 0.5 + (compact ? 0.455 : 0.405) * delta;
   const y = compact ? 0.16 + 0.425 * delta ** 24 : 0.139 + 0.446 * delta ** 6;

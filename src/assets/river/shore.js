@@ -1,9 +1,10 @@
+import { trimPine } from "./celebration.js";
 // Same two foreground pine groves as the LCD scene, drawn only on resize
 // or a sky change. Use a small cache for the ends of both bridges.
 import { randomStream, dot, rect, path } from "./paint.js";
 function grove(trees, seed) {
   const rand = randomStream(seed);
-  return trees.map(([x, y, h, r]) => {
+  return trees.map(([x, y, h, r, decoration]) => {
     const lean = (rand() - 0.5) * r * 0.56,
       levels = Math.round(3 + h / 19);
     const core = new Path2D(`M${x + lean} ${y - h}L${x + r * 0.49} ${y - h * 0.17}L${x - r * 0.44} ${y - h * 0.18}Z`);
@@ -39,7 +40,7 @@ function grove(trees, seed) {
         }
       }
     }
-    return { x, y, h, r, lean, core, branches, amount: 0.5 + rand() * 0.4 };
+    return { x, y, h, r, lean, core, branches, decoration, amount: 0.5 + rand() * 0.4 };
   });
 }
 const woods = [
@@ -48,10 +49,10 @@ const woods = [
       [17, 84, 37, 16],
       [41, 92, 57, 15],
       [54, 96, 34, 12],
-      [74, 111, 47, 14],
+      [74, 111, 47, 14, "compact"],
       [84, 113, 33, 12],
       [33, 99, 34, 14],
-      [63, 108, 58, 17],
+      [63, 108, 58, 17, "wide"],
       [100, 121, 12, 6],
       [127, 131, 27, 10],
       [138, 134, 18, 8],
@@ -63,8 +64,8 @@ const woods = [
       [22, 87, 52, 18],
       [51, 97, 26, 14],
       [77, 108, 35, 14],
-      [93, 119, 46, 12],
-      [67, 104, 74, 17],
+      [93, 119, 46, 12, "compact"],
+      [67, 104, 74, 17, "wide"],
       [37, 99, 38, 17],
       [60, 110, 22, 11],
       [100, 126, 30, 14],
@@ -73,7 +74,7 @@ const woods = [
     5241,
   ),
 ];
-export function makeBanks(width, height, line, light, scale) {
+export function makeBanks(width, height, line, light, scale, festive, partyLight) {
   const span = Math.min((width * 217) / 880, 227),
     top = line - 84;
   const bottom = height - top;
@@ -147,6 +148,11 @@ export function makeBanks(width, height, line, light, scale) {
       ctx.globalAlpha = (0.06 + 0.28 * light.day) * foliage;
       ctx.fill(back.tips);
       ctx.globalAlpha = 1;
+    }
+    if (festive) {
+      // The portrait crop trims the outer trees. Use the next pine inwards.
+      const decorated = woods[side].find((tree) => tree.decoration === (width < 870 ? "compact" : "wide"));
+      trimPine(ctx, decorated, partyLight);
     }
     const slope = "M0 81Q44 90 76 110T132 124Q164 129 211 148" + waterEdge;
     const floor = ctx.createLinearGradient(99, 110, 89, 166);

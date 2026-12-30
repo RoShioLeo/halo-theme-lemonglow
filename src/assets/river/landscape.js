@@ -1,3 +1,4 @@
+import { cloudCover, atmosphere } from "./weather.js";
 // Full-bleed version of FlipCalendar's Jiangpan train scene. The horizon
 // and title are placed in viewport space; vehicles keep a uniform scale.
 import { dot, rect, path, gradient, glow, randomStream } from "./paint.js";
@@ -21,13 +22,14 @@ function sky(c, w, h, line, light, rnd) {
       [1, tone(0x494257, 0xffd59b, 0xfff1cc)],
     ]),
   );
+  cloudCover(c, w, line, light);
   c.save();
   if (dark) {
     for (let i = 0; i < Math.floor((w * line) / 200); i++) {
       const u = rnd() * w,
         v = rnd() * line,
         sz = 0.2 + 0.98 * rnd() ** 5;
-      c.globalAlpha = dark * (0.19 + rnd() * 0.81) * (1 - (v / line) * 0.91);
+      c.globalAlpha = dark * (1 - light.weather.cloud) * (0.19 + rnd() * 0.81) * (1 - (v / line) * 0.91);
       dot(c, u, v, sz, "#fbf5e0");
       if (sz > 1.09) glow(c, u, v, 6, "#bfe4ff80");
     }
@@ -61,12 +63,12 @@ function sky(c, w, h, line, light, rnd) {
     const u = cloudRand() * 1.4 - 0.2,
       v = 0.12 + cloudRand() * 0.82;
     const len = (0.056 + cloudRand() ** 2 * 0.36) * w;
-    const depth = (1.7 + cloudRand() * 7) * Math.min(1, h / 360);
+    const depth = (1.7 + cloudRand() * 7) * Math.min(1, h / 360) * (1 + light.weather.cloud * 2.5);
     c.save();
     c.translate(u * w, v * line);
     c.scale(len / 200, depth / 10);
     c.globalAlpha =
-      (0.055 + 0.26 * cloudRand()) *
+      (0.055 + 0.26 * cloudRand() + light.weather.cloud * 0.14) *
       (0.38 + day * 0.59 + twilight * 0.96) *
       (u > 0.15 && u < 0.85 && v < 0.77 ? 0.38 : 1);
     const g = gradient(c, -12, 2, [
@@ -81,10 +83,20 @@ function sky(c, w, h, line, light, rnd) {
 
 // Original FlipCalendar profile, with both ridges behind the city.
 // The deck stays at y=84, so only open sky and foreground water expand.
-function ridges(c, w, tone) {
+function ridges(c, w, tone, snow) {
   c.save();
   c.scale(w / 880, 1);
-  const ridge = (profile, tint) => path(c, profile + "V92H0Z", tint);
+  const ridge = (profile, tint) => {
+    const shape = new Path2D(profile + "V92H0Z");
+    c.fillStyle = tint;
+    c.fill(shape);
+    if (!snow) return;
+    c.save();
+    c.clip(shape);
+    c.globalAlpha = snow ** 0.82;
+    path(c, profile, null, tone(0x92aacc, 0xe3d7e0, 0xf6fcff), 3 + snow * 14);
+    c.restore();
+  };
   ridge(
     "M0 81L72 45 105 62 132 52 178 67 207 53 234 64 250 60 289 69 326 59 368 70 385 68 407 74 436 78 462 75 485 69 498 70 516 61 554 48 612 75 723 43 880 94",
     tone(0x30354e, 0x835461, 0x8ab9cf),
@@ -105,7 +117,7 @@ export function panorama(c, w, h, line, light, sceneWidth, crop) {
   c.save();
 
   c.translate(-crop, line - 84);
-  ridges(c, sceneWidth, tone);
+  ridges(c, sceneWidth, tone, light.weather.snow);
   const shoreline = skyline(c, sceneWidth, light);
   c.restore();
   const edge = (x) => line + shoreline(x + crop);
@@ -167,6 +179,7 @@ export function panorama(c, w, h, line, light, sceneWidth, crop) {
   c.globalAlpha = light.visible;
   glow(c, w * light.x, horizon, 62, light.lunar ? "#c2daff59" : "#ffe0a884");
   c.restore();
+  atmosphere(c, w, h, line, light);
   const shade = tone(0x0e1522, 0x2d253a, 0x284960);
   for (let x = 55 - crop; x < w; x += 110) {
     c.save();

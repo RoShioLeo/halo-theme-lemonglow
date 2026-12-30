@@ -5,6 +5,8 @@
       <include src="social-list.html"></include>
     </div>
     <div class="ls-footer-links">
+      <a hidden data-river-weather th:if="${_templateId == 'index' and posts.page == 1 and theme.config.home?.hero_enabled != false and theme.config.home?.hero_river != false}"
+         href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">杭州天气 · Open-Meteo</a>
       <a href="https://www.halo.run" target="_blank" rel="noopener noreferrer">Powered by Halo</a>
       <th:block th:replace="~{module/icp :: html}" />
       <halo:footer />

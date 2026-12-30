@@ -1,3 +1,4 @@
+import { observeWeather, weatherLight, sceneryWeather, createPrecipitation } from "./weather.js";
 import { celebrationAt, ribbonStrength } from "./calendar.js";
 import { createShow, bridgeOrnaments, illuminateBridge } from "./celebration.js";
 import { createBridge } from "./bridge.js";
@@ -23,6 +24,18 @@ export function mountRiver(canvas) {
     lastFrame,
     elapsed = 0;
   let inView = true;
+  let condition = null,
+    wx = sceneryWeather(0),
+    precipitation;
+  const credit = document.querySelector("[data-river-weather]");
+  const checkWeather = observeWeather((code) => {
+    if (credit) credit.hidden = code === null;
+    if (code === condition) return;
+    condition = code;
+    wx = sceneryWeather(code ?? 0);
+    minute = undefined;
+    if (bridge && still.matches) resume();
+  });
 
   // A 16:9 hero uses FlipCalendar’s native 880-unit view. Keep the
   // deck level and let the whole scene fit between the portrait edges.
@@ -45,23 +58,30 @@ export function mountRiver(canvas) {
     canvas.style.height = h + "px";
     for (const ctx of [c, bg]) ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
     bridge = createBridge(c, sceneWidth);
+    precipitation = createPrecipitation(c, width, height, line);
     minute = undefined;
   }
 
   function paint(now) {
-    const current = Math.floor(Date.now() / 60000);
+    const clock = new Date();
+    const current = Math.floor(clock.getTime() / 60000);
     const refresh = current !== minute;
     if (refresh) {
       const date = new Date(current * 60000);
-      light = lightAt(date, width / height < 1 ? 390 : 880);
-      const next = celebrationAt(date, light.dark, still.matches);
+      checkWeather();
+      light = weatherLight(lightAt(date, width / height < 1 ? 390 : 880), wx);
+      const next = celebrationAt(
+        date,
+        light.dark * Math.max(0, 1 - wx.fog - 1.5 * wx.rain - wx.snow - wx.thunder),
+        still.matches,
+      );
       if (next?.interval !== theme?.interval || next?.ornament !== theme?.ornament) firedAt = elapsed;
       theme = next;
       partyLight = light.lights * (theme?.ornament === "gold" ? ribbonStrength(date) : light.city.crown);
       panorama(bg, width, height, line, light, sceneWidth, crop);
       bg.save();
       bg.translate(-crop, line - 84);
-      bridge.drawDeck(bg, light.tone, light.lights);
+      bridge.drawDeck(bg, light.tone, light.lights, wx);
       if (theme?.ornament === "gold") illuminateBridge(bg, sceneWidth, partyLight, light.lights);
       bg.restore();
       banks = makeBanks(sceneWidth, height, line, light, canvas.width / width, theme?.ornament === "pine", partyLight);
@@ -71,7 +91,8 @@ export function mountRiver(canvas) {
     if (lastFrame !== undefined) elapsed += Math.min(0.2, (now - lastFrame) / 1000);
     lastFrame = now;
     // Only repaint the lower part containing traffic and moving reflections.
-    const cut = refresh ? 0 : Math.floor(((line - (show ? 145 : 50)) * canvas.height) / height);
+    const cut =
+      refresh || wx.rain || wx.snow || wx.fog ? 0 : Math.floor(((line - (show ? 145 : 50)) * canvas.height) / height);
     c.save();
     c.resetTransform();
     c.drawImage(background, 0, cut, canvas.width, canvas.height - cut, 0, cut, canvas.width, canvas.height - cut);
@@ -80,7 +101,7 @@ export function mountRiver(canvas) {
     show?.(elapsed - firedAt);
     c.save();
     c.translate(-crop, line - 84);
-    bridge.drawTraffic(elapsed, light.lights);
+    bridge.drawTraffic(clock, light, wx, elapsed);
     if (theme) bridgeOrnaments(c, sceneWidth, elapsed, theme, partyLight, still.matches);
     c.restore();
     // Do not accumulate antialiased tree edges in the untouched sky.
@@ -91,6 +112,7 @@ export function mountRiver(canvas) {
     c.translate(-crop, 0);
     banks(c);
     c.restore();
+    if (wx.rain || wx.snow || wx.fog) precipitation(elapsed, wx, light);
     if (refresh) canvas.dataset.ready = "";
 
     if (still.matches) {

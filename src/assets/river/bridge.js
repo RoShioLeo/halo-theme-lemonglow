@@ -1,62 +1,12 @@
-// Adapted from FlipCalendar's 江畔列车. All coordinates here are relative
-// to the original railway deck. Motion uses visible page time, not wall time.
-import { rect, dot, path, randomStream } from "./paint.js";
-// Near to far, each line has a track in each direction. The decks and
-// overhead equipment overlap at this scale, so draw only the front set.
-const bridgeLines = [
-  { types: ["local"], rail: 86 },
-  { types: ["sleeper", "freight"], rail: 85 },
-  { types: ["express"], rail: 84 },
-];
-
-const expressLength = (count) => 82 * 2 + 68 * (count - 2);
-const couplingGap = 4;
-const vehicleColors = [
-  "#ddcaa6",
-  "#b55040",
-  "#6b9eb6",
-  "#f1ece2",
-  "#e9ab3c",
-  "#78968b",
-  "#a5adbb",
-  "#41516a",
-  "#e4e5dd",
-];
+// Rendering adapted from FlipCalendar/railway.js. Trains and lane traffic
+// use the local clock, independently of the visible animation timer.
+import { rect, dot, path } from "./paint.js";
+import { bridgeLines, expressLength, couplingGap, bridgeLane, createTimetable, trainPosition } from "./timetable.js";
 const color = "#ffca65";
 
 export function createBridge(c, W) {
   const ctx = c;
-  const random = randomStream(12777);
-  const pick = (items) => items[Math.floor(random() * items.length)];
-  // Counts exclude the locomotive on the two hauled services.
-  const formations = { express: [8, 8, 16, "8+8"], local: [6], sleeper: [18], freight: [30] };
-  function service(type, direction, first = false) {
-    const formation = first ? 8 : pick(formations[type]);
-    const coupled = formation === "8+8";
-    const count = coupled ? 16 : formation;
-    const length = coupled
-      ? expressLength(8) * 2 + couplingGap
-      : type === "express"
-        ? expressLength(count)
-        : type === "local"
-          ? count * 65
-          : 57 + count * (type === "freight" ? 54 : 73);
-    const speed =
-      { express: 98, sleeper: 62, local: 44, freight: 29 }[type] * (0.43 + 0.07 * random()) * Math.min(1, W / 650);
-    // Pick each wagon's load or lit windows once, never again during a pass.
-    const cars = Array.from({ length: count }, () => {
-      if (type === "freight") {
-        const a = Math.floor(random() * 6);
-        return random() < 0.38 ? [a, Math.floor(random() * 6)] : [a];
-      }
-      let mask = 0;
-      const lit = type === "sleeper" ? 0.4 + 0.32 * random() : 0.78 + 0.22 * random();
-      for (let i = 0; i < 9; i++) if (random() < lit) mask |= 1 << i;
-      return mask;
-    });
-    const line = bridgeLines.findIndex((l) => l.types.includes(type));
-    return { type, count, coupled, length, speed, direction, line, cars };
-  }
+  const atTime = createTimetable();
   const fill = (x, y, w, h, color) => rect(c, x, y, w, h, color);
   const circle = (x, y, r, color) => dot(c, x, y, r, color);
   const shape = (d, color) => path(c, d, color);
@@ -172,6 +122,242 @@ export function createBridge(c, W) {
     lamps(tr.length);
   }
 
+  function drawTraffic(date, light, wx, t) {
+    atTime(date, (tr, seconds) => drawService(tr, trainPosition(tr, seconds, W), express, light, wx, t));
+    overhead(c);
+    road(t, date, light, wx);
+  }
+  function drawService(tr, x, express, light, wx, t) {
+    c.save();
+    const base = bridgeLines[tr.line].rail - 92 - (tr.direction < 0 ? setback : 0);
+    const wire = contactY - base;
+    c.translate(tr.direction === 1 ? 0 : W, 0);
+    c.scale(tr.direction, 1);
+    c.translate(x, 0);
+    c.save();
+    c.translate(0, base);
+    if (tr.type === "express") {
+      if (tr.coupled) {
+        const joint = expressLength(8);
+        fill(joint - 3, 87.5, couplingGap + 6, 2, dark);
+        fill(joint + 1, 87, 2, 3, "#343747");
+        fill(joint - 1, 87.5, couplingGap + 2, 0.7, "#89919a");
+        express(8, tr.cars, 0);
+        c.save();
+        c.translate(joint + couplingGap, 0);
+        express(8, tr.cars, 8);
+        c.restore();
+      } else {
+        express(tr.count, tr.cars);
+      }
+      // Extra cab length shifts both pickups on the leading coupled unit.
+      for (let group = 0; group < tr.count; group += 8) {
+        const offset = tr.coupled && group ? expressLength(8) + couplingGap : group * 68;
+        const first = offset + 82 + 68 + 29;
+        pickup(first, 76, wire);
+        pickup(first + 3 * 68 + 10, 76, wire, true);
+      }
+    } else if (tr.type === "local") {
+      localTrain(tr);
+      pickup(65 + 32, 73, wire);
+      pickup(tr.length - 65 - 32, 73, wire, true);
+    } else {
+      hauled(tr, x);
+      pickup(tr.length - 40, 73, wire);
+    }
+    c.restore();
+    c.globalAlpha = (0.13 + 0.33 * light.lights) * (1 - wx.rain * 0.6);
+    const start = 4 + 8 * Math.max(0, Math.ceil((-x - 11) / 8));
+    for (let i = start; i < tr.length - 4 && x + i < W + 3; i += 8) {
+      const wave = Math.sin((x + i) * 0.13 + t * 2);
+      fill(i + wave * 2, 134 + ((i * 17) % 7), 3 + wave * 2, 1, tr.type === "freight" ? "#bacbe1" : "#ffc481");
+    }
+    c.restore();
+  }
+
+  // The shallow view shows just the shoulders between the three barriers.
+  const farEdge = 104,
+    nearEdge = 112,
+    divider = (farEdge + nearEdge) / 2;
+  const shoulder = 1.25,
+    laneStep = (divider - farEdge - 2 * shoulder) / 3;
+  const lampTop = 64,
+    wallTop = divider - 3.5,
+    railHeight = 3.5;
+  // Cache each occluding strip at the same resolution as the bridge.
+  function strip(top, bottom) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2 * W;
+    canvas.height = 2 * (bottom - top);
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(2, 0, 0, 2, 0, -2 * top);
+    return {
+      ctx,
+      clear: () => ctx.clearRect(0, top, W, bottom - top),
+      draw: () => c.drawImage(canvas, 0, top, W, bottom - top),
+    };
+  }
+  const median = strip(lampTop - 8, divider + 1);
+  const railing = strip(nearEdge - railHeight - 1, nearEdge);
+  function viaduct(bg, tone, lights, wx) {
+    const concrete = tone(0x293044, 0x685463, 0x798d95);
+    const shade = tone(0x171d29, 0x3a3341, 0x435968);
+    for (let x = 55; x < W; x += 110) {
+      rect(bg, x - 11, 131, 22, 3, "#1118276b");
+      path(bg, `M${x - 15} 116h30v2l-9 6v8h-12v-8l-9-6Z`, shade);
+      path(bg, `M${x - 14} 117h7l5 6v8h-4v-7Z`, concrete);
+      rect(bg, x - 9, 130, 18, 2, concrete);
+    }
+    const trim = tone(0x536278, 0x947071, 0xabbabd);
+    const cap = tone(0x8391a2, 0xd6ac8f, 0xd5ded9);
+    const snow = tone(0x758ba5, 0xc7bace, 0xe8f4fd);
+    const cover = Math.sqrt(wx.snow);
+    function guardrail(ctx, edge) {
+      const top = edge - railHeight,
+        near = edge === nearEdge;
+      rect(ctx, 0, edge - 1, W, 1, concrete);
+      for (let x = 0; x < W; x += 13.75) {
+        rect(ctx, x, top + 0.5, 1.25, railHeight - 1.5, near ? trim : shade);
+      }
+      rect(ctx, 0, top, W, 1, shade);
+      rect(ctx, 0, top, W, 0.75, near ? trim : concrete);
+      if (cover) {
+        ctx.globalAlpha = cover * (near ? 0.8 : 0.55);
+        rect(ctx, 0, top - 0.5, W, 1, snow);
+        ctx.globalAlpha = 1;
+      }
+    }
+    railing.clear();
+    guardrail(railing.ctx, nearEdge);
+    guardrail(bg, farEdge);
+    rect(bg, 0, farEdge, W, nearEdge - farEdge, tone(0x191e2b, 0x39323d, 0x364954));
+    rect(bg, 0, nearEdge, W, 5, shade);
+    rect(bg, 0, nearEdge + 1, W, 2.5, concrete);
+    rect(bg, 0, 116.2, W, 0.8, "#0b1021a0");
+    const lamps = Math.min(1, lights + wx.fog * 0.9 + wx.rain * 0.55 + wx.snow * 0.35);
+    median.clear();
+    const poles = median.ctx;
+    // Concrete divider with recessed joints and a shadow on the near lanes.
+    rect(poles, 0, divider, W, 0.75, "#0b132093");
+    rect(poles, 0, wallTop, W, divider - wallTop, tone(0x505562, 0x926e65, 0x9d9f99));
+    rect(poles, 0, wallTop, W, 0.75, cap);
+    rect(poles, 0, divider - 1, W, 1, concrete);
+    for (let x = 0; x < W; x += 27.5) {
+      rect(poles, x, wallTop + 0.75, 0.5, divider - wallTop - 0.75, shade);
+      rect(poles, x + 12.5, wallTop + 1, 2.5, 1, "#ffa835");
+    }
+    if (cover) {
+      poles.globalAlpha = cover;
+      rect(poles, 0, wallTop - 0.5, W, 1, snow);
+      poles.globalAlpha = 1;
+    }
+    for (let x = 55; x < W; x += 110) {
+      const top = lampTop;
+      rect(poles, x - 0.6, top, 1.2, wallTop - top, shade);
+      rect(poles, x - 0.55, top, 0.5, wallTop - top, trim);
+      rect(poles, x - 1.25, wallTop - 2, 2.5, 2, shade);
+      rect(poles, x - 2, wallTop - 0.75, 4, 0.75, trim);
+      rect(poles, x - 2.3, top - 1, 4.6, 1.45, shade);
+      if (!lamps) continue;
+      poles.globalAlpha = lamps;
+      const glow = poles.createRadialGradient(x, top + 0.65, 0, x, top + 0.65, 7);
+      glow.addColorStop(0, "#ffd990a0");
+      glow.addColorStop(0.42, "#ffbf6342");
+      glow.addColorStop(1, "#ffcf7700");
+      rect(poles, x - 7, top - 7, 14, 15, glow);
+      rect(poles, x - 1.85, top, 3.7, 1.1, "#fff2c4");
+      rect(poles, x - 0.25, top + 1, 0.5, wallTop - top - 3, "#ffda9c83");
+      const pool = bg.createLinearGradient(x - 24, 0, x + 24, 0);
+      pool.addColorStop(0, "#ffbb6900");
+      pool.addColorStop(0.5, "#ffca7d60");
+      pool.addColorStop(1, "#ffbb6900");
+      bg.globalAlpha = lamps;
+      rect(bg, x - 24, farEdge, 48, nearEdge - farEdge, pool);
+      rect(poles, x - 24, wallTop, 48, divider - wallTop, pool);
+      bg.globalAlpha = poles.globalAlpha = 1;
+    }
+  }
+  // Four lanes on each carriageway, painted back-to-front for natural occlusion.
+  const lanes = Array.from({ length: 8 }, (_, i) => {
+    const direction = i < 4 ? -1 : 1;
+    const y = (i < 4 ? farEdge : divider) + shoulder + (i % 4) * laneStep;
+    return {
+      direction,
+      y,
+      scale: 0.91 + i * 0.013,
+      trafficAt: bridgeLane(W, Math.random, Math.min(i, 7 - i), direction),
+    };
+  });
+  function vehicle(x, y, direction, scale, { kind, size: w, paint }, lights, wet) {
+    const van = kind === "van";
+    c.save();
+    c.translate(x, y);
+    c.scale(direction * scale, scale);
+    fill(-1, -1.7, w + 2, 2.3, "#11182098");
+    if (kind === "bus") {
+      fill(0, -10, w, 8.5, paint);
+      fill(0, -10, w, 1, cream);
+      fill(1, -8.5, w - 2, 4, glass);
+      for (let i = 0; i < 7; i++) {
+        const x = 2 + i * 4;
+        fill(x, -8, 3, 3, "#9aadba");
+        c.globalAlpha = lights;
+        fill(x, -8, 3, 3, "#ffda97");
+        c.globalAlpha = 1;
+      }
+      fill(w - 5, -8.5, 3, 6.5, glass);
+    } else if (kind === "truck") {
+      fill(0, -10, 19, 8, paint);
+      fill(0, -10, 19, 1, "#fffad78c");
+      shape("M20 -2v-7h6l3 4v3Z", cream);
+      shape("M23 -8h3l2 3h-5Z", glass);
+    } else {
+      shape(van ? "M0 -1.5v-7h15l4 4 4 .8v2.2Z" : "M0 -1.5v-3l3-.6 3-2.5h6l3 3 4 1v2.1Z", paint);
+      shape(van ? "M2 -7.5h12l3 3H2Z" : "M4 -4.8l2.4-2h5l2 2Z", glass);
+      fill(9, -7.3, 0.8, 2.8, paint);
+    }
+    for (const u of [4, w - 4]) {
+      circle(u, -1.6, 1.65, dark);
+      circle(u, -1.6, 0.7, "#aab1ad");
+    }
+    c.globalAlpha = 0.62 + 0.38 * lights;
+    fill(0, -4, 2, 1.4, "#ff5845");
+    fill(w - 2, -3.8, 2, 1.3, "#fff0c1");
+    c.globalAlpha = lights;
+    if (lights > 0) {
+      const beam = c.createLinearGradient(w, 0, w + 13, 0);
+      beam.addColorStop(0, "#fff1c477");
+      beam.addColorStop(1, "#fff1c400");
+      path(c, `M${w - 1} -3.8l14 .5v3l-14-2Z`, beam);
+    }
+    c.globalAlpha = (0.08 + 0.32 * wet) * lights;
+    fill(-5, -0.7, 7, 0.8, "#ff7255");
+    fill(w - 2, -0.7, 11, 0.8, "#fff1c4");
+    c.restore();
+  }
+  function road(t, date, light, wx) {
+    const lamps = Math.min(1, light.lights + wx.rain * 0.65 + wx.fog + 0.37 * wx.snow);
+    const now = date.getTime() / 1000;
+    for (const lane of lanes) {
+      if (lane === lanes[4]) median.draw();
+      const { direction, y, scale, trafficAt } = lane;
+      for (const car of trafficAt(now)) {
+        if (car.start > now) break;
+        const u = (now - car.start) * car.speed - 48;
+        const x = direction === 1 ? u : W - u;
+        vehicle(x, y, direction, scale, car, lamps, wx.rain);
+        c.globalAlpha = lamps * 0.4 * scale;
+        for (let j = 0; j < 4; j++) {
+          const drift = 2 * Math.sin(t * 2 + j);
+          fill(x + drift, 133 + j * 2.1, 3.5, 0.9, "#fc8b61");
+          fill(x + direction * (car.size - 2) * scale + drift, 134 + j * 2.1, 4, 0.8, "#fff3c0");
+        }
+        c.globalAlpha = 1;
+      }
+    }
+    railing.draw();
+  }
+
   // Draw a half set from the central coupling to a streamlined cab.
   function halfTrain(front, cars, windows, offset) {
     const shell = ctx.createLinearGradient(0, 75, 0, 91);
@@ -237,208 +423,7 @@ export function createBridge(c, W) {
     halfTrain(false, count / 2, windows, offset);
     ctx.restore();
   }
-
-  function drawService(tr, x, lights, t) {
-    c.save();
-    const base = bridgeLines[tr.line].rail - 92 - (tr.direction < 0 ? setback : 0);
-    const wire = contactY - base;
-    c.translate(tr.direction === 1 ? 0 : W, 0);
-    c.scale(tr.direction, 1);
-    c.translate(x, 0);
-    c.save();
-    c.translate(0, base);
-    if (tr.type === "express") {
-      if (tr.coupled) {
-        const joint = expressLength(8);
-        fill(joint - 3, 87.5, couplingGap + 6, 2, dark);
-        fill(joint + 1, 87, 2, 3, "#343747");
-        fill(joint - 1, 87.5, couplingGap + 2, 0.7, "#89919a");
-        express(8, tr.cars, 0);
-        c.save();
-        c.translate(joint + couplingGap, 0);
-        express(8, tr.cars, 8);
-        c.restore();
-      } else {
-        express(tr.count, tr.cars);
-      }
-      // Extra cab length shifts both pickups on the leading coupled unit.
-      for (let group = 0; group < tr.count; group += 8) {
-        const offset = tr.coupled && group ? expressLength(8) + couplingGap : group * 68;
-        const first = offset + 82 + 68 + 29;
-        pickup(first, 76, wire);
-        pickup(first + 3 * 68 + 10, 76, wire, true);
-      }
-    } else if (tr.type === "local") {
-      localTrain(tr);
-      pickup(65 + 32, 73, wire);
-      pickup(tr.length - 65 - 32, 73, wire, true);
-    } else {
-      hauled(tr, x);
-      pickup(tr.length - 40, 73, wire);
-    }
-    c.restore();
-    c.globalAlpha = 0.08 + 0.3 * lights;
-    const start = 4 + 8 * Math.max(0, Math.ceil((-x - 11) / 8));
-    for (let i = start; i < tr.length - 4 && x + i < W + 3; i += 8) {
-      const wave = Math.sin((x + i) * 0.13 + t * 2);
-      fill(i + wave * 2, 134 + ((i * 17) % 7), 3 + wave * 2, 1, tr.type === "freight" ? "#bacbe1" : "#ffc481");
-    }
-    c.restore();
-  }
-  // The shallow view shows just the shoulders between the three barriers.
-  const farEdge = 104,
-    nearEdge = 112,
-    divider = (farEdge + nearEdge) / 2;
-  const shoulder = 1.25,
-    laneStep = (divider - farEdge - 2 * shoulder) / 3;
-  const lampTop = 64,
-    wallTop = divider - 3.5,
-    railHeight = 3.5;
-  // Cache each occluding strip at the same resolution as the bridge.
-  function strip(top, bottom) {
-    const canvas = document.createElement("canvas");
-    canvas.width = 2 * W;
-    canvas.height = 2 * (bottom - top);
-    const ctx = canvas.getContext("2d");
-    ctx.setTransform(2, 0, 0, 2, 0, -2 * top);
-    return {
-      ctx,
-      clear: () => ctx.clearRect(0, top, W, bottom - top),
-      draw: () => c.drawImage(canvas, 0, top, W, bottom - top),
-    };
-  }
-  const median = strip(lampTop - 8, divider + 1);
-  const railing = strip(nearEdge - railHeight - 1, nearEdge);
-  function viaduct(bg, tone, lights) {
-    const concrete = tone(0x293044, 0x685463, 0x798d95);
-    const shade = tone(0x171d29, 0x3a3341, 0x435968);
-    for (let x = 55; x < W; x += 110) {
-      rect(bg, x - 11, 131, 22, 3, "#1118276b");
-      path(bg, `M${x - 15} 116h30v2l-9 6v8h-12v-8l-9-6Z`, shade);
-      path(bg, `M${x - 14} 117h7l5 6v8h-4v-7Z`, concrete);
-      rect(bg, x - 9, 130, 18, 2, concrete);
-    }
-    const trim = tone(0x536278, 0x947071, 0xabbabd);
-    const cap = tone(0x8391a2, 0xd6ac8f, 0xd5ded9);
-    function guardrail(ctx, edge) {
-      const top = edge - railHeight,
-        near = edge === nearEdge;
-      rect(ctx, 0, edge - 1, W, 1, concrete);
-      for (let x = 0; x < W; x += 13.75) {
-        rect(ctx, x, top + 0.5, 1.25, railHeight - 1.5, near ? trim : shade);
-      }
-      rect(ctx, 0, top, W, 1, shade);
-      rect(ctx, 0, top, W, 0.75, near ? trim : concrete);
-    }
-    railing.clear();
-    guardrail(railing.ctx, nearEdge);
-    guardrail(bg, farEdge);
-    rect(bg, 0, farEdge, W, nearEdge - farEdge, tone(0x191e2b, 0x39323d, 0x364954));
-    rect(bg, 0, nearEdge, W, 5, shade);
-    rect(bg, 0, nearEdge + 1, W, 2.5, concrete);
-    rect(bg, 0, 116.2, W, 0.8, "#0b1021a0");
-    const lamps = lights;
-    median.clear();
-    const poles = median.ctx;
-    // Concrete divider with recessed joints and a shadow on the near lanes.
-    rect(poles, 0, divider, W, 0.75, "#0b132093");
-    rect(poles, 0, wallTop, W, divider - wallTop, tone(0x505562, 0x926e65, 0x9d9f99));
-    rect(poles, 0, wallTop, W, 0.75, cap);
-    rect(poles, 0, divider - 1, W, 1, concrete);
-    for (let x = 0; x < W; x += 27.5) {
-      rect(poles, x, wallTop + 0.75, 0.5, divider - wallTop - 0.75, shade);
-      rect(poles, x + 12.5, wallTop + 1, 2.5, 1, "#ffa835");
-    }
-    for (let x = 55; x < W; x += 110) {
-      const top = lampTop;
-      rect(poles, x - 0.6, top, 1.2, wallTop - top, shade);
-      rect(poles, x - 0.55, top, 0.5, wallTop - top, trim);
-      rect(poles, x - 1.25, wallTop - 2, 2.5, 2, shade);
-      rect(poles, x - 2, wallTop - 0.75, 4, 0.75, trim);
-      rect(poles, x - 2.3, top - 1, 4.6, 1.45, shade);
-      if (!lamps) continue;
-      poles.globalAlpha = lamps;
-      const glow = poles.createRadialGradient(x, top + 0.65, 0, x, top + 0.65, 7);
-      glow.addColorStop(0, "#ffd990a0");
-      glow.addColorStop(0.42, "#ffbf6342");
-      glow.addColorStop(1, "#ffcf7700");
-      rect(poles, x - 7, top - 7, 14, 15, glow);
-      rect(poles, x - 1.85, top, 3.7, 1.1, "#fff2c4");
-      rect(poles, x - 0.25, top + 1, 0.5, wallTop - top - 3, "#ffda9c83");
-      const pool = bg.createLinearGradient(x - 24, 0, x + 24, 0);
-      pool.addColorStop(0, "#ffbb6900");
-      pool.addColorStop(0.5, "#ffca7d60");
-      pool.addColorStop(1, "#ffbb6900");
-      bg.globalAlpha = lamps;
-      rect(bg, x - 24, farEdge, 48, nearEdge - farEdge, pool);
-      rect(poles, x - 24, wallTop, 48, divider - wallTop, pool);
-      bg.globalAlpha = poles.globalAlpha = 1;
-    }
-  }
-  // Four lanes on each carriageway, painted back-to-front for natural occlusion.
-  const lanes = Array.from({ length: 8 }, (_, i) => {
-    const direction = i < 4 ? -1 : 1;
-    const y = (i < 4 ? farEdge : divider) + shoulder + (i % 4) * laneStep;
-    return {
-      direction,
-      y,
-      scale: 0.91 + i * 0.013,
-      speed: 12 + random() * 16,
-      phase: random(),
-      cars: Array.from({ length: Math.max(1, Math.floor(W / 580)) }, () => {
-        const kind = pick(["car", "van", "car", "car", "bus", "truck", "car"]);
-        return { kind, size: { car: 19, van: 23, bus: 34, truck: 29 }[kind], paint: pick(vehicleColors) };
-      }),
-    };
-  });
-  function vehicle(x, y, direction, scale, { kind, size: w, paint }, lights) {
-    const van = kind === "van";
-    c.save();
-    c.translate(x, y);
-    c.scale(direction * scale, scale);
-    fill(-1, -1.7, w + 2, 2.3, "#11182098");
-    if (kind === "bus") {
-      fill(0, -10, w, 8.5, paint);
-      fill(0, -10, w, 1, cream);
-      fill(1, -8.5, w - 2, 4, glass);
-      for (let i = 0; i < 7; i++) {
-        const x = 2 + i * 4;
-        fill(x, -8, 3, 3, "#9aadba");
-        c.globalAlpha = lights;
-        fill(x, -8, 3, 3, "#ffda97");
-        c.globalAlpha = 1;
-      }
-      fill(w - 5, -8.5, 3, 6.5, glass);
-    } else if (kind === "truck") {
-      fill(0, -10, 19, 8, paint);
-      fill(0, -10, 19, 1, "#fffad78c");
-      shape("M20 -2v-7h6l3 4v3Z", cream);
-      shape("M23 -8h3l2 3h-5Z", glass);
-    } else {
-      shape(van ? "M0 -1.5v-7h15l4 4 4 .8v2.2Z" : "M0 -1.5v-3l3-.6 3-2.5h6l3 3 4 1v2.1Z", paint);
-      shape(van ? "M2 -7.5h12l3 3H2Z" : "M4 -4.8l2.4-2h5l2 2Z", glass);
-      fill(9, -7.3, 0.8, 2.8, paint);
-    }
-    for (const u of [4, w - 4]) {
-      circle(u, -1.6, 1.65, dark);
-      circle(u, -1.6, 0.7, "#aab1ad");
-    }
-    c.globalAlpha = 0.62 + 0.38 * lights;
-    fill(0, -4, 2, 1.4, "#ff5845");
-    fill(w - 2, -3.8, 2, 1.3, "#fff0c1");
-    c.globalAlpha = lights;
-    if (lights > 0) {
-      const beam = c.createLinearGradient(w, 0, w + 13, 0);
-      beam.addColorStop(0, "#fff1c477");
-      beam.addColorStop(1, "#fff1c400");
-      path(c, `M${w - 1} -3.8l14 .5v3l-14-2Z`, beam);
-    }
-    c.globalAlpha = 0.16 * lights;
-    fill(-5, -0.7, 7, 0.8, "#ff7255");
-    fill(w - 2, -0.7, 11, 0.8, "#fff1c4");
-    c.restore();
-  }
-  function drawDeck(bg, tone, lights) {
+  function drawDeck(bg, tone, lights, wx) {
     railBed(bg);
     // The footings of the farther bridge disappear behind the road deck.
     const pier = tone(0x171a24, 0x211e29, 0x354f60);
@@ -452,41 +437,13 @@ export function createBridge(c, W) {
     rect(bg, 0, 88, W, 4, tone(0x29293a, 0x40303e, 0x3b5d70));
     rect(bg, 0, 86, W, 1, tone(0x7c6461, 0xc58e72, 0x9fb3ba));
     for (let u = 0; u < W; u += 11) rect(bg, u, 88, 1.3, 4, "#141824ad");
-    viaduct(bg, tone, lights);
-  }
-  // Lead with a visible cab even on the first (or reduced-motion) frame.
-  const services = [
-    service("express", 1, true),
-    service("local", -1),
-    service("sleeper", 1),
-    service("express", -1),
-    service("freight", 1),
-    service("local", -1),
-  ];
-  let cycle = 0;
-  for (const tr of services) {
-    tr.start = cycle;
-    tr.duration = (W + tr.length + 96) / tr.speed;
-    cycle += tr.duration + 5 + random() * 6;
-  }
-  const offset = (W * 0.62 + 48) / services[0].speed;
-  function drawTraffic(seconds, lights) {
-    const time = (offset + seconds) % cycle;
-    for (const tr of services) {
-      const dt = time - tr.start;
-      if (dt >= 0 && dt < tr.duration) drawService(tr, dt * tr.speed - tr.length - 48, lights, seconds);
+    if (wx.snow) {
+      bg.save();
+      bg.globalAlpha = wx.snow;
+      rect(bg, 0, 85.8, W, 1 + wx.snow, tone(0x92aacc, 0xe3d7e0, 0xf6fcff));
+      bg.restore();
     }
-    overhead(c);
-    for (const lane of lanes) {
-      if (lane === lanes[4]) median.draw();
-      const { direction, scale, y, speed, phase, cars } = lane;
-      const distance = W + 138;
-      cars.forEach((car, i) => {
-        const u = ((phase + i / cars.length + (seconds * speed) / distance) % 1) * distance - 65;
-        vehicle(direction > 0 ? u : W - u, y, direction, scale, car, lights);
-      });
-    }
-    railing.draw();
+    viaduct(bg, tone, lights, wx);
   }
   return { drawDeck, drawTraffic };
 }

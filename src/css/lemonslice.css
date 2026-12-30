@@ -417,8 +417,9 @@ html[data-color-mode="dark"] .ls-color-mode [data-color-mode-icon="dark"] {
 }
 
 .lemonslice .ls-hero-image,
+.lemonslice .ls-hero-river,
 .lemonslice .ls-hero-shade {
-  /* A fixed image gives the paper layer something stationary to scroll over. */
+  /* A fixed backdrop gives the paper layer something stationary to scroll over. */
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -443,6 +444,93 @@ html[data-color-mode="dark"] .ls-color-mode [data-color-mode-icon="dark"] {
 
 .lemonslice .ls-hero-shade {
   background: linear-gradient(180deg, rgb(12 22 21 / 0.23) 0%, rgb(13 21 23 / 0.09) 38%, rgb(10 20 19 / 0.29) 100%), rgb(10 18 18 / var(--ls-hero-overlay, 0.2));
+}
+
+/* Keep the type in the open sky and the train at the lower third. */
+.lemonslice .ls-hero-river {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lemonslice .ls-hero-river[data-ready] {
+  visibility: visible;
+}
+
+.lemonslice .ls-hero picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.lemonslice .ls-hero:has(.ls-hero-river) .ls-hero-image {
+  object-position: center;
+}
+
+.lemonslice .ls-hero:has(.ls-hero-river) .ls-hero-content {
+  bottom: 14%;
+  padding-block: var(--ls-space-64);
+  text-shadow: 0 2px 16px rgb(8 16 36 / 0.42);
+}
+
+.lemonslice .ls-hero-river ~ .ls-hero-shade {
+  background:
+    linear-gradient(to bottom, rgb(9 18 40 / 0.18), rgb(9 18 40 / 0.14) 40%, transparent 60%),
+    linear-gradient(to bottom, rgb(10 18 32 / var(--ls-hero-overlay, 0.28)) 42%, rgb(10 18 32 / calc(var(--ls-hero-overlay, 0.28) * 0.25)) 64%);
+}
+
+/* Leave the reflections visible until the last stretch of the paper fade. */
+.lemonslice .ls-hero:has(.ls-hero-river)::after {
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--ls-paper-rgb) / 0),
+    rgb(var(--ls-paper-rgb) / 0.08) 38%,
+    rgb(var(--ls-paper-rgb) / 0.45) 70%,
+    var(--ls-paper) 100%
+  );
+}
+
+.lemonslice .ls-hero-river ~ .ls-scroll {
+  bottom: clamp(var(--ls-space-32), 7svh, var(--ls-space-64));
+}
+
+/* Small landscape screens need the whole bridge within the first viewport. */
+@media (orientation: landscape) and (max-height: 36rem) {
+  .lemonslice .ls-hero:has(.ls-hero-river) {
+    min-height: max(20rem, var(--ls-hero-height, 96svh));
+  }
+
+  .lemonslice .ls-hero:has(.ls-hero-river) .ls-hero-content {
+    bottom: 12%;
+    padding-block: var(--ls-space-16);
+  }
+
+  .lemonslice .ls-hero-river ~ .ls-hero-content .ls-eyebrow {
+    font-size: 10px;
+    margin-bottom: var(--ls-space-8);
+  }
+
+  .lemonslice .ls-hero-river ~ .ls-hero-content .ls-hero-title {
+    font-size: clamp(24px, 7.5svh, 38px);
+  }
+
+  .lemonslice .ls-hero-river ~ .ls-hero-content .ls-hero-subtitle {
+    margin-top: var(--ls-space-8);
+    font-size: 12px;
+  }
+
+  .lemonslice .ls-hero-river ~ .ls-scroll {
+    bottom: var(--ls-space-8);
+    min-height: 44px;
+  }
+
+  .lemonslice .ls-hero-river ~ .ls-scroll span {
+    display: none;
+  }
+
+  .lemonslice .ls-hero-river ~ .ls-scroll .ls-scroll-arrows {
+    height: 24px;
+  }
 }
 
 /* Let the landscape dissolve into the article paper, without a hard seam. */

@@ -11,7 +11,13 @@
   </template>
 
   <section class="ls-hero" aria-label="首页头图" th:if="${posts.page == 1 and theme.config.home?.hero_enabled != false}">
-    <img class="ls-hero-image" alt="" fetchpriority="high" decoding="async" width="2000" height="1250"
+    <picture th:if="${theme.config.home?.hero_river != false}">
+      <source media="(orientation: portrait)" srcset="/themes/theme-anatole-lemonslice/assets/images/hero-river-portrait.webp" />
+      <img class="ls-hero-image" alt="" fetchpriority="high" decoding="async" width="1920" height="1080"
+           src="/themes/theme-anatole-lemonslice/assets/images/hero-river.webp" />
+    </picture>
+    <canvas class="ls-hero-river" aria-hidden="true" th:if="${theme.config.home?.hero_river != false}"></canvas>
+    <img th:if="${theme.config.home?.hero_river == false}" class="ls-hero-image" alt="" fetchpriority="high" decoding="async" width="2000" height="1250"
          src="/themes/theme-anatole-lemonslice/assets/images/hero-old-site.jpg"
          th:src="${#strings.isEmpty(#strings.trim(theme.config.home?.hero_image)) ? '/themes/theme-anatole-lemonslice/assets/images/hero-old-site.jpg' : #strings.trim(theme.config.home.hero_image)}" />
     <div class="ls-hero-shade" aria-hidden="true"></div>

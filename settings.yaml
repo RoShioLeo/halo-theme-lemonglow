@@ -11,10 +11,15 @@ spec:
           name: hero_enabled
           label: 启用沉浸式头图
           value: true
+        - $formkit: switch
+          name: hero_river
+          label: 江畔列车动态头图
+          value: true
+          help: 天色随访客设备的本地时间变化。关闭后使用下方的静态图片。
         - $formkit: attachment
           name: hero_image
-          label: 头图
-          help: 留空使用随主题附带的旧站头图，也可以选择上传到 OSS 的图片。
+          label: 静态头图
+          help: 留空使用随主题附带的旧站头图。
         - $formkit: text
           name: hero_title
           label: 头图标题
@@ -48,7 +53,7 @@ spec:
           validation: required|number|min:0|max:100
         - $formkit: select
           name: hero_focus
-          label: 头图裁切位置
+          label: 静态头图裁切位置
           value: center center
           options:
             - label: 居中

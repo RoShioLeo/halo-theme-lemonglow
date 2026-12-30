@@ -7,6 +7,13 @@ const header = document.querySelector("[data-site-header]");
 const hero = document.querySelector(".ls-hero");
 document.body.classList.add(hero ? "has-hero" : "has-no-hero");
 
+const river = hero?.querySelector(".ls-hero-river");
+if (river) {
+  import("./river/hero.js")
+    .then(({ mountRiver }) => mountRiver(river))
+    .catch((error) => console.warn("江畔列车载入失败，保留静态头图。", error));
+}
+
 if (header) {
   const login = header.querySelector("[data-site-login]");
   if (login) {

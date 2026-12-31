@@ -13,3 +13,15 @@ spec:
       format: dataurl
       value-only: true
       help: 图标显示在文字左侧并跟随文字颜色，留空保持原样。
+    - $formkit: text
+      name: lemonslice.cloud/tool-description
+      label: 工具页简介
+      help: 用一句话介绍用途，仅在工具页显示。
+    - $formkit: text
+      name: lemonslice.cloud/tool-logo
+      label: 工具页图标地址
+      help: 留空使用菜单图标。
+    - $formkit: text
+      name: lemonslice.cloud/tool-logo-dark
+      label: 工具页深色图标地址
+      help: 留空沿用浅色图标。

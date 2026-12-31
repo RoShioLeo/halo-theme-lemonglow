@@ -12,5 +12,10 @@ spec:
   description: 基于 Anatole 的 Halo 主题，提供沉浸式头图、终端打字标题、深浅外观、文章侧栏与柠檬品牌 UI。
   settingName: theme-anatole-lemonslice-setting
   configMapName: theme-anatole-lemonslice-configMap
+  customTemplates:
+    page:
+      - name: 工具页
+        description: 按主菜单中的工具顺序展示网格
+        file: page_tools.html
   version: 0.1.11
   requires: ">=2.25.0"

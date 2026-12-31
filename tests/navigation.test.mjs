@@ -4,7 +4,7 @@ import { setTimeout as nextTask } from "node:timers/promises";
 import { Window } from "happy-dom";
 import { setupNavigation } from "../src/assets/navigation.js";
 
-function fixture(t, desktop = true) {
+function fixture(t, desktop = true, directory = false) {
   const window = new Window({ url: "https://blog.example.test/" });
   const document = window.document;
   const previousWindow = globalThis.window, previousDocument = globalThis.document;
@@ -31,6 +31,12 @@ function fixture(t, desktop = true) {
     </header>
     <button id="outside">正文控件</button>`;
   const header = document.querySelector("header");
+  if (directory) {
+    window.history.replaceState({}, "", "/tools");
+    header.querySelector("#group").setAttribute("href", "/tools");
+    header.querySelector("[data-submenu-toggle]").remove();
+    header.querySelector("[data-submenu]").remove();
+  }
   setupNavigation(header);
   t.after(async () => {
     await window.happyDOM.close();
@@ -116,3 +122,23 @@ test("mobile focus changes keep an explicitly opened menu available", async (t) 
   assert.equal(header.classList.contains("is-menu-open"), true);
   assert.equal(panel.hidden, false);
 });
+
+for (const desktop of [true, false]) {
+  test(`tools directory is a native link on ${desktop ? "desktop" : "mobile"}`, (t) => {
+    const { window, header, group, tools } = fixture(t, desktop, true);
+    if (!desktop) header.querySelector("[data-menu-toggle]").click();
+    tools.dispatchEvent(new window.PointerEvent("pointerenter", { pointerType: "mouse" }));
+    group.focus();
+    assert.equal(group.getAttribute("aria-current"), "page");
+    assert.equal(group.hasAttribute("aria-expanded"), false);
+    assert.equal(group.hasAttribute("data-nav-group"), false);
+    let clicked = false;
+    group.addEventListener("click", (event) => {
+      clicked = !event.defaultPrevented;
+      event.preventDefault();
+    });
+    group.click();
+    assert.equal(clicked, true);
+    assert.equal(header.classList.contains("is-menu-open"), false);
+  });
+}

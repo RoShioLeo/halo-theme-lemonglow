@@ -73,6 +73,11 @@ spec:
     - group: basic
       label: 基本设置
       formSchema:
+        - $formkit: text
+          name: tools_path
+          label: 工具页路径
+          value: /tools
+          help: 指向该路径的主菜单直接打开工具页，子项只在工具页展示。
         - $formkit: attachment
           name: sidebar_background
           label: 侧边栏背景图

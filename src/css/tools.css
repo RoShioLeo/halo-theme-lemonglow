@@ -1,0 +1,113 @@
+.ls-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--ls-space-16);
+  margin: var(--ls-space-32) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lemonslice .ls-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ls-space-8);
+  height: 100%;
+  padding: calc(var(--ls-space-16) + var(--ls-space-8));
+  border-radius: var(--ls-radius-control);
+  background: var(--ls-surface);
+  color: var(--ls-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color 150ms ease;
+}
+
+.lemonslice .ls-tool:is(:hover, :focus-visible) {
+  background: var(--ls-option-hover);
+  color: var(--ls-link);
+}
+
+.ls-tool-art {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--ls-space-8);
+  color: var(--ls-brand-accent);
+}
+
+.ls-tool-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lemonslice .ls-tool-art .ls-menu-icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* Use the configured light/dark logo, then the validated menu icon. */
+.ls-tool-art .ls-tool-dark,
+[data-color-scheme="dark"] .ls-tool-art:has(.ls-tool-dark) img:not(.ls-tool-dark),
+.ls-tool-art img:not(.ls-tool-dark) ~ :is(span, svg),
+[data-color-scheme="dark"] .ls-tool-dark ~ :is(span, svg),
+.ls-tool-art .ls-menu-icon:not([hidden]) ~ svg {
+  display: none;
+}
+
+[data-color-scheme="dark"] .ls-tool-art .ls-tool-dark {
+  display: block;
+}
+
+.ls-tool-name {
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--ls-space-8);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: var(--ls-menu-line-height);
+}
+
+.ls-tool-name svg {
+  flex: none;
+  color: var(--ls-muted);
+}
+
+.ls-tool-description,
+.ls-tools-empty {
+  color: var(--ls-excerpt);
+  font-size: var(--ls-control-font-size);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.ls-tools-empty {
+  grid-column: 1 / -1;
+}
+
+.ls-tools-empty:not(:only-child) {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .ls-tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .lemonslice .ls-tool {
+    padding: var(--ls-space-16);
+  }
+
+  .ls-tool-name {
+    font-size: 16px;
+  }
+
+  .ls-tool-description {
+    font-size: var(--ls-label-font-size);
+  }
+}

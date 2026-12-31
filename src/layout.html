@@ -19,7 +19,8 @@
     <include src="styles.html"></include>
     <script type="module" src="./assets/main.ts"></script>
   </head>
-  <body class="lemonslice inner-page has-no-hero">
+  <body class="lemonslice inner-page has-no-hero"
+        th:with="primaryMenu=${menuFinder.getPrimary()},toolsPath=${theme.config.basic?.tools_path ?: '/tools'}">
     <a class="ls-skip-link" href="#main-content">跳到正文</a>
     <include src="header.html"></include>
     <include src="sidebar.html"></include>

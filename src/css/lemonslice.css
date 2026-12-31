@@ -263,7 +263,7 @@ body.lemonslice > .ls-home-layout {
   left: 0;
   z-index: 1;
   width: max-content;
-  min-width: 192px;
+  min-width: 112px;
   max-width: min(320px, calc(100vw - var(--ls-space-32)));
   max-height: calc(100dvh - var(--ls-header-height) - var(--ls-space-32));
   overflow-y: auto;
@@ -295,6 +295,16 @@ body.lemonslice > .ls-home-layout {
 
 .lemonslice .ls-nav-submenu .ls-nav-link::after {
   display: none;
+}
+
+@media (min-width: 761px) {
+  .lemonslice .ls-nav-link {
+    gap: calc(var(--ls-space-8) + var(--ls-space-4));
+  }
+
+  .lemonslice .ls-nav-submenu .ls-nav-link {
+    gap: var(--ls-space-16);
+  }
 }
 
 .lemonslice .ls-nav-submenu .ls-nav-link:focus-visible {

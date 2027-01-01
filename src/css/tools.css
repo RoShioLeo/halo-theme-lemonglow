@@ -33,19 +33,22 @@
   place-items: center;
   width: 40px;
   height: 40px;
+  grid-template: 100% / 100%;
   margin-bottom: var(--ls-space-8);
   color: var(--ls-brand-accent);
 }
 
-.ls-tool-art img {
-  width: 100%;
-  height: 100%;
+.lemonslice .ls-tool-art > :is(img, .ls-menu-icon, svg) {
+  grid-area: 1 / 1;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
 }
 
-.lemonslice .ls-tool-art .ls-menu-icon {
-  width: 32px;
-  height: 32px;
+/* The island and scoring sticks include their own padded backgrounds. */
+.lemonslice .ls-tool-art img:is([src$="/sleepisle.svg"], [src$="/sleepisle-dark.svg"], [src$="/tenbou.svg"]) {
+  width: 100%;
+  height: 100%;
 }
 
 /* Use the configured light/dark logo, then the validated menu icon. */

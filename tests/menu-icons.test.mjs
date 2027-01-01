@@ -5,6 +5,23 @@ import { setupMenuIcons } from '../src/assets/menu-icons.js';
 const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 12h18"/></svg>';
 const uri = value => 'data:image/svg+xml,' + encodeURIComponent(value);
 
+test('only ordinary tool card icons adopt the shared Lucide stroke', async () => {
+  const window = new Window();
+  try {
+    const container = window.document.body;
+    container.innerHTML = '<span data-menu-icon></span><div class="ls-tool-art"><span data-menu-icon></span><span data-menu-icon></span></div>';
+    const [nav, card, brand] = container.querySelectorAll('[data-menu-icon]');
+    const lineArt = svg.replace('<svg ', '<svg data-lucide="network" stroke="currentColor" stroke-width="2.5" ');
+    for (const element of [nav, card]) element.setAttribute('data-menu-icon', uri(lineArt));
+    brand.setAttribute('data-menu-icon', uri(lineArt.replace('data-lucide="network"', 'data-brand="custom"')));
+    setupMenuIcons(container);
+    const mask = element => decodeURIComponent(element.style.getPropertyValue('--ls-menu-icon'));
+    assert.match(mask(card), /stroke-width="1\.75"/);
+    assert.match(mask(nav), /stroke-width="2\.5"/);
+    assert.match(mask(brand), /stroke-width="2\.5"/);
+  } finally { await window.happyDOM.close(); }
+});
+
 test('optional icons render for parent and child without changing native links or labels', async () => {
   const window = new Window();
   try {

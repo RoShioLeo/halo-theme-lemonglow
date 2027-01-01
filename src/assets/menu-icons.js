@@ -24,8 +24,19 @@ export function setupMenuIcons(header) {
         }
       }
       if (!valid) continue;
+      // Card-size Lucide artwork shares the theme stroke. Custom logos and
+      // the small navigation masks keep their original geometry.
+      const root = parsed.documentElement;
+      let artwork = svg;
+      if (icon.closest('.ls-tool-art') && root.hasAttribute('data-lucide') &&
+          root.getAttribute('viewBox') === '0 0 24 24' && root.getAttribute('stroke') === 'currentColor') {
+        root.setAttribute('stroke-width', '1.75');
+        root.setAttribute('stroke-linecap', 'round');
+        root.setAttribute('stroke-linejoin', 'round');
+        artwork = new window.XMLSerializer().serializeToString(root);
+      }
       // URI encoding removes CSS quotes/backslashes; no markup is inserted.
-      icon.style.setProperty('--ls-menu-icon', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+      icon.style.setProperty('--ls-menu-icon', `url("data:image/svg+xml,${encodeURIComponent(artwork)}")`);
       icon.hidden = false;
     } catch (_) { /* Invalid or obsolete metadata leaves the text-only menu intact. */ }
   }

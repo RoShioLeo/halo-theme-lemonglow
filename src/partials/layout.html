@@ -18,7 +18,7 @@
     <script type="module" src="./assets/main.ts"></script>
   </head>
   <body class="lemonslice" th:classappend="${_templateId == 'index' ? (posts.page == 1 and theme.config.home?.hero_enabled != false ? 'home-page has-hero' : 'home-page has-no-hero') : 'inner-page has-no-hero'}"
-        th:with="primaryMenu=${menuFinder.getPrimary()},toolsPath=${theme.config.basic?.tools_path ?: '/tools'}">
+        th:with="primaryMenu=${menuFinder.getPrimary()}">
     <a class="ls-skip-link" href="#main-content">跳到正文</a>
     <include src="header.html"></include>
     <th:block th:if="${_templateId != 'index'}">

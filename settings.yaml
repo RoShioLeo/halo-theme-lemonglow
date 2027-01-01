@@ -77,7 +77,7 @@ spec:
           name: tools_path
           label: 工具页路径
           value: /tools
-          help: 指向该路径的主菜单直接打开工具页，子项只在工具页展示。
+          help: 工具页读取该链接下的一级子菜单，按菜单顺序展示工具卡片。
         - $formkit: attachment
           name: sidebar_background
           label: 侧边栏背景图

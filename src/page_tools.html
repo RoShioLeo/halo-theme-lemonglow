@@ -6,7 +6,7 @@
 
   <main class="ls-tools" aria-labelledby="tools-title">
     <h1 class="ls-page-title" id="tools-title" th:text="${singlePage.spec.title}">工具</h1>
-    <ul class="ls-tool-grid">
+    <ul class="ls-tool-grid" th:with="toolsPath=${theme.config.basic?.tools_path ?: '/tools'}">
       <th:block th:each="parent : ${primaryMenu?.menuItems}" th:if="${parent.status?.href == toolsPath}">
         <li th:each="tool : ${parent.children}"
             th:if="${not #strings.isEmpty(tool.status?.href) and tool.status.href != '#'}"

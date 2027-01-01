@@ -4,8 +4,7 @@
     <ul class="ls-nav-list" th:if="${primaryMenu != null and not #lists.isEmpty(primaryMenu.menuItems)}">
       <th:block th:each="menuItem : ${primaryMenu.menuItems}">
         <li th:fragment="lsMenuItem(menuItem)" class="ls-nav-item" data-nav-item
-            th:with="navChildren=${menuItem.status?.href == toolsPath ? null : menuItem.children}"
-            th:classappend="${not #lists.isEmpty(navChildren) ? 'has-children' : ''}">
+            th:classappend="${not #lists.isEmpty(menuItem.children) ? 'has-children' : ''}">
           <div class="ls-nav-row">
             <a class="ls-nav-link" data-nav-link th:href="${menuItem.status?.href}"
                th:target="${menuItem.spec.target?.value}" rel="noopener noreferrer">
@@ -14,15 +13,15 @@
                     th:attr="data-menu-icon=${#annotations.get(menuItem, 'lemonslice.cloud/menu-icon')}"></span>
               <span class="ls-nav-label" th:text="${menuItem.displayName}"></span>
             </a>
-            <button th:if="${not #lists.isEmpty(navChildren)}" type="button" class="ls-nav-submenu-toggle"
+            <button th:if="${not #lists.isEmpty(menuItem.children)}" type="button" class="ls-nav-submenu-toggle"
                     data-submenu-toggle aria-expanded="false"
                     th:attr="aria-controls=${'ls-submenu-' + menuItem.metadata.name},aria-label=${'展开' + menuItem.displayName + '的子菜单'},data-nav-label=${menuItem.displayName}">
               <svg class="ls-nav-chevron" data-lucide="chevron-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
             </button>
           </div>
-          <ul class="ls-nav-submenu" data-submenu hidden th:if="${not #lists.isEmpty(navChildren)}"
+          <ul class="ls-nav-submenu" data-submenu hidden th:if="${not #lists.isEmpty(menuItem.children)}"
               th:id="${'ls-submenu-' + menuItem.metadata.name}">
-            <th:block th:each="child : ${navChildren}">
+            <th:block th:each="child : ${menuItem.children}">
               <th:block th:replace="~{::lsMenuItem(menuItem=${child})}"></th:block>
             </th:block>
           </ul>

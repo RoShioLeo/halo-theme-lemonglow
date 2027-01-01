@@ -34,8 +34,6 @@ function fixture(t, desktop = true, directory = false) {
   if (directory) {
     window.history.replaceState({}, "", "/tools");
     header.querySelector("#group").setAttribute("href", "/tools");
-    header.querySelector("[data-submenu-toggle]").remove();
-    header.querySelector("[data-submenu]").remove();
   }
   setupNavigation(header);
   t.after(async () => {
@@ -124,13 +122,16 @@ test("mobile focus changes keep an explicitly opened menu available", async (t) 
 });
 
 for (const desktop of [true, false]) {
-  test(`tools directory is a native link on ${desktop ? "desktop" : "mobile"}`, (t) => {
-    const { window, header, group, tools } = fixture(t, desktop, true);
+  test(`directory link and submenu both work on ${desktop ? "desktop" : "mobile"}`, (t) => {
+    const { window, header, group, tools, panel } = fixture(t, desktop, true);
     if (!desktop) header.querySelector("[data-menu-toggle]").click();
     tools.dispatchEvent(new window.PointerEvent("pointerenter", { pointerType: "mouse" }));
+    assert.equal(panel.hidden, !desktop);
+    if (!desktop) header.querySelector("[data-submenu-toggle]").click();
+    assert.equal(panel.hidden, false);
     group.focus();
     assert.equal(group.getAttribute("aria-current"), "page");
-    assert.equal(group.hasAttribute("aria-expanded"), false);
+    assert.equal(group.getAttribute("aria-expanded"), "true");
     assert.equal(group.hasAttribute("data-nav-group"), false);
     let clicked = false;
     group.addEventListener("click", (event) => {
@@ -139,6 +140,7 @@ for (const desktop of [true, false]) {
     });
     group.click();
     assert.equal(clicked, true);
+    assert.equal(panel.hidden, true);
     assert.equal(header.classList.contains("is-menu-open"), false);
   });
 }

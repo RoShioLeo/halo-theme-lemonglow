@@ -197,31 +197,6 @@ export function bridgeLane(width, random = Math.random, lane = 0, direction = 1)
   };
 }
 
-// Use the same observation as the header. Missing weather keeps the clear sky.
-export function bridgeWeather(code) {
-  const fog = code === 45 || code === 48;
-  const thunder = code >= 95;
-  const hail = code === 96 || code === 99;
-  const snow = (code >= 71 && code <= 77) || code === 85 || code === 86;
-  const rain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || thunder;
-  const strength = [51, 56, 77].includes(code)
-    ? 0.17
-    : [53, 61, 66, 71, 80, 85].includes(code)
-      ? 0.34
-      : [55, 57, 63, 73, 81, 96].includes(code)
-        ? 0.62
-        : 1;
-  const cloud = fog ? 0.85 : rain || snow || code === 3 ? 1 : code === 2 ? 0.56 : code === 1 ? 0.24 : 0;
-  return {
-    cloud,
-    fog: +fog,
-    rain: rain ? strength : 0,
-    snow: snow ? strength : 0,
-    hail: hail ? strength : 0,
-    thunder: +thunder,
-  };
-}
-
 export function trainPosition(tr, seconds, width) {
   const distance = (seconds - tr.start) * tr.speed;
   return (distance * (width + tr.length + 96)) / (880 + tr.length + 96) - tr.length - 48;

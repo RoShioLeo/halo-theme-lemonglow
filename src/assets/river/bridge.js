@@ -122,12 +122,12 @@ export function createBridge(c, W) {
     lamps(tr.length);
   }
 
-  function drawTraffic(date, light, wx, t) {
-    atTime(date, (tr, seconds) => drawService(tr, trainPosition(tr, seconds, W), express, light, wx, t));
+  function drawTraffic(date, light, t) {
+    atTime(date, (tr, seconds) => drawService(tr, trainPosition(tr, seconds, W), express, light, t));
     overhead(c);
-    road(t, date, light, wx);
+    road(t, date, light);
   }
-  function drawService(tr, x, express, light, wx, t) {
+  function drawService(tr, x, express, light, t) {
     c.save();
     const base = bridgeLines[tr.line].rail - 92 - (tr.direction < 0 ? setback : 0);
     const wire = contactY - base;
@@ -166,7 +166,7 @@ export function createBridge(c, W) {
       pickup(tr.length - 40, 73, wire);
     }
     c.restore();
-    c.globalAlpha = (0.13 + 0.33 * light.lights) * (1 - wx.rain * 0.6);
+    c.globalAlpha = 0.13 + 0.33 * light.lights;
     const start = 4 + 8 * Math.max(0, Math.ceil((-x - 11) / 8));
     for (let i = start; i < tr.length - 4 && x + i < W + 3; i += 8) {
       const wave = Math.sin((x + i) * 0.13 + t * 2);
@@ -199,7 +199,7 @@ export function createBridge(c, W) {
   }
   const median = strip(lampTop - 8, divider + 1);
   const railing = strip(nearEdge - railHeight - 1, nearEdge);
-  function viaduct(bg, tone, lights, wx) {
+  function viaduct(bg, tone, lights) {
     const concrete = tone(0x293044, 0x685463, 0x798d95);
     const shade = tone(0x171d29, 0x3a3341, 0x435968);
     for (let x = 55; x < W; x += 110) {
@@ -210,8 +210,6 @@ export function createBridge(c, W) {
     }
     const trim = tone(0x536278, 0x947071, 0xabbabd);
     const cap = tone(0x8391a2, 0xd6ac8f, 0xd5ded9);
-    const snow = tone(0x758ba5, 0xc7bace, 0xe8f4fd);
-    const cover = Math.sqrt(wx.snow);
     function guardrail(ctx, edge) {
       const top = edge - railHeight,
         near = edge === nearEdge;
@@ -221,11 +219,6 @@ export function createBridge(c, W) {
       }
       rect(ctx, 0, top, W, 1, shade);
       rect(ctx, 0, top, W, 0.75, near ? trim : concrete);
-      if (cover) {
-        ctx.globalAlpha = cover * (near ? 0.8 : 0.55);
-        rect(ctx, 0, top - 0.5, W, 1, snow);
-        ctx.globalAlpha = 1;
-      }
     }
     railing.clear();
     guardrail(railing.ctx, nearEdge);
@@ -234,7 +227,7 @@ export function createBridge(c, W) {
     rect(bg, 0, nearEdge, W, 5, shade);
     rect(bg, 0, nearEdge + 1, W, 2.5, concrete);
     rect(bg, 0, 116.2, W, 0.8, "#0b1021a0");
-    const lamps = Math.min(1, lights + wx.fog * 0.9 + wx.rain * 0.55 + wx.snow * 0.35);
+    const lamps = lights;
     median.clear();
     const poles = median.ctx;
     // Concrete divider with recessed joints and a shadow on the near lanes.
@@ -245,11 +238,6 @@ export function createBridge(c, W) {
     for (let x = 0; x < W; x += 27.5) {
       rect(poles, x, wallTop + 0.75, 0.5, divider - wallTop - 0.75, shade);
       rect(poles, x + 12.5, wallTop + 1, 2.5, 1, "#ffa835");
-    }
-    if (cover) {
-      poles.globalAlpha = cover;
-      rect(poles, 0, wallTop - 0.5, W, 1, snow);
-      poles.globalAlpha = 1;
     }
     for (let x = 55; x < W; x += 110) {
       const top = lampTop;
@@ -288,7 +276,7 @@ export function createBridge(c, W) {
       trafficAt: bridgeLane(W, Math.random, Math.min(i, 7 - i), direction),
     };
   });
-  function vehicle(x, y, direction, scale, { kind, size: w, paint }, lights, wet) {
+  function vehicle(x, y, direction, scale, { kind, size: w, paint }, lights) {
     const van = kind === "van";
     c.save();
     c.translate(x, y);
@@ -330,13 +318,13 @@ export function createBridge(c, W) {
       beam.addColorStop(1, "#fff1c400");
       path(c, `M${w - 1} -3.8l14 .5v3l-14-2Z`, beam);
     }
-    c.globalAlpha = (0.08 + 0.32 * wet) * lights;
+    c.globalAlpha = 0.08 * lights;
     fill(-5, -0.7, 7, 0.8, "#ff7255");
     fill(w - 2, -0.7, 11, 0.8, "#fff1c4");
     c.restore();
   }
-  function road(t, date, light, wx) {
-    const lamps = Math.min(1, light.lights + wx.rain * 0.65 + wx.fog + 0.37 * wx.snow);
+  function road(t, date, light) {
+    const lamps = light.lights;
     const now = date.getTime() / 1000;
     for (const lane of lanes) {
       if (lane === lanes[4]) median.draw();
@@ -345,7 +333,7 @@ export function createBridge(c, W) {
         if (car.start > now) break;
         const u = (now - car.start) * car.speed - 48;
         const x = direction === 1 ? u : W - u;
-        vehicle(x, y, direction, scale, car, lamps, wx.rain);
+        vehicle(x, y, direction, scale, car, lamps);
         c.globalAlpha = lamps * 0.4 * scale;
         for (let j = 0; j < 4; j++) {
           const drift = 2 * Math.sin(t * 2 + j);
@@ -423,7 +411,7 @@ export function createBridge(c, W) {
     halfTrain(false, count / 2, windows, offset);
     ctx.restore();
   }
-  function drawDeck(bg, tone, lights, wx) {
+  function drawDeck(bg, tone, lights) {
     railBed(bg);
     // The footings of the farther bridge disappear behind the road deck.
     const pier = tone(0x171a24, 0x211e29, 0x354f60);
@@ -437,13 +425,7 @@ export function createBridge(c, W) {
     rect(bg, 0, 88, W, 4, tone(0x29293a, 0x40303e, 0x3b5d70));
     rect(bg, 0, 86, W, 1, tone(0x7c6461, 0xc58e72, 0x9fb3ba));
     for (let u = 0; u < W; u += 11) rect(bg, u, 88, 1.3, 4, "#141824ad");
-    if (wx.snow) {
-      bg.save();
-      bg.globalAlpha = wx.snow;
-      rect(bg, 0, 85.8, W, 1 + wx.snow, tone(0x92aacc, 0xe3d7e0, 0xf6fcff));
-      bg.restore();
-    }
-    viaduct(bg, tone, lights, wx);
+    viaduct(bg, tone, lights);
   }
   return { drawDeck, drawTraffic };
 }

@@ -1,5 +1,4 @@
 import { bridgeTimetable, createTimetable, trainPosition } from "../src/assets/river/timetable.js";
-import { sceneryWeather, weatherLight } from "../src/assets/river/weather.js";
 import { celebrationAt, ribbonStrength } from "../src/assets/river/calendar.js";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -122,16 +121,4 @@ test("an empty bridge stays empty on load, and tab resume follows the current cr
   }
   assert.deepEqual(active(new Date(2027, 0, 1, 0)), []);
   assert.equal(active(d).find(({ train }) => train.start === 22290).train.speed, train.speed);
-});
-
-test("local daylight and moon position survive weather changes", () => {
-  const base = sky(21);
-  const storm = weatherLight(base, sceneryWeather(95));
-  assert.equal(storm.dark, base.dark);
-  assert.equal(storm.x, base.x);
-  assert.equal(storm.visible, 0);
-  assert.ok(storm.weather.rain > 0 && storm.weather.thunder);
-  assert.ok(sceneryWeather(75).snow > sceneryWeather(71).snow);
-  assert.equal(sceneryWeather(45).fog, 1);
-  assert.equal(sceneryWeather(0).cloud, 0);
 });

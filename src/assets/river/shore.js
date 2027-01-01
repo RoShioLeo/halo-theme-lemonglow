@@ -83,9 +83,7 @@ export function makeBanks(width, height, line, light, scale, festive, partyLight
     "L168 149L151 153L143 152L121 156L95 159L66 160L55 162L43 161L25 165L0 167Z",
   ];
   const ink = light.tone(0x101113, 0x211a2b, 0x142b37);
-  const { tone, weather } = light;
-  const snow = tone(0x99b0ce, 0xd8d5e6, 0xedf6ff);
-  const cover = Math.max(weather.snow ** 0.82, weather.rime);
+  const { tone } = light;
   const cache = document.createElement("canvas");
   cache.width = 2 * Math.ceil(span * scale);
   cache.height = Math.ceil(Math.min(bottom, 200) * scale);
@@ -149,13 +147,6 @@ export function makeBanks(width, height, line, light, scale, festive, partyLight
       ctx.fill(front.tips);
       ctx.globalAlpha = (0.06 + 0.28 * light.day) * foliage;
       ctx.fill(back.tips);
-      if (cover) {
-        ctx.globalAlpha = cover * tree.amount;
-        ctx.fillStyle = tone(0x516384, 0x998da5, 0xa0b8d0);
-        for (const branch of tree.branches) ctx.fill(branch.caps);
-        ctx.fillStyle = snow;
-        for (const branch of tree.branches) ctx.fill(branch.tips);
-      }
       ctx.globalAlpha = 1;
     }
     if (festive) {
@@ -176,12 +167,6 @@ export function makeBanks(width, height, line, light, scale, festive, partyLight
         : "M0 81Q44 90 76 110T132 124Q166 131 203 147L160 139 152 140 125 131 104 133 85 117 78 121 63 109 50 108 42 101 0 95Z",
       grass,
     );
-    if (cover) {
-      ctx.save();
-      ctx.globalAlpha = cover;
-      path(ctx, "M0 81Q44 90 76 110T132 124Q166 131 203 147L142 132L92 125L54 106L0 94Z", snow);
-      ctx.restore();
-    }
     const edgeRng = randomStream(side ? 19 : 68);
     ctx.globalAlpha = 0.48;
     for (let i = 0; i < 54; i++) {
